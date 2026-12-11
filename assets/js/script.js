@@ -83,7 +83,7 @@ function showToast(message){
 /* NOTIFICATION */
 
 document.getElementById("notifyButton").addEventListener("click",()=>{
- showToast("WELCOME TO MY PORTFOLIO");
+ showToast("WELCOME TO MY PROFILE ❤️");
 });
 
 
