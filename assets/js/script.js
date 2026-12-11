@@ -196,7 +196,25 @@ const playlistTracks = [
   artist:"Personal Playlist • Track 02",
   src:"https://files.catbox.moe/qay9r2.mp3",
   cover:"https://cdn.upanhlaylink.com/i/d9TSNsvg.jpeg"
- }
+ },
+{ 
+  title:"Thành Đô",
+  artist:"Personal Playlist • Track 03",
+  src:"https://files.catbox.moe/kovfw5.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/bQEiBnrZ.jpeg"
+  },
+  {
+  title:"Khó Gần Dễ Xa",
+  artist:"Personal Playlist • Track 04",
+  src:"https://files.catbox.moe/37abo4.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/v1qbt2rl.jpeg"
+  },
+  title:"Nói Buông Là Buông",
+  artist:"Personal Playlist • Track 05",
+  src:"https://files.catbox.moe/2deut0.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/KRm8HdxU.jpeg"
+  }
+
 ];
 
 let currentTrackIndex = 0;
