@@ -2,169 +2,425 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080713">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080713">
 
-<title>About Me | Nguyen Le Thanh Loc</title>
+    <meta name="description"
+          content="About Nguyen Le Thanh Loc - Personal Profile">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>About Me | Nguyen Le Thanh Loc</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<link rel="stylesheet" href="css/about.css">
+    <!-- About CSS -->
+    <link rel="stylesheet" href="css/about.css">
+
+    <!-- About JS -->
+    <script src="js/about.js" defer></script>
 </head>
 
 <body>
 
-<header class="header">
-    <a href="../index.html" class="logo">NL.</a>
+    <!-- Background -->
+    <div class="background-glow"></div>
+    <div class="background-grid"></div>
 
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back to Home
-    </a>
-</header>
+    <!-- Header -->
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span>NLTL</span>
+            <small>PERSONAL PROFILE</small>
+        </a>
 
-<main class="container">
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#who-i-am">Who I Am</a>
+            <a href="#contact">Contact</a>
+            <a href="#banking">Banking</a>
+        </nav>
 
-    <section class="intro">
+        <a href="../index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+        </a>
 
-        <div class="eyebrow">
-            <span></span>
-            GET TO KNOW ME
-        </div>
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
 
-        <h1>
-            About <span>Me.</span>
-        </h1>
+    <main>
 
-        <p class="subtitle">
-            A little introduction about who I am, what I love,
-            and the journey I'm building.
-        </p>
+        <!-- HERO -->
+        <section class="hero" id="home">
 
-    </section>
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    PERSONAL PROFILE
+                </span>
 
-    <section class="profile-card">
+                <h1>
+                    Get to Know<br>
+                    <span>More About Me.</span>
+                </h1>
 
-        <div class="profile-image">
-            <img src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg"
-                 alt="Nguyen Le Thanh Loc">
-        </div>
+                <p class="hero-description">
+                    A little introduction about my background,
+                    interests, personality and the things I value.
+                </p>
 
-        <div class="profile-content">
+                <a href="#who-i-am" class="hero-button">
+                    Explore About Me
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
 
-            <span class="section-label">INTRODUCTION</span>
+            <div class="hero-visual">
+                <div class="image-frame">
+                    <div class="image-decoration"></div>
 
-            <h2>Hello, I'm Nguyen Le Thanh Loc.</h2>
+                    <img
+                        src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg"
+                        alt="Nguyen Le Thanh Loc"
+                        class="profile-image">
+                </div>
 
-            <p>
-                I'm an individual interested in information technology,
-                website development and digital creativity.
-                I enjoy discovering new ideas and exploring how technology
-                can turn imagination into meaningful digital experiences.
-            </p>
+                <div class="floating-label">
+                    <span class="floating-dot"></span>
+                    <span>NGUYEN LE THANH LOC</span>
+                </div>
+            </div>
 
-            <p>
-                My journey is built around continuous learning,
-                experimenting with new technologies and improving
-                my knowledge step by step.
-            </p>
+            <div class="hero-bottom">
+                <span>ABOUT ME</span>
+                <span>SCROLL TO EXPLORE</span>
+            </div>
 
-            <p>
-                I believe that every new experience is an opportunity
-                to learn, grow and create something better.
-            </p>
+        </section>
 
-        </div>
 
-    </section>
+        <!-- 01 / WHO I AM -->
+        <section class="section who-section" id="who-i-am">
 
-    <section class="info-section">
+            <div class="section-heading">
+                <span>01 / WHO I AM</span>
+                <h2>Who <span>I Am.</span></h2>
+                <p>
+                    A few details that describe who I am
+                    and what makes me unique.
+                </p>
+            </div>
 
-        <div class="section-heading">
-            <span>01 / PERSONAL INFORMATION</span>
-            <h2>Who I Am</h2>
-        </div>
+            <div class="who-grid">
 
-        <div class="info-grid">
+                <article class="who-card">
+                    <div class="who-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
 
-            <article class="info-card">
-                <i class="fa-solid fa-user"></i>
-                <h3>Full Name</h3>
-                <p>Nguyen Le Thanh Loc</p>
-            </article>
+                    <span class="card-label">MY NAME</span>
+                    <h3>Nguyen Le Thanh Loc</h3>
+                    <p>My personal identity.</p>
+                </article>
 
-            <article class="info-card">
-                <i class="fa-solid fa-location-dot"></i>
-                <h3>Location</h3>
-                <p>TP. Huế, Vietnam</p>
-            </article>
+                <article class="who-card">
+                    <div class="who-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
 
-            <article class="info-card">
-                <i class="fa-solid fa-laptop-code"></i>
-                <h3>Main Interest</h3>
-                <p>Information Technology</p>
-            </article>
+                    <span class="card-label">MY LOCATION</span>
+                    <h3>TP. Huế, Việt Nam</h3>
+                    <p>A peaceful city with a rich cultural heritage.</p>
+                </article>
 
-            <article class="info-card">
-                <i class="fa-solid fa-lightbulb"></i>
-                <h3>Personality</h3>
-                <p>Curious & Creative</p>
-            </article>
+                <article class="who-card">
+                    <div class="who-icon">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
 
-        </div>
+                    <span class="card-label">MY PERSONALITY</span>
+                    <h3>Curious & Creative</h3>
+                    <p>Always exploring, learning and discovering new ideas.</p>
+                </article>
 
-    </section>
+                <article class="who-card">
+                    <div class="who-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
 
-    <section class="info-section">
+                    <span class="card-label">MY INTERESTS</span>
+                    <h3>Technology & Creativity</h3>
+                    <p>
+                        Information technology, website development,
+                        programming and artificial intelligence.
+                    </p>
+                </article>
 
-        <div class="section-heading">
-            <span>02 / MY INTERESTS</span>
-            <h2>Things I Enjoy</h2>
-        </div>
+            </div>
 
-        <div class="interest-list">
+        </section>
 
-            <div><i class="fa-solid fa-code"></i> Programming</div>
-            <div><i class="fa-solid fa-globe"></i> Website Development</div>
-            <div><i class="fa-solid fa-palette"></i> UI & Interface Design</div>
-            <div><i class="fa-solid fa-brain"></i> Artificial Intelligence</div>
-            <div><i class="fa-solid fa-wand-magic-sparkles"></i> Digital Creativity</div>
-            <div><i class="fa-solid fa-book-open"></i> Continuous Learning</div>
 
-        </div>
+        <!-- INTRODUCTION -->
+        <section class="section introduction-section">
 
-    </section>
+            <div class="section-heading">
+                <span>A LITTLE INTRODUCTION</span>
+                <h2>My Personal <span>Story.</span></h2>
+            </div>
 
-    <section class="vision">
+            <div class="story-card">
+                <div class="story-number">01</div>
 
-        <span>03 / MY DIRECTION</span>
+                <div class="story-content">
+                    <h3>Exploring. Learning. Creating.</h3>
 
-        <h2>Learning Today.<br><strong>Creating Tomorrow.</strong></h2>
+                    <p>
+                        Hello! I'm Nguyen Le Thanh Loc, from Huế, Vietnam.
+                        I have an interest in information technology,
+                        especially website design, programming and
+                        digital interfaces.
+                    </p>
+
+                    <p>
+                        I enjoy discovering how digital products work,
+                        experimenting with new ideas and gradually
+                        developing my knowledge and skills.
+                    </p>
+
+                    <p>
+                        I believe that every experience is an opportunity
+                        to learn something new and improve myself.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- VISION -->
+        <section class="section vision-section">
+
+            <div class="section-heading">
+                <span>MY VISION & FUTURE</span>
+                <h2>What I Want <span>To Build.</span></h2>
+                <p>
+                    My direction is to keep learning and growing
+                    through meaningful experiences.
+                </p>
+            </div>
+
+            <div class="vision-card">
+
+                <div class="vision-intro">
+                    <div class="vision-icon">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+
+                    <div>
+                        <span class="card-label">MY PERSONAL VISION</span>
+                        <h3>Building My Future Step by Step.</h3>
+                    </div>
+                </div>
+
+                <div class="vision-content">
+                    <p>
+                        I want to build a strong foundation of knowledge
+                        and continue developing in information technology,
+                        particularly in:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            UI Design & Digital Interfaces
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Programming & Website Development
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Artificial Intelligence
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Digital Creativity
+                        </li>
+                    </ul>
+
+                    <p>
+                        Beyond technical knowledge, I also want to improve
+                        communication, problem-solving, independence,
+                        adaptability and time management.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 / CONTACT INFORMATION -->
+        <section class="section contact-section" id="contact">
+
+            <div class="section-heading">
+                <span>02 / CONTACT INFORMATION</span>
+                <h2>Find Me <span>Online.</span></h2>
+                <p>Let's connect across the digital world.</p>
+            </div>
+
+            <div class="social-icons">
+
+                <a href="YOUR_FACEBOOK_URL"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook"
+                   class="social-link facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="YOUR_TIKTOK_URL"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="TikTok"
+                   class="social-link tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03 / BANKING -->
+        <section class="section banking-section" id="banking">
+
+            <div class="section-heading">
+                <span>03 / BANKING</span>
+                <h2>Banking <span>Information.</span></h2>
+                <p>Bank account information.</p>
+            </div>
+
+            <div class="banking-list">
+
+                <!-- VIETCOMBANK -->
+                <article class="banking-card">
+
+                    <div class="banking-top">
+                        <div class="banking-logo">
+                            <img
+                                src="https://cdn.upanhlaylink.com/i/rfDTD4G9.jpeg"
+                                alt="Vietcombank Logo">
+                        </div>
+
+                        <span class="banking-label">
+                            BANK ACCOUNT 01
+                        </span>
+                    </div>
+
+                    <div class="banking-info">
+                        <h3>VIETCOMBANK</h3>
+
+                        <div class="banking-detail">
+                            <span>ACCOUNT HOLDER</span>
+                            <strong>NGUYEN LE THANH LOC</strong>
+                        </div>
+
+                        <div class="banking-detail">
+                            <span>ACCOUNT NUMBER</span>
+                            <strong class="account-number" id="vcb-number">
+                                YOUR_VCB_ACCOUNT_NUMBER
+                            </strong>
+                        </div>
+                    </div>
+
+                    <button class="copy-bank"
+                            type="button"
+                            data-copy="vcb">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>SAO CHÉP</span>
+                    </button>
+
+                </article>
+
+
+                <!-- MB BANK -->
+                <article class="banking-card">
+
+                    <div class="banking-top">
+                        <div class="banking-logo">
+                            <img
+                                src="https://cdn.upanhlaylink.com/i/TxE5H3i5.jpeg"
+                                alt="MB Bank Logo">
+                        </div>
+
+                        <span class="banking-label">
+                            BANK ACCOUNT 02
+                        </span>
+                    </div>
+
+                    <div class="banking-info">
+                        <h3>MB BANK</h3>
+
+                        <div class="banking-detail">
+                            <span>ACCOUNT HOLDER</span>
+                            <strong>NGUYEN LE THANH LOC</strong>
+                        </div>
+
+                        <div class="banking-detail">
+                            <span>ACCOUNT NUMBER</span>
+                            <strong class="account-number" id="mb-number">
+                                YOUR_MB_ACCOUNT_NUMBER
+                            </strong>
+                        </div>
+                    </div>
+
+                    <button class="copy-bank"
+                            type="button"
+                            data-copy="mb">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>SAO CHÉP</span>
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="footer-logo">NLTL.</a>
 
         <p>
-            My goal is to continuously develop my knowledge,
-            explore technology, improve my creative thinking
-            and build meaningful digital experiences.
-            Every step forward is part of a journey toward
-            becoming a better version of myself.
+            Designed with creativity by
+            <strong>Nguyen Le Thanh Loc</strong>
         </p>
 
-    </section>
+        <span>
+            © <span id="current-year"></span>
+            Nguyen Le Thanh Loc. All Rights Reserved.
+        </span>
 
-    <footer>
-        © <span id="year"></span> Nguyen Le Thanh Loc.
-        All rights reserved.
     </footer>
-
-</main>
-
-<script src="js/about.js"></script>
 
 </body>
 </html>
