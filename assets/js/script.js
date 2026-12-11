@@ -1,1 +1,737 @@
 
+/* ========================================
+   HYBRID PORTFOLIO
+   Nguyen Le Thanh Loc
+======================================== */
+
+/* CLOCK */
+
+const clockElement = document.getElementById("clock");
+const yearElement = document.getElementById("year");
+
+function updateClock(){
+ const now = new Date();
+
+ if(clockElement){
+  clockElement.textContent = now.toLocaleTimeString("vi-VN",{
+   hour12:false
+  });
+ }
+
+ if(yearElement){
+  yearElement.textContent = now.getFullYear();
+ }
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+
+/* MOBILE MENU */
+
+const sidebar = document.getElementById("sidebar");
+const menuToggle = document.getElementById("menuToggle");
+
+menuToggle.addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+
+ const isOpen = sidebar.classList.contains("open");
+
+ menuToggle.innerHTML = isOpen
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+
+ menuToggle.setAttribute(
+  "aria-label",
+  isOpen?"Đóng menu":"Mở menu"
+ );
+});
+
+document.querySelectorAll(".nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.querySelectorAll(".nav a").forEach(item=>{
+   item.classList.remove("active");
+  });
+
+  link.classList.add("active");
+  sidebar.classList.remove("open");
+
+  menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  menuToggle.setAttribute("aria-label","Mở menu");
+ });
+});
+
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message){
+ const toast = document.getElementById("toast");
+
+ toast.textContent = message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer = setTimeout(()=>{
+  toast.classList.remove("show");
+ },2200);
+}
+
+
+/* NOTIFICATION */
+
+document.getElementById("notifyButton").addEventListener("click",()=>{
+ showToast("WELCOME TO MY PORTFOLIO");
+});
+
+
+/* THEME */
+
+let lightMode = false;
+
+document.getElementById("themeButton").addEventListener("click",()=>{
+ lightMode = !lightMode;
+
+ if(lightMode){
+  document.documentElement.style.setProperty("--bg","#e9e6f5");
+  document.documentElement.style.setProperty("--panel","rgba(255,255,255,.91)");
+  document.documentElement.style.setProperty("--text","#171326");
+  document.documentElement.style.setProperty("--muted","#625b76");
+
+  document.body.style.color="#171326";
+
+  showToast("LIGHT MODE");
+
+ }else{
+  document.documentElement.style.setProperty("--bg","#080713");
+  document.documentElement.style.setProperty("--panel","rgba(17,15,33,.86)");
+  document.documentElement.style.setProperty("--text","#f5f1ff");
+  document.documentElement.style.setProperty("--muted","#a29bb9");
+
+  document.body.style.color="";
+
+  showToast("DARK MODE");
+ }
+});
+
+
+/* SEARCH */
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keydown",event=>{
+ if(event.key!=="Enter") return;
+
+ const query = searchInput.value.trim().toLowerCase();
+
+ if(!query) return;
+
+ const targets = [
+  ...document.querySelectorAll(".hero,.card,.gallery-section")
+ ];
+
+ const match = targets.find(element=>
+  element.innerText.toLowerCase().includes(query)
+ );
+
+ if(match){
+  match.scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+
+  match.style.outline="1px solid #a16aff";
+
+  setTimeout(()=>{
+   match.style.outline="";
+  },1800);
+
+ }else{
+  showToast("NO MATCH FOUND");
+ }
+});
+
+
+/* MUSIC PLAYER */
+
+const audio = document.getElementById("audio");
+const musicModal = document.getElementById("musicModal");
+
+const openMusicButton = document.getElementById("musicSettingsButton");
+const closeMusicButton = document.getElementById("closeMusicModal");
+
+const modalMusicCover = document.getElementById("modalMusicCover");
+const modalMusicName = document.getElementById("modalMusicName");
+const modalMusicArtist = document.getElementById("modalMusicArtist");
+const modalMusicStatus = document.getElementById("modalMusicStatus");
+
+const modalPlayButton = document.getElementById("modalPlayButton");
+const modalPrevious = document.getElementById("modalPrevious");
+const modalNext = document.getElementById("modalNext");
+
+const modalProgress = document.getElementById("modalProgress");
+const modalProgressFill = document.getElementById("modalProgressFill");
+
+const modalCurrentTime = document.getElementById("modalCurrentTime");
+const modalDuration = document.getElementById("modalDuration");
+
+const modalVolume = document.getElementById("modalVolume");
+const playlistElement = document.getElementById("playlist");
+const playlistCount = document.getElementById("playlistCount");
+
+
+/* PLAYLIST */
+
+const playlistTracks = [
+ {
+  title:"Lofi Dreams",
+  artist:"Personal Playlist • Track 01",
+  src:"https://files.catbox.moe/bfah0b.mp3",
+  cover:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"
+ },
+ {
+  title:"Track 02",
+  artist:"Personal Playlist • Track 02",
+  src:"https://files.catbox.moe/67sb4b.mp3",
+  cover:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"
+ }
+];
+
+let currentTrackIndex = 0;
+
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds)) return "00:00";
+
+ const minutes = Math.floor(seconds/60);
+ const secs = Math.floor(seconds%60);
+
+ return String(minutes).padStart(2,"0")+":"+
+        String(secs).padStart(2,"0");
+}
+
+
+/* MODAL */
+
+function openMusicModal(){
+ musicModal.classList.add("open");
+ musicModal.setAttribute("aria-hidden","false");
+
+ document.body.classList.add("modal-open");
+}
+
+function hideMusicModal(){
+ musicModal.classList.remove("open");
+ musicModal.setAttribute("aria-hidden","true");
+
+ document.body.classList.remove("modal-open");
+}
+
+openMusicButton.addEventListener("click",openMusicModal);
+closeMusicButton.addEventListener("click",hideMusicModal);
+
+musicModal.addEventListener("click",event=>{
+ if(event.target===musicModal){
+  hideMusicModal();
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(
+  event.key==="Escape" &&
+  musicModal.classList.contains("open")
+ ){
+  hideMusicModal();
+ }
+});
+
+
+/* PLAYLIST RENDER */
+
+function renderPlaylist(){
+
+ playlistElement.innerHTML = "";
+
+ playlistCount.textContent =
+  String(playlistTracks.length).padStart(2,"0")+
+  " TRACKS";
+
+ playlistTracks.forEach((track,index)=>{
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "playlist-track";
+
+  const image = document.createElement("img");
+
+  image.src = track.cover;
+  image.alt = "";
+
+  const info = document.createElement("span");
+
+  info.className = "track-info";
+
+  const title = document.createElement("strong");
+
+  title.textContent = track.title;
+
+  const artist = document.createElement("small");
+
+  artist.textContent = track.artist;
+
+  info.append(title,artist);
+
+  const indicator = document.createElement("i");
+
+  indicator.className = "fa-solid fa-music track-indicator";
+
+  button.append(image,info,indicator);
+
+  button.addEventListener("click",()=>{
+   if(index===currentTrackIndex && !audio.paused){
+    return;
+   }
+
+   loadTrack(index,true);
+  });
+
+  playlistElement.appendChild(button);
+ });
+
+ updatePlaylistActive();
+}
+
+
+function updatePlaylistActive(){
+
+ document.querySelectorAll(".playlist-track").forEach((item,index)=>{
+
+  const active = index===currentTrackIndex;
+
+  item.classList.toggle("active",active);
+
+  const indicator = item.querySelector(".track-indicator");
+
+  if(indicator){
+   indicator.className =
+    active && !audio.paused
+     ? "fa-solid fa-volume-high track-indicator"
+     : "fa-solid fa-music track-indicator";
+  }
+ });
+}
+
+
+/* LOAD TRACK */
+
+function loadTrack(index,autoplay=false){
+
+ if(index<0 || index>=playlistTracks.length) return;
+
+ currentTrackIndex = index;
+
+ const track = playlistTracks[currentTrackIndex];
+
+ audio.pause();
+
+ audio.src = track.src;
+ audio.load();
+
+ modalMusicCover.src = track.cover;
+ modalMusicName.textContent = track.title;
+ modalMusicArtist.textContent = track.artist;
+ modalMusicStatus.textContent = "Ready to play";
+
+ modalCurrentTime.textContent = "00:00";
+ modalDuration.textContent = "00:00";
+
+ modalProgressFill.style.width = "0%";
+
+ modalProgress.setAttribute("aria-valuenow","0");
+
+ updatePlaylistActive();
+ updatePlayButton();
+
+ if(autoplay){
+  playMusic();
+ }
+}
+
+
+/* PLAY / PAUSE */
+
+function updatePlayButton(){
+
+ modalPlayButton.innerHTML = audio.paused
+  ? '<i class="fa-solid fa-play"></i>'
+  : '<i class="fa-solid fa-pause"></i>';
+
+ modalPlayButton.setAttribute(
+  "aria-label",
+  audio.paused?"Phát nhạc":"Tạm dừng"
+ );
+
+ updatePlaylistActive();
+}
+
+
+async function playMusic(){
+
+ if(!audio.src){
+  showToast("NO TRACK SELECTED");
+  return;
+ }
+
+ try{
+
+  await audio.play();
+
+ }catch(error){
+
+  modalMusicStatus.textContent = "Unable to play audio";
+
+  showToast("CANNOT PLAY THIS AUDIO");
+ }
+
+ updatePlayButton();
+}
+
+
+function toggleMusic(){
+
+ if(audio.paused){
+  playMusic();
+ }else{
+  audio.pause();
+ }
+}
+
+
+/* NEXT / PREVIOUS */
+
+function nextTrack(){
+
+ const nextIndex =
+  (currentTrackIndex+1)%playlistTracks.length;
+
+ loadTrack(nextIndex,true);
+}
+
+
+function previousTrack(){
+
+ const previousIndex =
+  (currentTrackIndex-1+playlistTracks.length)%playlistTracks.length;
+
+ loadTrack(previousIndex,true);
+}
+
+
+modalPlayButton.addEventListener("click",toggleMusic);
+modalNext.addEventListener("click",nextTrack);
+modalPrevious.addEventListener("click",previousTrack);
+
+
+/* AUDIO EVENTS */
+
+audio.addEventListener("loadedmetadata",()=>{
+ modalDuration.textContent = formatTime(audio.duration);
+});
+
+
+audio.addEventListener("timeupdate",()=>{
+
+ modalCurrentTime.textContent = formatTime(audio.currentTime);
+
+ if(audio.duration){
+
+  const percentage =
+   audio.currentTime/audio.duration*100;
+
+  modalProgressFill.style.width = percentage+"%";
+
+  modalProgress.setAttribute(
+   "aria-valuenow",
+   String(Math.round(percentage))
+  );
+ }
+});
+
+
+audio.addEventListener("play",()=>{
+
+ modalMusicStatus.textContent = "Now playing";
+
+ updatePlayButton();
+});
+
+
+audio.addEventListener("pause",()=>{
+
+ if(audio.currentTime>0 && !audio.ended){
+  modalMusicStatus.textContent = "Paused";
+ }
+
+ updatePlayButton();
+});
+
+
+audio.addEventListener("ended",()=>{
+
+ modalMusicStatus.textContent = "Track finished";
+
+ nextTrack();
+});
+
+
+audio.addEventListener("error",()=>{
+
+ modalMusicStatus.textContent = "Audio unavailable";
+
+ showToast("AUDIO SOURCE ERROR");
+
+ updatePlayButton();
+});
+
+
+/* SEEK */
+
+function seekAudio(clientX){
+
+ if(!Number.isFinite(audio.duration) || audio.duration<=0){
+  return;
+ }
+
+ const rect = modalProgress.getBoundingClientRect();
+
+ const ratio = Math.max(
+  0,
+  Math.min(1,(clientX-rect.left)/rect.width)
+ );
+
+ audio.currentTime = ratio*audio.duration;
+}
+
+
+modalProgress.addEventListener("click",event=>{
+ seekAudio(event.clientX);
+});
+
+
+modalProgress.addEventListener("keydown",event=>{
+
+ if(!Number.isFinite(audio.duration)) return;
+
+ if(event.key==="ArrowRight"){
+
+  audio.currentTime = Math.min(
+   audio.duration,
+   audio.currentTime+5
+  );
+
+ }else if(event.key==="ArrowLeft"){
+
+  audio.currentTime = Math.max(
+   0,
+   audio.currentTime-5
+  );
+ }
+});
+
+
+/* VOLUME */
+
+modalVolume.addEventListener("input",()=>{
+
+ audio.volume = Number(modalVolume.value);
+ audio.muted = false;
+});
+
+audio.volume = Number(modalVolume.value);
+
+
+/* INITIALIZE MUSIC */
+
+renderPlaylist();
+loadTrack(0,false);
+
+
+/* COUNTERS */
+
+const skillCount =
+ document.querySelectorAll(".skill").length;
+
+const projectCount =
+ document.querySelectorAll(".project").length;
+
+document.getElementById("heroSkills").textContent =
+ skillCount+"+";
+
+document.getElementById("heroProjects").textContent =
+ String(projectCount).padStart(2,"0")+"+";
+
+
+/* PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame = null;
+
+
+function resizeCanvas(){
+
+ const ratio = Math.min(
+  window.devicePixelRatio||1,
+  2
+ );
+
+ canvas.width = window.innerWidth*ratio;
+ canvas.height = window.innerHeight*ratio;
+
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+
+ particles = [];
+
+ const count = Math.min(
+  75,
+  Math.floor(window.innerWidth/13)
+ );
+
+ for(let i=0;i<count;i++){
+
+  particles.push({
+
+   x:Math.random()*window.innerWidth,
+
+   y:Math.random()*window.innerHeight,
+
+   size:Math.random()*2+.5,
+
+   speed:Math.random()*.4+.1,
+
+   alpha:Math.random()*.5+.15
+
+  });
+ }
+}
+
+
+function animateParticles(){
+
+ if(document.hidden || !ctx) return;
+
+ ctx.clearRect(
+  0,
+  0,
+  window.innerWidth,
+  window.innerHeight
+ );
+
+ particles.forEach(p=>{
+
+  ctx.beginPath();
+
+  ctx.arc(
+   p.x,
+   p.y,
+   p.size,
+   0,
+   Math.PI*2
+  );
+
+  ctx.fillStyle=`rgba(173,125,255,${p.alpha})`;
+
+  ctx.fill();
+
+  p.y-=p.speed;
+
+  if(p.y<-5){
+
+   p.y=window.innerHeight+5;
+
+   p.x=Math.random()*window.innerWidth;
+  }
+ });
+
+ animationFrame=requestAnimationFrame(animateParticles);
+}
+
+
+function startParticles(){
+
+ if(animationFrame!==null || document.hidden){
+  return;
+ }
+
+ animateParticles();
+}
+
+
+function stopParticles(){
+
+ if(animationFrame!==null){
+
+  cancelAnimationFrame(animationFrame);
+
+  animationFrame=null;
+ }
+}
+
+
+resizeCanvas();
+startParticles();
+
+
+window.addEventListener("resize",()=>{
+ resizeCanvas();
+});
+
+
+document.addEventListener("visibilitychange",()=>{
+
+ if(document.hidden){
+
+  stopParticles();
+
+ }else{
+
+  startParticles();
+ }
+});
+
+
+/* ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll(
+ "#home,#about,#skills,#projects,#gallery,#blog,#contact"
+);
+
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(!entry.isIntersecting) return;
+
+  const id = entry.target.id;
+
+  document.querySelectorAll(".nav a").forEach(link=>{
+
+   link.classList.toggle(
+    "active",
+    link.getAttribute("href")==="#"+id
+   );
+  });
+ });
+
+},{threshold:.35});
+
+
+sections.forEach(section=>{
+ observer.observe(section);
+});
