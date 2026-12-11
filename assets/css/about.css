@@ -1,12 +1,10 @@
 
 /* ==================================================
    ABOUT ME - NGUYEN LE THANH LOC
-   Theme: Dark Purple / Modern Glassmorphism
+   DARK PURPLE / GLASSMORPHISM
 ================================================== */
 
-/* =========================
-   01. ROOT & RESET
-========================= */
+/* 01. ROOT */
 
 :root {
     --background: #080713;
@@ -31,6 +29,8 @@
     --transition: 0.3s ease;
 }
 
+/* 02. RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -45,10 +45,13 @@ html {
 body {
     min-height: 100vh;
     overflow-x: hidden;
+
     background: var(--background);
     color: var(--text);
+
     font-family: var(--font);
     line-height: 1.6;
+
     -webkit-font-smoothing: antialiased;
 }
 
@@ -71,9 +74,7 @@ img {
     background: rgba(139, 92, 246, 0.55);
 }
 
-/* =========================
-   02. BACKGROUND
-========================= */
+/* 03. BACKGROUND */
 
 .background-glow {
     position: fixed;
@@ -87,8 +88,10 @@ img {
 .background-glow::after {
     content: "";
     position: absolute;
+
     width: 480px;
     height: 480px;
+
     border-radius: 50%;
     filter: blur(130px);
     opacity: 0.15;
@@ -111,6 +114,7 @@ img {
     inset: 0;
     z-index: -1;
     pointer-events: none;
+
     opacity: 0.12;
 
     background-image:
@@ -133,9 +137,7 @@ img {
     );
 }
 
-/* =========================
-   03. HEADER
-========================= */
+/* 04. HEADER */
 
 .header {
     position: sticky;
@@ -186,9 +188,11 @@ img {
 
 .navigation a {
     position: relative;
+
     color: var(--muted);
     font-size: 12px;
     font-weight: 500;
+
     transition: var(--transition);
 }
 
@@ -239,6 +243,7 @@ img {
 
 .menu-toggle {
     display: none;
+
     width: 42px;
     height: 42px;
 
@@ -251,13 +256,13 @@ img {
     cursor: pointer;
 }
 
-/* =========================
-   04. COMMON SECTION
-========================= */
+/* 05. COMMON SECTION */
 
 .section {
     position: relative;
+
     width: min(var(--container), 90%);
+
     margin: 0 auto;
     padding: 100px 0;
 }
@@ -278,6 +283,7 @@ img {
 
 .section-heading h2 {
     color: var(--text);
+
     font-size: clamp(30px, 4vw, 43px);
     font-weight: 800;
     line-height: 1.2;
@@ -297,23 +303,21 @@ img {
     line-height: 1.8;
 }
 
-/* =========================
-   05. HERO
-========================= */
+/* 06. HERO */
 
 .hero {
     position: relative;
 
     width: min(var(--container), 90%);
-    min-height: 650px;
+    min-height: 580px;
 
     margin: 0 auto;
-    padding: 100px 0 90px;
+    padding: 85px 0 90px;
 
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.2fr 0.8fr;
     align-items: center;
-    gap: 65px;
+    gap: 45px;
 }
 
 .hero-content {
@@ -352,7 +356,7 @@ img {
 }
 
 .hero h1 {
-    font-size: clamp(42px, 6vw, 70px);
+    font-size: clamp(42px, 6vw, 68px);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -3px;
@@ -382,7 +386,6 @@ img {
     color: #fff;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.5px;
 
     border: 1px solid rgba(167, 139, 250, 0.4);
     border-radius: 12px;
@@ -403,26 +406,30 @@ img {
 }
 
 .hero-button i {
-    transition: transform var(--transition);
+    transition: var(--transition);
 }
 
 .hero-button:hover i {
     transform: translateY(3px);
 }
 
+/* AVATAR - SMALLER */
+
 .hero-visual {
     position: relative;
+
     width: 100%;
-    max-width: 400px;
+    max-width: 290px;
+
     margin: 0 auto;
 }
 
 .image-frame {
     position: relative;
-    padding: 13px;
+    padding: 10px;
 
     border: 1px solid rgba(167, 139, 250, 0.4);
-    border-radius: 25px;
+    border-radius: 20px;
 
     background: rgba(167, 139, 250, 0.06);
 
@@ -436,42 +443,44 @@ img {
     object-fit: cover;
     object-position: center;
 
-    border-radius: 17px;
+    border-radius: 14px;
 }
 
 .image-decoration {
     position: absolute;
-    top: -18px;
-    right: -18px;
+    top: -14px;
+    right: -14px;
 
-    width: 100px;
-    height: 100px;
+    width: 75px;
+    height: 75px;
 
     border-top: 2px solid var(--primary);
     border-right: 2px solid var(--primary);
-    border-radius: 0 20px 0 0;
+
+    border-radius: 0 18px 0 0;
 }
 
 .floating-label {
     position: absolute;
-    right: -20px;
-    bottom: 35px;
+    right: -15px;
+    bottom: 25px;
 
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 
-    padding: 14px 18px;
+    padding: 11px 14px;
 
     color: var(--text);
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
 
     border: 1px solid var(--border);
     border-radius: 12px;
 
     background: rgba(16, 14, 32, 0.92);
+
     backdrop-filter: blur(15px);
 }
 
@@ -490,14 +499,11 @@ img {
     letter-spacing: 2px;
 }
 
-/* =========================
-   06. WHO I AM
-   Compact design
-========================= */
+/* 07. WHO I AM - COMPACT */
 
 .who-section {
-    padding-top: 65px;
-    padding-bottom: 65px;
+    padding-top: 60px;
+    padding-bottom: 60px;
 }
 
 .who-section .section-heading {
@@ -530,10 +536,11 @@ img {
 
 .who-card {
     position: relative;
-    min-width: 0;
-    min-height: 165px;
 
-    padding: 18px;
+    min-width: 0;
+    min-height: 155px;
+
+    padding: 17px;
 
     overflow: hidden;
 
@@ -561,13 +568,14 @@ img {
 
     border-radius: 50%;
     background: rgba(167, 139, 250, 0.13);
-    filter: blur(35px);
 
+    filter: blur(35px);
     pointer-events: none;
 }
 
 .who-card:hover {
     transform: translateY(-5px);
+
     border-color: rgba(167, 139, 250, 0.55);
 
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
@@ -583,7 +591,7 @@ img {
     align-items: center;
     justify-content: center;
 
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 
     color: var(--primary);
     font-size: 14px;
@@ -596,8 +604,8 @@ img {
 
 .card-label {
     display: block;
-    color: var(--primary);
 
+    color: var(--primary);
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -620,9 +628,7 @@ img {
     line-height: 1.6;
 }
 
-/* =========================
-   07. INTRODUCTION / STORY
-========================= */
+/* 08. STORY */
 
 .introduction-section {
     padding-top: 75px;
@@ -676,99 +682,7 @@ img {
     margin-bottom: 0;
 }
 
-/* =========================
-   08. VISION
-========================= */
-
-.vision-section {
-    padding-top: 75px;
-}
-
-.vision-card {
-    padding: 32px;
-
-    border: 1px solid var(--border);
-    border-radius: 20px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(167, 139, 250, 0.1),
-        rgba(20, 18, 35, 0.85)
-    );
-}
-
-.vision-intro {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-
-    padding-bottom: 25px;
-    border-bottom: 1px solid var(--border);
-}
-
-.vision-icon {
-    flex-shrink: 0;
-
-    width: 52px;
-    height: 52px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: var(--primary);
-    font-size: 20px;
-
-    border: 1px solid var(--border);
-    border-radius: 15px;
-
-    background: rgba(167, 139, 250, 0.1);
-}
-
-.vision-intro h3 {
-    margin-top: 5px;
-
-    color: var(--text);
-    font-size: 19px;
-    font-weight: 700;
-}
-
-.vision-content {
-    padding-top: 25px;
-}
-
-.vision-content p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.vision-content ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px 25px;
-
-    margin: 22px 0;
-    list-style: none;
-}
-
-.vision-content li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: var(--text);
-    font-size: 12px;
-}
-
-.vision-content li i {
-    color: var(--primary);
-    font-size: 12px;
-}
-
-/* =========================
-   09. CONTACT
-========================= */
+/* 09. CONTACT */
 
 .contact-section {
     padding-top: 75px;
@@ -845,9 +759,7 @@ img {
     transform: scale(0.96);
 }
 
-/* =========================
-   10. BANKING
-========================= */
+/* 10. BANKING */
 
 .banking-section {
     padding-top: 75px;
@@ -895,8 +807,8 @@ img {
 
     border-radius: 50%;
     background: rgba(167, 139, 250, 0.12);
-    filter: blur(45px);
 
+    filter: blur(45px);
     pointer-events: none;
 }
 
@@ -928,7 +840,6 @@ img {
     justify-content: center;
 
     padding: 8px;
-
     overflow: hidden;
 
     border-radius: 16px;
@@ -1028,9 +939,7 @@ img {
     background: rgba(134, 239, 172, 0.08);
 }
 
-/* =========================
-   11. FOOTER
-========================= */
+/* 11. FOOTER */
 
 .footer {
     display: flex;
@@ -1072,19 +981,21 @@ img {
     letter-spacing: 0.5px;
 }
 
-/* =========================
-   12. RESPONSIVE - TABLET
-========================= */
+/* 12. TABLET */
 
 @media (max-width: 900px) {
 
     .hero {
-        min-height: 580px;
-        gap: 35px;
+        min-height: 540px;
+        gap: 30px;
     }
 
     .hero h1 {
         font-size: clamp(38px, 5.5vw, 55px);
+    }
+
+    .hero-visual {
+        max-width: 260px;
     }
 
     .who-grid {
@@ -1093,7 +1004,7 @@ img {
     }
 
     .who-card {
-        min-height: 150px;
+        min-height: 145px;
     }
 
     .section {
@@ -1102,9 +1013,7 @@ img {
     }
 }
 
-/* =========================
-   13. RESPONSIVE - MOBILE
-========================= */
+/* 13. MOBILE */
 
 @media (max-width: 700px) {
 
@@ -1166,13 +1075,15 @@ img {
         justify-content: center;
     }
 
+    /* HERO */
+
     .hero {
         min-height: auto;
 
         grid-template-columns: 1fr;
-        gap: 55px;
+        gap: 40px;
 
-        padding-top: 75px;
+        padding-top: 70px;
         padding-bottom: 85px;
     }
 
@@ -1198,17 +1109,33 @@ img {
         margin-top: 25px;
     }
 
+    /* SMALL AVATAR */
+
     .hero-visual {
-        width: 85%;
-        max-width: 330px;
+        width: 65%;
+        max-width: 230px;
+    }
+
+    .image-frame {
+        padding: 8px;
+        border-radius: 17px;
+    }
+
+    .profile-image {
+        border-radius: 12px;
+    }
+
+    .image-decoration {
+        width: 60px;
+        height: 60px;
     }
 
     .floating-label {
         right: -12px;
-        bottom: 25px;
+        bottom: 20px;
 
-        padding: 11px 13px;
-        font-size: 8px;
+        padding: 10px 12px;
+        font-size: 7px;
     }
 
     .hero-bottom {
@@ -1216,8 +1143,11 @@ img {
         font-size: 7px;
     }
 
+    /* COMMON SECTION */
+
     .section {
         width: 90%;
+
         padding-top: 60px;
         padding-bottom: 60px;
     }
@@ -1234,7 +1164,7 @@ img {
         font-size: 11px;
     }
 
-    /* WHO I AM - MOBILE */
+    /* WHO I AM */
 
     .who-section {
         padding-top: 45px;
@@ -1255,14 +1185,15 @@ img {
     }
 
     .who-card {
-        min-height: 140px;
-        padding: 13px;
+        min-height: 135px;
+        padding: 12px;
         border-radius: 14px;
     }
 
     .who-icon {
         width: 32px;
         height: 32px;
+
         margin-bottom: 10px;
         font-size: 13px;
     }
@@ -1286,6 +1217,7 @@ img {
     .story-card {
         grid-template-columns: 1fr;
         gap: 15px;
+
         padding: 23px;
     }
 
@@ -1301,40 +1233,6 @@ img {
         font-size: 11px;
     }
 
-    /* VISION */
-
-    .vision-card {
-        padding: 22px;
-    }
-
-    .vision-intro {
-        align-items: flex-start;
-        gap: 13px;
-    }
-
-    .vision-icon {
-        width: 43px;
-        height: 43px;
-        font-size: 17px;
-    }
-
-    .vision-intro h3 {
-        font-size: 15px;
-    }
-
-    .vision-content p {
-        font-size: 11px;
-    }
-
-    .vision-content ul {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    .vision-content li {
-        font-size: 11px;
-    }
-
     /* CONTACT */
 
     .social-icons {
@@ -1344,6 +1242,7 @@ img {
     .social-link {
         width: 65px;
         height: 65px;
+
         font-size: 25px;
         border-radius: 17px;
     }
@@ -1371,9 +1270,7 @@ img {
     }
 }
 
-/* =========================
-   14. SMALL MOBILE
-========================= */
+/* 14. SMALL MOBILE */
 
 @media (max-width: 380px) {
 
@@ -1393,13 +1290,18 @@ img {
         font-size: 36px;
     }
 
+    .hero-visual {
+        width: 62%;
+        max-width: 205px;
+    }
+
     .who-grid {
         gap: 8px;
     }
 
     .who-card {
         padding: 11px;
-        min-height: 135px;
+        min-height: 130px;
     }
 
     .who-card h3 {
@@ -1415,9 +1317,7 @@ img {
     }
 }
 
-/* =========================
-   15. ACCESSIBILITY
-========================= */
+/* 15. ACCESSIBILITY */
 
 a:focus-visible,
 button:focus-visible {
@@ -1426,6 +1326,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
