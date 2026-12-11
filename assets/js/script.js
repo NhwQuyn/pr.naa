@@ -186,16 +186,16 @@ const playlistCount = document.getElementById("playlistCount");
 
 const playlistTracks = [
  {
-  title:"Lofi Dreams",
+  title:"Người Khóc Cùng Anh",
   artist:"Personal Playlist • Track 01",
-  src:"https://files.catbox.moe/bfah0b.mp3",
-  cover:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"
+  src:"https://files.catbox.moe/u9m9j7.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/f8P3cxuN.jpeg"
  },
  {
-  title:"Track 02",
+  title:"Ngủ Ngon Nhé Vợ Tương Lai",
   artist:"Personal Playlist • Track 02",
-  src:"https://files.catbox.moe/67sb4b.mp3",
-  cover:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"
+  src:"https://files.catbox.moe/qay9r2.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/d9TSNsvg.jpeg"
  }
 ];
 
