@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080713">
+<meta name="description" content="Personal Portfolio - Nguyen Le Thanh Loc">
+
+<title>Nguyen Le Thanh Loc | Hybrid Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- CSS -->
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+<canvas id="particles"></canvas>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Mở menu">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+<a href="#home" class="logo">
+<div class="logo-mark">NL</div>
+<div class="logo-name">Nguyen Le<br>Thanh Loc</div>
+</a>
+
+<nav class="nav">
+<a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a>
+<a href="#about"><i class="fa-regular fa-user"></i> About</a>
+<a href="#skills"><i class="fa-solid fa-atom"></i> Skills</a>
+<a href="#projects"><i class="fa-regular fa-folder-open"></i> Projects</a>
+<a href="#gallery"><i class="fa-regular fa-image"></i> Gallery</a>
+<a href="#blog"><i class="fa-regular fa-file-lines"></i> Blog</a>
+<a href="#contact"><i class="fa-regular fa-envelope"></i> Contact</a>
+</nav>
+
+<div class="sidebar-bottom">
+
+<div class="quote-card">
+<p>"Code today,<br>Create tomorrow."</p>
+<span>CREATIVE MINDSET</span>
+</div>
+
+<div class="socials">
+<a href="https://github.com/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+<a href="https://youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://discord.com/" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+<a href="https://telegram.org/" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+</div>
+
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input id="searchInput" type="search" placeholder="Search...">
+</div>
+
+<div class="topbar-right">
+
+<button class="icon-btn" id="themeButton" aria-label="Đổi giao diện" title="Theme">
+<i class="fa-solid fa-sun"></i>
+</button>
+
+<button class="icon-btn" id="notifyButton" aria-label="Thông báo" title="Notifications">
+<i class="fa-regular fa-bell"></i>
+</button>
+
+<button class="icon-btn" id="musicSettingsButton" aria-label="Music Settings" title="Music Settings">
+<i class="fa-solid fa-gear"></i>
+</button>
+
+<a href="#contact" class="connect-btn">
+Let's Connect <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+<div class="clock" id="clock">00:00:00</div>
+
+</div>
+</header>
+
+<div class="content">
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-label">
+<span></span>
+Hello, I'm
+</div>
+
+<div class="hero-identity">
+
+<img
+src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg"
+alt="Nguyen Le Thanh Loc"
+class="hero-avatar"
+loading="eager"
+>
+
+<div class="hero-name-block">
+
+<h1>
+Nguyen Le<br>
+<span class="name-highlight">Thanh Loc</span>
+<i class="fa-solid fa-circle-check verified"></i>
+</h1>
+
+<div class="hero-role">
+<span>Developer</span> &amp; Designer
+</div>
+
+</div>
+</div>
+
+<p class="hero-description">
+Passionate about technology, always exploring new ideas and building digital experiences. Constantly learning, creating and improving.
+</p>
+
+<div class="hero-actions">
+
+<a href="#projects" class="btn btn-primary">
+Explore My Work <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+<a href="#contact" class="btn btn-outline">
+Contact Me <i class="fa-regular fa-paper-plane"></i>
+</a>
+
+</div>
+
+<div class="hero-stats">
+
+<div class="hero-stat">
+<i class="fa-solid fa-folder-open"></i>
+<div><strong id="heroProjects">03+</strong><small>Projects</small></div>
+</div>
+
+<div class="hero-stat">
+<i class="fa-solid fa-shapes"></i>
+<div><strong id="heroSkills">12+</strong><small>Skills</small></div>
+</div>
+
+<div class="hero-stat">
+<i class="fa-solid fa-eye"></i>
+<div><strong>1.5K+</strong><small>Visitors</small></div>
+</div>
+
+</div>
+</div>
+
+<div class="hero-art">
+<div class="hero-moon"></div>
+</div>
+
+</section>
+
+<!-- ABOUT + SKILLS -->
+
+<div class="grid top-grid">
+
+<section class="card" id="about">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-solid fa-user"></i> About Me</h2>
+<a href="#contact" class="card-link">About Me <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<div class="about-content">
+
+<img class="about-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Workspace">
+
+<div class="about-text">
+I'm a person who loves technology, design and creativity. I enjoy turning ideas into reality through code.
+<br>
+<a href="#contact">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+</div>
+</section>
+
+<section class="card" id="skills">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-solid fa-gear"></i> Skills</h2>
+<a href="#skills" class="card-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<div class="skill-list">
+
+<div class="skill"><i class="fa-brands fa-html5"></i> HTML5</div>
+<div class="skill"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+<div class="skill"><i class="fa-brands fa-js"></i> JavaScript</div>
+<div class="skill"><i class="fa-brands fa-react"></i> React</div>
+<div class="skill"><i class="fa-brands fa-vuejs"></i> Vue.js</div>
+<div class="skill"><i class="fa-brands fa-node-js"></i> Node.js</div>
+<div class="skill"><i class="fa-brands fa-python"></i> Python</div>
+<div class="skill"><i class="fa-brands fa-git-alt"></i> Git</div>
+<div class="skill"><i class="fa-brands fa-docker"></i> Docker</div>
+<div class="skill"><i class="fa-brands fa-figma"></i> Figma</div>
+<div class="skill"><i class="fa-brands fa-linux"></i> Linux</div>
+<div class="skill"><i class="fa-solid fa-database"></i> SQL</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- PROJECTS + STATISTICS + CONTACT -->
+
+<div class="grid bottom-grid">
+
+<section class="card" id="projects">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-solid fa-briefcase"></i> My Projects</h2>
+<a href="#projects" class="card-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<div class="projects">
+
+<article class="project">
+<img class="project-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" alt="Portfolio Website">
+<h3>Portfolio Website</h3>
+<p>Personal Profile</p>
+</article>
+
+<article class="project">
+<img class="project-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="Dashboard UI">
+<h3>Dashboard UI</h3>
+<p>Admin Panel</p>
+</article>
+
+<article class="project">
+<img class="project-image" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Creative Project">
+<h3>Creative Design</h3>
+<p>Digital Experience</p>
+</article>
+
+</div>
+</section>
+
+<section class="card" id="statistics">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-solid fa-chart-column"></i> Statistics</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="ring" style="--value:95%;--ring-color:#9854ff"><strong>95%</strong></div>
+<span>Projects</span>
+</div>
+
+<div class="stat">
+<div class="ring" style="--value:98%;--ring-color:#28baff"><strong>98%</strong></div>
+<span>Skills</span>
+</div>
+
+<div class="stat">
+<div class="ring" style="--value:100%;--ring-color:#d94aff"><strong>100%</strong></div>
+<span>Passion</span>
+</div>
+
+</div>
+</section>
+
+<section class="card contact-card" id="contact">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-solid fa-paper-plane"></i> Contact</h2>
+</div>
+
+<p class="contact-description">
+Let's talk for great ideas! Feel free to connect with me.
+</p>
+
+<div class="contact-buttons">
+
+<a class="contact-button" href="https://t.me/" target="_blank" rel="noopener">
+<i class="fa-brands fa-telegram"></i> Telegram
+</a>
+
+<a class="contact-button" href="mailto:your-email@example.com">
+<i class="fa-regular fa-envelope"></i> Email
+</a>
+
+</div>
+
+<div class="contact-decoration">
+<i class="fa-solid fa-paper-plane"></i>
+</div>
+
+</section>
+</div>
+
+<!-- GALLERY -->
+
+<section class="card gallery-section" id="gallery">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-regular fa-images"></i> My Gallery</h2>
+<span class="card-link">Visual Collection</span>
+</div>
+
+<div class="gallery">
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Night sky" loading="lazy">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Nature" loading="lazy">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Night landscape" loading="lazy">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Ocean" loading="lazy">
+</div>
+
+</div>
+</section>
+
+<!-- BLOG -->
+
+<section class="card gallery-section" id="blog">
+
+<div class="card-heading">
+<h2 class="card-title"><i class="fa-regular fa-pen-to-square"></i> Notes & Thoughts</h2>
+<span class="card-link">My Journal</span>
+</div>
+
+<p class="about-text">
+Every day is an opportunity to learn something new. I believe in continuous learning, creative thinking and building meaningful digital experiences.
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<span>© <strong id="year"></strong> Nguyen Le Thanh Loc. All rights reserved.</span>
+<span>Designed with <strong>♥</strong> and creativity.</span>
+
+</footer>
+
+</div>
+</main>
+</div>
+
+<!-- MUSIC SETTINGS MODAL -->
+
+<div class="music-modal" id="musicModal" aria-hidden="true">
+
+<div class="music-modal-panel" role="dialog" aria-modal="true" aria-labelledby="musicModalTitle">
+
+<div class="music-modal-header">
+
+<div>
+<span class="music-eyebrow">PERSONAL PLAYLIST</span>
+<h2 id="musicModalTitle"><i class="fa-solid fa-music"></i> Music Settings</h2>
+</div>
+
+<button class="music-close" id="closeMusicModal" aria-label="Đóng">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+</div>
+
+<div class="music-now-playing">
+
+<img id="modalMusicCover" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400" alt="Music cover">
+
+<div class="music-now-info">
+<strong id="modalMusicName">Lofi Dreams</strong>
+<span id="modalMusicArtist">Personal Playlist</span>
+<small id="modalMusicStatus">Ready to play</small>
+</div>
+
+</div>
+
+<div class="modal-progress-area">
+
+<div class="progress" id="modalProgress" role="slider" aria-label="Tiến trình bài hát" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+<div class="progress-fill" id="modalProgressFill"></div>
+</div>
+
+<div class="music-time">
+<span id="modalCurrentTime">00:00</span>
+<span id="modalDuration">00:00</span>
+</div>
+
+</div>
+
+<div class="modal-controls">
+
+<button id="modalPrevious" aria-label="Bài trước">
+<i class="fa-solid fa-backward-step"></i>
+</button>
+
+<button id="modalPlayButton" class="modal-play" aria-label="Phát nhạc">
+<i class="fa-solid fa-play"></i>
+</button>
+
+<button id="modalNext" aria-label="Bài tiếp theo">
+<i class="fa-solid fa-forward-step"></i>
+</button>
+
+</div>
+
+<div class="volume-row">
+<i class="fa-solid fa-volume-low"></i>
+<input id="modalVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Âm lượng">
+<i class="fa-solid fa-volume-high"></i>
+</div>
+
+<div class="playlist-heading">
+<strong>Playlist</strong>
+<span id="playlistCount">02 TRACKS</span>
+</div>
+
+<div class="playlist" id="playlist"></div>
+
+</div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<div class="toast" id="toast" role="status">WELCOME</div>
+
+<!-- JAVASCRIPT -->
+<script src="assets/js/script.js" defer></script>
+
+</body>
+</html>
