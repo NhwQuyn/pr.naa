@@ -1,0 +1,79 @@
+/* ========================================
+   FOOTER LOGO
+   Nguyen Le Thanh Loc
+======================================== */
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+/* LOGO */
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 75px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.footer-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .35s ease, filter .35s ease;
+}
+
+.footer-logo:hover img {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 10px rgba(134, 71, 255, .5));
+}
+
+/* FOOTER TEXT */
+
+.footer p {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.footer p strong {
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+.footer > span {
+    color: rgba(245, 241, 255, .45);
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 28px 15px;
+        gap: 12px;
+    }
+
+    .footer-logo {
+        width: 95px;
+        height: 65px;
+    }
+
+    .footer p {
+        font-size: 12px;
+    }
+
+    .footer > span {
+        font-size: 10px;
+    }
+}
