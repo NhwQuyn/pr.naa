@@ -4,6 +4,37 @@
    Nguyen Le Thanh Loc
 ======================================== */
 
+/* ========================================
+   PAGE LOADER
+======================================== */
+
+(function () {
+
+    const loader = document.getElementById("pageLoader");
+
+    if (!loader) return;
+
+    function hideLoader() {
+        loader.classList.add("hide");
+
+        document.body.classList.remove("page-loading");
+
+        setTimeout(() => {
+            loader.remove();
+        }, 800);
+    }
+
+    if (document.readyState === "complete") {
+        setTimeout(hideLoader, 500);
+    } else {
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 500);
+        }, { once: true });
+    }
+
+})();
+
+
 /* CLOCK */
 
 const clockElement = document.getElementById("clock");
