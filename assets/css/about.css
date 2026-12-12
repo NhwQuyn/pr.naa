@@ -1336,3 +1336,119 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ========================================
+   PYTHON STORY EDITOR
+======================================== */
+
+.python-editor {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #0c0b16;
+    border: 1px solid rgba(157,126,255,.25);
+    border-radius: 16px;
+}
+
+.python-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    background: #191827;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.python-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.python-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.python-dots span:nth-child(1) {
+    background: #ff5f57;
+}
+
+.python-dots span:nth-child(2) {
+    background: #febc2e;
+}
+
+.python-dots span:nth-child(3) {
+    background: #28c840;
+}
+
+.python-filename {
+    margin-left: auto;
+    color: #aaa2bd;
+    font: 12px monospace;
+}
+
+.python-editor .story-number {
+    position: absolute;
+    top: 60px;
+    right: 18px;
+    opacity: .25;
+    font-size: 13px;
+}
+
+.python-editor .story-content {
+    padding: 22px;
+    overflow-x: auto;
+}
+
+.python-editor pre {
+    margin: 0;
+    white-space: pre;
+    font: 13px/1.9 monospace;
+}
+
+.py-comment {
+    color: #81789c;
+}
+
+.py-keyword {
+    color: #c792ea;
+}
+
+.py-class {
+    color: #82aaff;
+}
+
+.py-function {
+    color: #82aaff;
+}
+
+.py-string {
+    color: #c3e88d;
+}
+
+.python-output {
+    padding: 20px 22px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #c9c3d8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.output-title {
+    display: block;
+    margin-bottom: 12px;
+    color: #82aaff;
+    font: 11px monospace;
+}
+
+.python-output p {
+    margin: 0 0 12px;
+}
+
+.output-success {
+    display: block;
+    margin-top: 16px;
+    color: #42e8a0;
+    font: 11px monospace;
+}
