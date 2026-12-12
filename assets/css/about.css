@@ -1246,6 +1246,19 @@ img {
         font-size: 25px;
         border-radius: 17px;
     }
+    /* GITHUB */
+.social-link.github:hover {
+    color: #ffffff;
+    background: #24292f;
+    border-color: #24292f;
+}
+
+/* TELEGRAM */
+.social-link.telegram:hover {
+    color: #ffffff;
+    background: #229ED9;
+    border-color: #229ED9;
+}
 
     /* BANKING */
 
