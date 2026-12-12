@@ -274,6 +274,13 @@
                     <span>ACCOUNT HOLDER</span>
                     <strong>NGUYEN LE THANH LOC</strong>
                 </div>
+
+                <div class="banking-detail">
+                    <span>ACCOUNT NUMBER</span>
+                    <strong class="account-number" id="vcb-number">
+                        YOUR_VCB_ACCOUNT_NUMBER
+                    </strong>
+                </div>
             </div>
 
             <button class="copy-bank"
@@ -284,7 +291,6 @@
             </button>
 
         </article>
-
 
         <!-- MB BANK -->
         <article class="banking-card">
@@ -308,6 +314,13 @@
                     <span>ACCOUNT HOLDER</span>
                     <strong>NGUYEN LE THANH LOC</strong>
                 </div>
+
+                <div class="banking-detail">
+                    <span>ACCOUNT NUMBER</span>
+                    <strong class="account-number" id="mb-number">
+                        YOUR_MB_ACCOUNT_NUMBER
+                    </strong>
+                </div>
             </div>
 
             <button class="copy-bank"
@@ -318,7 +331,6 @@
             </button>
 
         </article>
-
 
         <!-- MOMO -->
         <article class="banking-card">
@@ -342,6 +354,13 @@
                     <span>ACCOUNT HOLDER</span>
                     <strong>NGUYEN LE THANH LOC</strong>
                 </div>
+
+                <div class="banking-detail">
+                    <span>PHONE NUMBER</span>
+                    <strong class="account-number" id="momo-number">
+                        YOUR_MOMO_PHONE_NUMBER
+                    </strong>
+                </div>
             </div>
 
             <button class="copy-bank"
@@ -357,16 +376,12 @@
 
 </section>
 
-
 <!-- BANKING CHOICE MODAL -->
-<div class="bank-modal" id="bankModal" aria-hidden="true">
+<div class="bank-modal" id="bankModal">
 
     <div class="bank-modal-overlay"></div>
 
-    <div class="bank-modal-content"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="bankModalTitle">
+    <div class="bank-modal-content">
 
         <button class="bank-modal-close"
                 id="closeBankModal"
@@ -383,11 +398,7 @@
 
         <div class="bank-options" id="bankOptions">
 
-            <!-- QR CODE -->
-            <button class="bank-option"
-                    id="chooseQR"
-                    type="button">
-
+            <button class="bank-option" id="chooseQR" type="button">
                 <i class="fa-solid fa-qrcode"></i>
 
                 <span>
@@ -398,15 +409,11 @@
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
 
-            <!-- ACCOUNT INFORMATION -->
-            <button class="bank-option"
-                    id="chooseNumber"
-                    type="button">
-
+            <button class="bank-option" id="chooseNumber" type="button">
                 <i class="fa-regular fa-copy"></i>
 
                 <span>
-                    <strong>ACCOUNT INFORMATION</strong>
+                    <strong id="numberOptionTitle">ACCOUNT NUMBER</strong>
                     <small>Copy account information</small>
                 </span>
 
@@ -415,13 +422,9 @@
 
         </div>
 
-        <!-- QR CODE VIEW -->
         <div class="bank-qr-view" id="bankQRView">
 
-            <img
-                id="bankQRImage"
-                src=""
-                alt="Payment QR Code">
+            <img id="bankQRImage" src="" alt="Payment QR Code">
 
             <p>Scan this QR code to view payment information.</p>
 
@@ -435,6 +438,7 @@
     </div>
 
 </div>
+
 </main>
 
 
