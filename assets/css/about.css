@@ -1465,3 +1465,27 @@ button:focus-visible {
     color: #42e8a0;
     font: 11px monospace;
 }
+
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #42e8a0;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(66, 232, 160, .8);
+    animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(66, 232, 160, .8);
+    }
+
+    50% {
+        opacity: .45;
+        box-shadow: 0 0 3px rgba(66, 232, 160, .3);
+    }
+}
