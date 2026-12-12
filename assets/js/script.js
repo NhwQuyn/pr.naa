@@ -147,6 +147,38 @@ document.getElementById("themeButton").addEventListener("click",()=>{
  }
 });
 
+/* ========================================
+   MY GALLERY - HOMEPAGE
+======================================== */
+
+const galleryPreview = document.getElementById("galleryPreview");
+
+const galleryImages = [
+    {
+        src: "https://cdn.upanhlaylink.com/i/f9XbOliH.jpeg",
+        alt: "Gallery image 01"
+    },
+    {
+        src: "https://cdn.upanhlaylink.com/i/TLmSmC5A.jpeg",
+        alt: "Gallery image 02"
+    },
+    {
+        src: "https://cdn.upanhlaylink.com/i/tuOWdtPd.jpeg",
+        alt: "Gallery image 03"
+    },
+    {
+        src: "https://cdn.upanhlaylink.com/i/L39Ivcxq.jpeg",
+        alt: "Gallery image 04"
+    }
+];
+
+if (galleryPreview) {
+    galleryPreview.innerHTML = galleryImages.map(image => `
+        <div class="gallery-item">
+            <img src="${image.src}" alt="${image.alt}" loading="lazy">
+        </div>
+    `).join("");
+}
 
 /* SEARCH */
 
