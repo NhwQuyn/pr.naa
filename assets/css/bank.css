@@ -1,0 +1,392 @@
+
+/* ========================================
+   BANKING CHOICE MODAL
+   Nguyen Le Thanh Loc
+======================================== */
+
+/* RESET */
+.bank-modal,
+.bank-modal * {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MODAL CONTAINER
+======================================== */
+
+.bank-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .25s ease,
+        visibility .25s ease;
+}
+
+.bank-modal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ========================================
+   BACKGROUND OVERLAY
+======================================== */
+
+.bank-modal-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(3, 2, 12, .82);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   MODAL PANEL
+======================================== */
+
+.bank-modal-content {
+    position: relative;
+    z-index: 1;
+
+    width: min(400px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background: #151329;
+
+    border: 1px solid rgba(157,126,255,.25);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4),
+        0 0 30px rgba(134,71,255,.08);
+
+    transform: translateY(15px);
+
+    transition: transform .25s ease;
+}
+
+.bank-modal.open .bank-modal-content {
+    transform: translateY(0);
+}
+
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+
+.bank-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    color: #fff;
+
+    background: rgba(255,255,255,.08);
+
+    border: 0;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.bank-modal-close:hover {
+    background: rgba(134,71,255,.3);
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   MODAL HEADER
+======================================== */
+
+.bank-modal-label {
+    display: block;
+
+    color: #a78bfa;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bank-modal-content h3 {
+    margin: 12px 0 7px;
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bank-modal-content > p {
+    margin: 0 0 20px;
+
+    color: #aaa2bd;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   BANKING OPTIONS
+======================================== */
+
+.bank-options {
+    display: grid;
+    gap: 10px;
+}
+
+.bank-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 15px;
+
+    color: #fff;
+    background: #201d35;
+
+    border: 1px solid rgba(157,126,255,.18);
+    border-radius: 12px;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.bank-option:hover {
+    background: #292343;
+    border-color: #8647ff;
+}
+
+.bank-option:active {
+    transform: scale(.98);
+}
+
+/* OPTION ICON */
+
+.bank-option > i:first-child {
+    flex-shrink: 0;
+
+    width: 25px;
+
+    color: #bd91ff;
+    font-size: 21px;
+    text-align: center;
+}
+
+/* OPTION TEXT */
+
+.bank-option span {
+    flex: 1;
+    min-width: 0;
+
+    display: grid;
+    gap: 4px;
+}
+
+.bank-option strong {
+    color: #fff;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bank-option small {
+    color: #aaa2bd;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* ARROW ICON */
+
+.bank-option > i:last-child {
+    flex-shrink: 0;
+
+    color: #aaa2bd;
+    font-size: 12px;
+}
+
+/* ========================================
+   QR CODE VIEW
+======================================== */
+
+.bank-qr-view {
+    display: none;
+
+    width: 100%;
+
+    text-align: center;
+}
+
+.bank-qr-view.active {
+    display: block;
+}
+
+/* QR IMAGE */
+
+.bank-qr-view img {
+    display: block;
+
+    width: min(230px, 100%);
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    margin: 15px auto;
+    padding: 10px;
+
+    background: #fff;
+
+    border-radius: 12px;
+}
+
+/* QR DESCRIPTION */
+
+.bank-qr-view p {
+    margin: 0;
+
+    color: #aaa2bd;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+#backBankOptions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    padding: 9px 16px;
+
+    color: #fff;
+    background: #292343;
+
+    border: 0;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+#backBankOptions:hover {
+    background: #8647ff;
+}
+
+#backBankOptions:active {
+    transform: scale(.97);
+}
+
+/* ========================================
+   FOCUS ACCESSIBILITY
+======================================== */
+
+.bank-modal button:focus-visible {
+    outline: 2px solid #bd91ff;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .bank-modal {
+        padding: 14px;
+    }
+
+    .bank-modal-content {
+        width: 100%;
+        max-height: 88vh;
+
+        padding: 22px 18px;
+
+        border-radius: 16px;
+    }
+
+    .bank-modal-content h3 {
+        font-size: 20px;
+    }
+
+    .bank-option {
+        padding: 13px;
+        gap: 11px;
+    }
+
+    .bank-option > i:first-child {
+        font-size: 19px;
+    }
+
+    .bank-qr-view img {
+        width: min(210px, 100%);
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bank-modal,
+    .bank-modal-content,
+    .bank-modal-close,
+    .bank-option,
+    #backBankOptions {
+        transition: none;
+    }
+}
