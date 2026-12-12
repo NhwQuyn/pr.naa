@@ -237,7 +237,7 @@
 </section>
 
 
-      
+     
 <!-- 03 / BANKING -->
 <section class="section banking-section" id="banking">
 
@@ -282,7 +282,7 @@
 
             <button class="copy-bank"
                     type="button"
-                    data-copy="vcb">
+                    data-bank="vcb">
                 <i class="fa-regular fa-copy"></i>
                 <span>SAO CHÉP</span>
             </button>
@@ -323,7 +323,7 @@
 
             <button class="copy-bank"
                     type="button"
-                    data-copy="mb">
+                    data-bank="mb">
                 <i class="fa-regular fa-copy"></i>
                 <span>SAO CHÉP</span>
             </button>
@@ -364,7 +364,7 @@
 
             <button class="copy-bank"
                     type="button"
-                    data-copy="momo">
+                    data-bank="momo">
                 <i class="fa-regular fa-copy"></i>
                 <span>SAO CHÉP</span>
             </button>
@@ -374,6 +374,69 @@
     </div>
 
 </section>
+
+<!-- BANKING CHOICE MODAL -->
+<div class="bank-modal" id="bankModal">
+
+    <div class="bank-modal-overlay"></div>
+
+    <div class="bank-modal-content">
+
+        <button class="bank-modal-close"
+                id="closeBankModal"
+                type="button"
+                aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <span class="bank-modal-label">BANKING OPTIONS</span>
+
+        <h3 id="bankModalTitle">Choose an option</h3>
+
+        <p>Select how you want to receive the information.</p>
+
+        <div class="bank-options" id="bankOptions">
+
+            <button class="bank-option" id="chooseQR" type="button">
+                <i class="fa-solid fa-qrcode"></i>
+
+                <span>
+                    <strong>QR CODE</strong>
+                    <small>View QR Code</small>
+                </span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="bank-option" id="chooseNumber" type="button">
+                <i class="fa-regular fa-copy"></i>
+
+                <span>
+                    <strong id="numberOptionTitle">ACCOUNT NUMBER</strong>
+                    <small>Copy account information</small>
+                </span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <div class="bank-qr-view" id="bankQRView">
+
+            <img id="bankQRImage" src="" alt="Payment QR Code">
+
+            <p>Scan this QR code to view payment information.</p>
+
+            <button type="button" id="backBankOptions">
+                <i class="fa-solid fa-arrow-left"></i>
+                BACK
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 </main>
 
