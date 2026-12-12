@@ -12,7 +12,7 @@
 const galleryImages = [
 
     {
-        src: "images/gallery-01.jpg",
+        src: "https://cdn.upanhlaylink.com/i/34SGMR6u.jpeg",
         title: "Photo Collection 01"
     },
 
