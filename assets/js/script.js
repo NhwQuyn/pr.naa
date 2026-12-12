@@ -785,3 +785,94 @@ const observer = new IntersectionObserver(entries=>{
 sections.forEach(section=>{
  observer.observe(section);
 });
+
+
+/* ========================================
+   STATISTICS - CIRCULAR DAILY PROGRESS
+   +1% EVERY 24 HOURS
+   RESET AFTER 100%
+======================================== */
+
+(() => {
+    const statistics = [
+        { id: "projects", initial: 95 },
+        { id: "skills", initial: 98 },
+        { id: "passion", initial: 100 }
+    ];
+
+    const DAY = 24 * 60 * 60 * 1000;
+
+    function updateStatistics() {
+        const now = Date.now();
+
+        statistics.forEach(item => {
+            const key = `portfolio_stat_${item.id}`;
+
+            let data;
+
+            try {
+                data = JSON.parse(localStorage.getItem(key));
+            } catch {
+                data = null;
+            }
+
+            if (
+                !data ||
+                !Number.isInteger(data.value) ||
+                typeof data.lastUpdate !== "number"
+            ) {
+                data = {
+                    value: item.initial,
+                    lastUpdate: now
+                };
+            }
+
+            const elapsedDays = Math.max(
+                0,
+                Math.floor((now - data.lastUpdate) / DAY)
+            );
+
+            if (elapsedDays > 0) {
+                data.value =
+                    (data.value + elapsedDays) % 101;
+
+                data.lastUpdate += elapsedDays * DAY;
+            }
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(data)
+            );
+
+            const valueElement = document.getElementById(
+                `stat-${item.id}`
+            );
+
+            const ringElement = document.getElementById(
+                `ring-${item.id}`
+            );
+
+            if (valueElement) {
+                valueElement.textContent =
+                    `${data.value}%`;
+            }
+
+            if (ringElement) {
+                ringElement.style.setProperty(
+                    "--value",
+                    `${data.value}%`
+                );
+            }
+        });
+    }
+
+    updateStatistics();
+
+    setInterval(updateStatistics, 60 * 1000);
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            updateStatistics();
+        }
+    });
+})();
