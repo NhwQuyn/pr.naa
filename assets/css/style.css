@@ -751,3 +751,147 @@ body.modal-open{overflow:hidden}
         animation-duration: 2s;
     }
 }
+
+
+/* HERO TERMINAL */
+
+.hero-terminal {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(134,71,255,.4);
+    border-radius: 13px;
+    background: rgba(8,10,18,.95);
+    box-shadow: 0 0 25px rgba(134,71,255,.12);
+    font-family: "Courier New", monospace;
+    text-align: left;
+}
+
+.hero-terminal-header {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(255,255,255,.035);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    color: #aaa5bb;
+    font-size: 11px;
+}
+
+.hero-terminal-dots {
+    position: absolute;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+.hero-terminal-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green { background: #28c840; }
+
+.hero-terminal-body {
+    padding: 18px;
+    color: #d1d5db;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.terminal-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.terminal-prompt {
+    color: #42e8a0;
+    font-weight: bold;
+}
+
+.terminal-command {
+    color: #22e6e6;
+    font-weight: bold;
+}
+
+.terminal-output {
+    padding-left: 12px;
+    margin: 5px 0 15px;
+    color: #cbd5e1;
+}
+
+.terminal-role {
+    color: #bd91ff;
+    font-weight: bold;
+}
+
+.terminal-highlight {
+    color: #bd91ff;
+    font-weight: bold;
+}
+
+.terminal-motto {
+    color: #42e8a0;
+    font-weight: bold;
+}
+
+.terminal-views {
+    display: flex;
+    gap: 7px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px dashed rgba(134,71,255,.4);
+    color: #a78bfa;
+}
+
+.terminal-views strong {
+    color: #42e8a0;
+}
+
+.terminal-last {
+    margin-top: 15px;
+}
+
+.terminal-cursor {
+    width: 7px;
+    height: 15px;
+    background: #bd91ff;
+    animation: terminalBlink 1s steps(2) infinite;
+}
+
+@keyframes terminalBlink {
+    to { visibility: hidden; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .hero-terminal {
+        margin-top: 18px;
+        border-radius: 10px;
+    }
+
+    .hero-terminal-body {
+        padding: 13px 11px;
+        font-size: 10px;
+    }
+
+    .hero-terminal-header {
+        font-size: 9px;
+    }
+
+    .terminal-line {
+        gap: 6px;
+    }
+
+    .terminal-output {
+        padding-left: 5px;
+    }
+}
