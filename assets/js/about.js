@@ -181,3 +181,56 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+
+/* ========================================
+   BANKING COPY
+======================================== */
+
+const bankingData = {
+    vcb: {
+        name: "NGUYEN LE THANH LOC",
+        number: "YOUR_VCB_ACCOUNT_NUMBER"
+    },
+
+    mb: {
+        name: "NGUYEN LE THANH LOC",
+        number: "YOUR_MB_ACCOUNT_NUMBER"
+    },
+
+    momo: {
+        name: "NGUYEN LE THANH LOC",
+        number: "YOUR_MOMO_PHONE_NUMBER"
+    }
+};
+
+document.querySelectorAll(".copy-bank").forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+        const type = button.dataset.copy;
+        const account = bankingData[type];
+
+        if (!account) return;
+
+        const text = `${account.name} - ${account.number}`;
+
+        try {
+            await navigator.clipboard.writeText(text);
+
+            const original = button.innerHTML;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-check"></i><span>ĐÃ SAO CHÉP</span>';
+
+            setTimeout(() => {
+                button.innerHTML = original;
+            }, 1800);
+
+        } catch (error) {
+            console.error("Copy failed:", error);
+        }
+
+    });
+
+});
