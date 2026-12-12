@@ -184,53 +184,135 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ========================================
-   BANKING COPY
+   BANKING COPY & QR
 ======================================== */
 
 const bankingData = {
     vcb: {
         name: "NGUYEN LE THANH LOC",
-        number: "YOUR_VCB_ACCOUNT_NUMBER"
+        number: "YOUR_VCB_ACCOUNT_NUMBER",
+        qr: "",
+        numberTitle: "ACCOUNT NUMBER"
     },
 
     mb: {
         name: "NGUYEN LE THANH LOC",
-        number: "YOUR_MB_ACCOUNT_NUMBER"
+        number: "YOUR_MB_ACCOUNT_NUMBER",
+        qr: "",
+        numberTitle: "ACCOUNT NUMBER"
     },
 
     momo: {
         name: "NGUYEN LE THANH LOC",
-        number: "YOUR_MOMO_PHONE_NUMBER"
+        number: "YOUR_MOMO_PHONE_NUMBER",
+        qr: "",
+        numberTitle: "PHONE NUMBER"
     }
 };
 
+let selectedBank = null;
+let selectedButton = null;
+
+const bankModal = document.getElementById("bankModal");
+const bankModalTitle = document.getElementById("bankModalTitle");
+const numberOptionTitle = document.getElementById("numberOptionTitle");
+const bankQRView = document.getElementById("bankQRView");
+const bankQRImage = document.getElementById("bankQRImage");
+const bankOptions = document.getElementById("bankOptions");
+
+/* OPEN BANKING MODAL */
 document.querySelectorAll(".copy-bank").forEach(button => {
 
-    button.addEventListener("click", async () => {
+    button.addEventListener("click", () => {
 
-        const type = button.dataset.copy;
-        const account = bankingData[type];
+        const type = button.dataset.bank;
+        selectedBank = bankingData[type];
+        selectedButton = button;
 
-        if (!account) return;
+        if (!selectedBank) return;
 
-        const text = `${account.name} - ${account.number}`;
+        bankModalTitle.textContent = type.toUpperCase();
+        numberOptionTitle.textContent = selectedBank.numberTitle;
 
-        try {
-            await navigator.clipboard.writeText(text);
+        bankOptions.style.display = "grid";
+        bankQRView.classList.remove("active");
 
-            const original = button.innerHTML;
-
-            button.innerHTML =
-                '<i class="fa-solid fa-check"></i><span>ĐÃ SAO CHÉP</span>';
-
-            setTimeout(() => {
-                button.innerHTML = original;
-            }, 1800);
-
-        } catch (error) {
-            console.error("Copy failed:", error);
-        }
+        bankModal.classList.add("open");
 
     });
 
+});
+
+/* CHOOSE QR */
+document.getElementById("chooseQR").addEventListener("click", () => {
+
+    if (!selectedBank) return;
+
+    if (!selectedBank.qr) {
+        alert("QR Code chưa được cập nhật.");
+        return;
+    }
+
+    bankQRImage.src = selectedBank.qr;
+
+    bankOptions.style.display = "none";
+    bankQRView.classList.add("active");
+
+});
+
+/* COPY ACCOUNT INFORMATION */
+document.getElementById("chooseNumber").addEventListener("click", async () => {
+
+    if (!selectedBank || !selectedButton) return;
+
+    const text = `${selectedBank.name} - ${selectedBank.number}`;
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        const original = selectedButton.innerHTML;
+
+        selectedButton.innerHTML =
+            '<i class="fa-solid fa-check"></i><span>ĐÃ SAO CHÉP</span>';
+
+        setTimeout(() => {
+            selectedButton.innerHTML = original;
+        }, 1800);
+
+        bankModal.classList.remove("open");
+
+    } catch (error) {
+
+        console.error("Copy failed:", error);
+        alert("Không thể sao chép. Hãy thử lại.");
+
+    }
+
+});
+
+/* BACK TO OPTIONS */
+document.getElementById("backBankOptions").addEventListener("click", () => {
+
+    bankQRView.classList.remove("active");
+    bankOptions.style.display = "grid";
+
+});
+
+/* CLOSE MODAL */
+function closeBankModal() {
+    bankModal.classList.remove("open");
+}
+
+document.getElementById("closeBankModal")
+    .addEventListener("click", closeBankModal);
+
+document.querySelector(".bank-modal-overlay")
+    .addEventListener("click", closeBankModal);
+
+/* CLOSE WITH ESC */
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeBankModal();
+    }
 });
