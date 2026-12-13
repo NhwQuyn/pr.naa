@@ -2058,56 +2058,64 @@ input:focus-visible {
     }
 }
 
+
 /* ========================================
    FLOATING LOCATION - HUE
 ======================================== */
 
 .floating-location {
-    position: fixed;
-    right: 25px;
-    bottom: 30px;
-    z-index: 9999;
+    position: fixed !important;
+
+    right: 22px !important;
+    bottom: 30px !important;
+
+    z-index: 100000 !important;
 
     width: 58px;
     height: 58px;
 
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: center;
 
-    color: #ffffff;
-    font-size: 23px;
-    text-decoration: none;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    color: #fff !important;
+    font-size: 24px;
 
     background: linear-gradient(
         135deg,
         #8647ff,
-        #5630b5
+        #27baff
     );
 
-    border: 1px solid rgba(189, 145, 255, 0.7);
+    border: 1px solid rgba(189, 145, 255, .8);
     border-radius: 50%;
 
     box-shadow:
-        0 0 15px rgba(134, 71, 255, 0.4),
-        0 0 35px rgba(134, 71, 255, 0.2);
+        0 0 18px rgba(134, 71, 255, .5),
+        0 0 40px rgba(39, 186, 255, .25);
 
-    transition: 0.3s ease;
+    transition: .3s ease;
+}
+
+.floating-location i {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #fff !important;
 }
 
 .floating-location:hover {
-    transform: translateY(-5px) scale(1.06);
-
-    box-shadow:
-        0 0 20px rgba(134, 71, 255, 0.7),
-        0 0 45px rgba(134, 71, 255, 0.35);
+    transform: translateY(-5px) scale(1.08);
 }
 
 .location-pulse {
     position: absolute;
     inset: -6px;
 
-    border: 1px solid rgba(189, 145, 255, 0.5);
+    border: 2px solid rgba(189, 145, 255, .6);
     border-radius: 50%;
 
     animation: locationPulse 2s infinite;
@@ -2120,38 +2128,33 @@ input:focus-visible {
 
     padding: 9px 13px;
 
-    color: #ffffff;
+    color: white;
     background: #19142b;
 
-    border: 1px solid rgba(189, 145, 255, 0.3);
+    border: 1px solid var(--border);
     border-radius: 8px;
 
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-
     white-space: nowrap;
 
     opacity: 0;
     visibility: hidden;
-    transform: translateX(8px);
-
-    transition: 0.3s ease;
+    transition: .3s;
 }
 
 .floating-location:hover .location-tooltip {
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
 }
 
 @keyframes locationPulse {
-    0% {
-        transform: scale(0.9);
-        opacity: 0.8;
+    from {
+        transform: scale(.9);
+        opacity: .8;
     }
 
-    100% {
+    to {
         transform: scale(1.5);
         opacity: 0;
     }
@@ -2159,11 +2162,12 @@ input:focus-visible {
 
 @media (max-width: 600px) {
     .floating-location {
-        right: 17px;
-        bottom: 22px;
+        right: 17px !important;
+        bottom: 22px !important;
+
         width: 53px;
         height: 53px;
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .location-tooltip {
