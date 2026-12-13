@@ -114,39 +114,10 @@ function showToast(message){
 }
 
 
+/* NOTIFICATION */
 
-/* ========================================
-   NOTIFICATION - WELCOME TO PORTFOLIO
-======================================== */
-
-const notifyButton = document.getElementById("notifyButton");
-const welcomeOverlay = document.getElementById("welcomeOverlay");
-const welcomeClose = document.getElementById("welcomeClose");
-const welcomeOK = document.getElementById("welcomeOK");
-
-if (notifyButton && welcomeOverlay) {
-    notifyButton.addEventListener("click", () => {
-        welcomeOverlay.classList.add("active");
-    });
-}
-
-function closeWelcomeNotification() {
-    welcomeOverlay?.classList.remove("active");
-}
-
-welcomeClose?.addEventListener("click", closeWelcomeNotification);
-welcomeOK?.addEventListener("click", closeWelcomeNotification);
-
-welcomeOverlay?.addEventListener("click", (event) => {
-    if (event.target === welcomeOverlay) {
-        closeWelcomeNotification();
-    }
-});
-
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        closeWelcomeNotification();
-    }
+document.getElementById("notifyButton").addEventListener("click",()=>{
+ showToast("WELCOME TO MY PROFILE ❤️");
 });
 
 
