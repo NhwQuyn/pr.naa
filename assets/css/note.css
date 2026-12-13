@@ -584,12 +584,13 @@ main {
 }
 
 /* ========================================
-   COMBINED VIDEO + TEXT FRAME
+   SECOND VIDEO + TEXT COMBINED FRAME
 ======================================== */
 
 .note-combined-frame {
     width: 100%;
     margin: 25px 0 40px;
+    padding: 18px 0 0;
 
     overflow: hidden;
 
@@ -608,23 +609,35 @@ main {
 }
 
 
-/* VIDEO */
+/* ========================================
+   VIDEO SIZE
+======================================== */
 
 .combined-video {
-    width: 100%;
+    width: 70%;
+    max-width: 560px;
+    margin: 0 auto;
+
     overflow: hidden;
+    border-radius: 12px;
     background: #080713;
 }
 
 .combined-video video {
     display: block;
+
     width: 100%;
     height: auto;
-    object-fit: cover;
+    max-height: 300px;
+
+    object-fit: contain;
+    border-radius: inherit;
 }
 
 
-/* TEXT */
+/* ========================================
+   TEXT CONTENT
+======================================== */
 
 .combined-content {
     padding: 28px;
@@ -641,15 +654,16 @@ main {
 }
 
 .combined-content h2 {
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 
     color: #fff;
     font-family: "Space Grotesk", sans-serif;
     font-size: 25px;
+    font-weight: 700;
 }
 
 .combined-content p {
-    margin-bottom: 13px;
+    margin: 0 0 13px;
 
     color: rgba(255, 255, 255, 0.75);
     font-size: 14px;
@@ -657,7 +671,9 @@ main {
 }
 
 
-/* QUOTE */
+/* ========================================
+   QUOTE
+======================================== */
 
 .combined-content .note-quote {
     margin-top: 22px;
@@ -670,31 +686,61 @@ main {
     line-height: 1.8;
 
     background: rgba(134, 71, 255, 0.08);
+
     border-left: 3px solid var(--purple);
     border-radius: 5px;
 }
 
 
-/* ENGLISH TEXT */
+/* ========================================
+   ENGLISH TEXT
+======================================== */
 
 .combined-content .note-english {
     margin-top: 20px;
     padding-top: 16px;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-
     color: rgba(255, 255, 255, 0.48);
     font-size: 12px;
     font-style: italic;
+    line-height: 1.8;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 
-/* MOBILE */
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .combined-video {
+        width: 82%;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 600px) {
 
     .note-combined-frame {
+        margin: 20px 0 32px;
+        padding-top: 14px;
         border-radius: 15px;
+    }
+
+    .combined-video {
+        width: 94%;
+        border-radius: 10px;
+    }
+
+    .combined-video video {
+        max-height: 220px;
     }
 
     .combined-content {
@@ -703,6 +749,32 @@ main {
 
     .combined-content h2 {
         font-size: 22px;
+    }
+
+    .combined-content p {
+        font-size: 13px;
+    }
+
+    .combined-content .note-quote {
+        padding: 13px 15px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .combined-content {
+        padding: 17px;
+    }
+
+    .combined-content h2 {
+        font-size: 20px;
     }
 
 }
