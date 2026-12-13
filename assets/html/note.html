@@ -3,18 +3,16 @@
 <html lang="en">
 
 <head>
-    <!-- BASIC META -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#080713">
+    <meta name="author" content="Nguyen Le Thanh Loc">
 
     <meta
         name="description"
-        content="Notes & Thoughts - A personal collection of notes, ideas and thoughts by Nguyen Le Thanh Loc."
+        content="A personal collection of notes, ideas and thoughts by Nguyen Le Thanh Loc."
     >
-
-    <meta name="author" content="Nguyen Le Thanh Loc">
 
     <title>Notes & Thoughts | Nguyen Le Thanh Loc</title>
 
@@ -35,174 +33,165 @@
 
     <!-- NOTE CSS -->
     <link rel="stylesheet" href="../css/note.css">
+
 </head>
+
 
 <body>
 
-    <!-- =================================
-         BACKGROUND
-    ================================== -->
-
+    <!-- BACKGROUND EFFECT -->
     <div class="background-glow"></div>
 
 
-    <!-- =================================
+    <!-- ========================================
          HEADER
-    ================================== -->
+    ======================================== -->
 
     <header class="note-header">
 
-        <!-- WEBSITE LOGO -->
-        <a href="../../index.html" class="logo">
-            NLTL<span>.</span>
+        <a href="../../index.html" class="note-logo">
+            NLTL.
         </a>
 
-        <!-- BACK HOME -->
         <a href="../../index.html" class="back-home">
-
             <i class="fa-solid fa-arrow-left"></i>
-
             <span>Back to Home</span>
-
         </a>
 
     </header>
 
 
-    <!-- =================================
+
+    <!-- ========================================
          MAIN CONTENT
-    ================================== -->
+    ======================================== -->
 
-    <main>
+    <main class="note-main">
 
-        <!-- HERO SECTION -->
+        <!-- HERO -->
+
         <section class="note-hero">
 
-            <span class="eyebrow">
-
+            <div class="note-eyebrow">
                 <span class="status-dot"></span>
-
                 PERSONAL SPACE
+            </div>
 
-            </span>
-
-
-            <h1>
-
-                Notes <span>&</span><br>
-
-                Thoughts<span class="dot">.</span>
-
+            <h1 class="note-title">
+                Notes <span>&</span> Thoughts
             </h1>
 
-
-            <p>
+            <p class="note-subtitle">
                 A personal collection of notes, ideas and thoughts.
             </p>
-
-
-            <div class="hero-line"></div>
 
         </section>
 
 
-        <!-- =================================
-             NOTES CONTENT
-        ================================== -->
 
-        <section class="note-content" id="noteContent">
+        <!-- ========================================
+             NOTE CONTENT
+        ======================================== -->
 
-            
-<!-- MAIN IMAGE -->
-<div class="note-image">
-
-    <img
-        src="https://cdn.upanhlaylink.com/i/3YGGQvtv.jpeg"
-        alt="Notes and Thoughts"
-        loading="lazy"
-    >
-
-    <div class="image-overlay"></div>
-
-</div>
+        <section class="note-content">
 
 
-<!-- CONTENT BELOW IMAGE -->
-<div
-    class="note-description"
-    id="noteDescription"
->
-    <!-- Nội dung sẽ được bổ sung sau -->
-</div>
+            <!-- FIRST IMAGE -->
 
+            <div class="note-image">
 
-<!-- SECOND IMAGE -->
-<div class="note-image image-switcher" id="noteImageSwitcher">
+                <img
+                    src="https://cdn.upanhlaylink.com/i/3YGGQvtv.jpeg"
+                    alt="Notes and Thoughts - Main Image"
+                    loading="eager"
+                >
 
-    <img
-        id="noteMainImage"
-        src="https://cdn.upanhlaylink.com/i/6urdXfKW.jpeg"
-        alt="Notes Image 1"
-        loading="lazy"
-    >
+                <div class="image-overlay"></div>
 
-    <div class="image-overlay"></div>
-
-    <span class="image-hint">
-        <i class="fa-solid fa-hand-pointer"></i>
-        Tap to view next image
-    </span>
-
-</div>
-
-</section>
-
-</main>
+            </div>
 
 
 
-    <!-- =================================
+            <!-- DESCRIPTION AREA -->
+
+            <div class="note-description">
+
+                <!--
+                    YOUR DESCRIPTION WILL BE ADDED HERE LATER.
+                -->
+
+            </div>
+
+
+
+            <!-- SECOND IMAGE - IMAGE SWITCHER -->
+
+            <div
+                class="note-image image-switcher"
+                id="noteImageSwitcher"
+                role="button"
+                tabindex="0"
+                aria-label="Tap to switch between images"
+            >
+
+                <img
+                    id="noteMainImage"
+                    src="https://cdn.upanhlaylink.com/i/6urdXfKW.jpeg"
+                    alt="Notes Image 1"
+                    loading="lazy"
+                >
+
+                <div class="image-overlay"></div>
+
+                <span class="image-hint">
+                    <i class="fa-solid fa-hand-pointer"></i>
+                    Tap to view next image
+                </span>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ========================================
          FOOTER
-    ================================== -->
+    ======================================== -->
 
     <footer class="note-footer">
 
-        <!-- FOOTER LOGO -->
         <a href="../../index.html" class="footer-logo">
 
             <img
                 src="https://cdn.upanhlaylink.com/i/pE8MkEjG.png"
                 alt="NL Logo"
+                loading="lazy"
             >
 
         </a>
 
 
-        <!-- CREDIT -->
-        <p>
-
+        <p class="footer-credit">
             Designed with creativity by
-
             <strong>Nguyen Le Thanh Loc</strong>
-
         </p>
 
 
-        <!-- COPYRIGHT -->
-        <span>
-
+        <span class="footer-copyright">
             © <span id="noteYear"></span>
-
             Nguyen Le Thanh Loc. All Rights Reserved.
-
         </span>
 
     </footer>
 
 
-    <!-- =================================
+
+    <!-- ========================================
          JAVASCRIPT
-    ================================== -->
+    ======================================== -->
 
     <script src="../js/note.js" defer></script>
 
