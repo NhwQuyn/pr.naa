@@ -72,6 +72,7 @@ body {
 }
 
 
+
 /* ========================================
    HEADER
 ======================================== */
@@ -88,33 +89,58 @@ body {
     justify-content: space-between;
 }
 
-/* LOGO */
+
+/* ========================================
+   LOGO - NLTL.
+======================================== */
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+
     margin-right: auto;
 
-    color: var(--text);
+    color: #ffffff;
     text-decoration: none;
 
     font-family: "Space Grotesk", sans-serif;
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 800;
-    letter-spacing: -1px;
+
+    letter-spacing: -1.5px;
+    line-height: 1;
+
+    transition: 0.3s ease;
 }
 
 .logo span {
     color: var(--purple-light);
 }
 
-/* BACK TO HOME */
+.logo:hover {
+    transform: translateY(-2px);
+
+    filter: drop-shadow(
+        0 0 9px rgba(134, 71, 255, 0.45)
+    );
+}
+
+.logo:active {
+    transform: scale(0.96);
+}
+
+
+/* ========================================
+   BACK TO HOME - RIGHT
+======================================== */
 
 .back-home {
-    margin-left: auto;
-
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
 
+    margin-left: auto;
     padding: 11px 17px;
 
     color: #d8d3e8;
@@ -128,18 +154,24 @@ body {
 
     background: rgba(21, 19, 41, 0.7);
 
+    white-space: nowrap;
+
     transition: 0.3s ease;
 }
 
 .back-home i {
     color: var(--purple-light);
+
     transition: transform 0.3s ease;
 }
 
 .back-home:hover {
-    color: white;
+    color: #ffffff;
+
     border-color: var(--purple);
+
     background: rgba(134, 71, 255, 0.13);
+
     transform: translateY(-2px);
 }
 
@@ -147,9 +179,23 @@ body {
     transform: translateX(-3px);
 }
 
-/* MOBILE */
+.back-home:active {
+    transform: scale(0.97);
+}
+
+.back-home:focus-visible,
+.logo:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 5px;
+}
+
+
+/* ========================================
+   RESPONSIVE HEADER
+======================================== */
 
 @media (max-width: 600px) {
+
     .note-header {
         padding: 22px 18px;
     }
@@ -160,8 +206,28 @@ body {
 
     .back-home {
         padding: 9px 13px;
+        gap: 7px;
+
         font-size: 12px;
     }
+
+}
+
+@media (max-width: 360px) {
+
+    .note-header {
+        padding: 18px 14px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .back-home {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
 }
 
 /* ========================================
