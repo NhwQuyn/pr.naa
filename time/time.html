@@ -4,128 +4,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Time & Calendar | Nguyen Le Thanh Loc</title>
-
-    <link rel="stylesheet" href="time.css">
+    <meta name="theme-color" content="#020e1d">
+    <meta name="description" content="Date and Time - Infinite Hourglass">
+    <title>Date & Time | Nguyen Le Thanh Loc</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="time.css">
 </head>
 
 <body>
 
-<div class="time-container">
+    <main class="time-page">
 
-    <header class="time-header">
+        <section class="time-panel">
 
-        <a href="../index.html" class="back-home">
-            <i class="fa-solid fa-arrow-left"></i>
-            Back to Home
-        </a>
+            <a href="../index.html" class="close-button" aria-label="Back to home">
+                <i class="fa-solid fa-xmark"></i>
+            </a>
 
-        <span class="time-label">PERSONAL TIME CENTER</span>
+            <header class="page-heading">
+                <span>DATE & TIME</span>
+                <p>Every second creates a new beginning.</p>
+            </header>
 
-        <h1>Time & Calendar</h1>
+            <!-- LIVE CLOCK -->
+            <section class="clock-card">
 
-        <p>Every moment is part of your journey.</p>
+                <div class="card-top">
+                    <span>LOCAL TIME</span>
 
-    </header>
+                    <span class="live-status">
+                        <span class="live-dot"></span>
+                        LIVE
+                    </span>
+                </div>
 
-    <!-- CLOCK -->
+                <!-- HOURGLASS -->
+                <div class="hourglass-area">
 
-    <section class="time-card clock-card">
+                    <div class="hourglass-stage" id="hourglassStage">
 
-        <span class="section-label">CURRENT TIME</span>
+                        <div class="hourglass" id="hourglass">
 
-        <div id="clock">00:00:00</div>
+                            <div class="glass-rim rim-top"></div>
+                            <div class="glass-rim rim-bottom"></div>
 
-        <div id="current-date">Loading...</div>
+                            <div class="glass-chamber upper-chamber">
+                                <div class="sand upper-sand"></div>
+                            </div>
 
-        <div class="timezone">
-            <i class="fa-solid fa-globe"></i>
-            Vietnam Standard Time · GMT+7
-        </div>
+                            <div class="glass-chamber lower-chamber">
+                                <div class="sand lower-sand"></div>
+                            </div>
 
-    </section>
+                            <div class="sand-stream"></div>
 
-    <!-- CALENDAR -->
+                        </div>
 
-    <section class="time-card calendar-card">
+                    </div>
 
-        <div class="calendar-header">
+                    <div class="hourglass-label">
+                        INFINITE HOURGLASS
+                        <span>∞</span>
+                    </div>
 
-            <button id="prevMonth">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
+                    <p class="hourglass-message" id="hourglassMessage">
+                        Sand is flowing...
+                    </p>
 
-            <h2 id="monthYear"></h2>
+                </div>
 
-            <button id="nextMonth">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
+                <!-- DATE -->
+                <div class="date-display" id="currentDate">
+                    Đang tải ngày...
+                </div>
 
-        </div>
+                <!-- DIGITAL CLOCK -->
+                <div class="digital-clock" id="clock">
+                    00:00:00
+                </div>
 
-        <div class="calendar-grid" id="calendar">
+                <div class="location-label">
+                    <i class="fa-solid fa-location-dot"></i>
+                    HUẾ, VIỆT NAM
+                </div>
 
-        </div>
+                <div class="clock-divider"></div>
 
-    </section>
+                <div class="timezone-label">
+                    CURRENT DATE & TIME · GMT+7
+                </div>
 
-    <!-- BIRTHDAY -->
+                <!-- HOURGLASS CONTROLS -->
+                <div class="hourglass-controls">
 
-    <section class="time-card birthday-card">
+                    <button id="pauseHourglass" class="control-button">
+                        <i class="fa-solid fa-pause"></i>
+                        TẠM DỪNG CÁT
+                    </button>
 
-        <div class="birthday-icon">
-            <i class="fa-solid fa-cake-candles"></i>
-        </div>
+                    <button id="resetHourglass" class="control-button">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        KHỞI ĐỘNG LẠI
+                    </button>
 
-        <span class="section-label">SPECIAL DAY</span>
+                </div>
 
-        <h2>My Birthday</h2>
+                <div class="hourglass-cycle">
+                    <span class="cycle-dot"></span>
+                    <span id="cycleStatus">INFINITE LOOP ACTIVE</span>
+                </div>
 
-        <div class="birthday-date">26 / 04</div>
+            </section>
 
-        <p>Countdown to my next birthday</p>
+            <!-- CALENDAR -->
+            <section class="calendar-card">
 
-        <div class="countdown-grid">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">01 / CALENDAR</span>
+                        <h2>Current Calendar</h2>
+                    </div>
 
-            <div>
-                <strong id="days">00</strong>
-                <span>Days</span>
-            </div>
+                    <i class="fa-regular fa-calendar-days"></i>
+                </div>
 
-            <div>
-                <strong id="hours">00</strong>
-                <span>Hours</span>
-            </div>
+                <div class="calendar-navigation">
 
-            <div>
-                <strong id="minutes">00</strong>
-                <span>Minutes</span>
-            </div>
+                    <button id="prevMonth" aria-label="Previous month">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
 
-            <div>
-                <strong id="seconds">00</strong>
-                <span>Seconds</span>
-            </div>
+                    <h3 id="monthYear">December 2026</h3>
 
-        </div>
+                    <button id="nextMonth" aria-label="Next month">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
 
-    </section>
+                </div>
 
-    <footer class="time-footer">
-        © <span id="year"></span>
-        Nguyen Le Thanh Loc. All rights reserved.
-    </footer>
+                <div class="calendar-weekdays">
+                    <span>T2</span>
+                    <span>T3</span>
+                    <span>T4</span>
+                    <span>T5</span>
+                    <span>T6</span>
+                    <span>T7</span>
+                    <span>CN</span>
+                </div>
 
-</div>
+                <div class="calendar-grid" id="calendar"></div>
 
-<script src="time.js"></script>
+                <div class="calendar-legend">
+                    <span><i class="today-dot"></i> Today</span>
+                    <span><i class="birthday-dot"></i> Birthday</span>
+                </div>
+
+            </section>
+
+            <!-- BIRTHDAY COUNTDOWN -->
+            <section class="birthday-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">02 / SPECIAL DAY</span>
+                        <h2>Birthday Countdown</h2>
+                    </div>
+
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+
+                <div class="birthday-date">
+                    <span class="birthday-day">26</span>
+                    <div>
+                        <strong>APRIL</strong>
+                        <small>EVERY YEAR</small>
+                    </div>
+                </div>
+
+                <p class="birthday-description">
+                    A new year, a new journey, and new possibilities.
+                </p>
+
+                <div class="countdown-grid">
+
+                    <div class="countdown-item">
+                        <strong id="days">00</strong>
+                        <span>DAYS</span>
+                    </div>
+
+                    <div class="countdown-item">
+                        <strong id="hours">00</strong>
+                        <span>HOURS</span>
+                    </div>
+
+                    <div class="countdown-item">
+                        <strong id="minutes">00</strong>
+                        <span>MINUTES</span>
+                    </div>
+
+                    <div class="countdown-item">
+                        <strong id="seconds">00</strong>
+                        <span>SECONDS</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="time-footer">
+                <span>NGUYEN LE THANH LOC</span>
+                <span>TIME IS ALWAYS MOVING · ∞</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="time.js"></script>
 
 </body>
 </html>
