@@ -4,17 +4,25 @@
    Nguyen Le Thanh Loc
 ======================================== */
 
+/* ROOT */
+
 :root {
     --bg: #080713;
     --panel: #151329;
+    --panel-light: #1c1933;
+
     --purple: #8647ff;
     --purple-light: #bd91ff;
     --blue: #27baff;
     --green: #42e8a0;
+
     --text: #ffffff;
     --muted: #9692aa;
+
     --border: rgba(189, 145, 255, 0.16);
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -30,6 +38,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+
     overflow-x: hidden;
 
     background: var(--bg);
@@ -38,12 +47,15 @@ body {
     font-family: "Inter", sans-serif;
 }
 
-/* BACKGROUND */
+/* ========================================
+   BACKGROUND
+======================================== */
 
 .background-glow {
     position: fixed;
     inset: 0;
     z-index: -1;
+
     pointer-events: none;
 
     background:
@@ -59,11 +71,14 @@ body {
         );
 }
 
-/* HEADER */
+/* ========================================
+   HEADER
+======================================== */
 
 .note-header {
     width: 100%;
     max-width: 1200px;
+
     margin: auto;
     padding: 28px 30px;
 
@@ -72,19 +87,20 @@ body {
     justify-content: space-between;
 }
 
-.logo,
-.footer-logo {
+/* LOGO TEXT */
+
+.logo {
     color: var(--text);
     text-decoration: none;
 
     font-family: "Space Grotesk", sans-serif;
     font-size: 25px;
     font-weight: 800;
+
     letter-spacing: -1px;
 }
 
-.logo span,
-.footer-logo span {
+.logo span {
     color: var(--purple-light);
 }
 
@@ -99,6 +115,7 @@ body {
 
     color: #d8d3e8;
     text-decoration: none;
+
     font-size: 13px;
     font-weight: 600;
 
@@ -110,27 +127,46 @@ body {
     transition: 0.3s ease;
 }
 
+.back-home i {
+    color: var(--purple-light);
+    transition: transform 0.3s ease;
+}
+
 .back-home:hover {
     color: white;
+
     border-color: var(--purple);
+
     background: rgba(134, 71, 255, 0.13);
+
     transform: translateY(-2px);
 }
 
-/* MAIN */
+.back-home:hover i {
+    transform: translateX(-3px);
+}
+
+/* ========================================
+   MAIN
+======================================== */
 
 main {
     flex: 1;
     width: 100%;
 }
 
-/* HERO */
+/* ========================================
+   HERO
+======================================== */
 
 .note-hero {
     max-width: 850px;
+
     margin: 75px auto 0;
     padding: 0 24px;
 }
+
+/* EYEBROW */
 
 .eyebrow {
     display: inline-flex;
@@ -138,8 +174,10 @@ main {
     gap: 9px;
 
     color: var(--purple-light);
+
     font-size: 11px;
     font-weight: 700;
+
     letter-spacing: 2px;
 }
 
@@ -148,17 +186,22 @@ main {
     height: 7px;
 
     border-radius: 50%;
+
     background: var(--green);
 
     box-shadow: 0 0 12px var(--green);
 }
 
+/* TITLE */
+
 .note-hero h1 {
     margin-top: 25px;
 
     font-family: "Space Grotesk", sans-serif;
+
     font-size: clamp(42px, 7vw, 72px);
     line-height: 1.08;
+
     font-weight: 700;
     letter-spacing: -3px;
 }
@@ -171,17 +214,25 @@ main {
     color: var(--blue);
 }
 
+/* DESCRIPTION */
+
 .note-hero p {
+    max-width: 600px;
+
     margin-top: 20px;
 
     color: var(--muted);
+
     font-size: 15px;
     line-height: 1.8;
 }
 
+/* DECORATIVE LINE */
+
 .hero-line {
     width: 55px;
     height: 3px;
+
     margin-top: 30px;
 
     border-radius: 10px;
@@ -193,7 +244,9 @@ main {
     );
 }
 
-/* NOTE CONTENT */
+/* ========================================
+   NOTE CONTENT
+======================================== */
 
 .note-content {
     width: 100%;
@@ -203,14 +256,19 @@ main {
     padding: 0 24px;
 }
 
-/* IMAGE */
+/* ========================================
+   MAIN IMAGE
+======================================== */
 
 .note-image {
     position: relative;
+
     width: 100%;
+
     overflow: hidden;
 
     border-radius: 18px;
+
     border: 1px solid var(--border);
 
     background: var(--panel);
@@ -222,6 +280,7 @@ main {
 
 .note-image img {
     display: block;
+
     width: 100%;
     height: auto;
 
@@ -234,9 +293,12 @@ main {
     transform: scale(1.025);
 }
 
+/* IMAGE OVERLAY */
+
 .image-overlay {
     position: absolute;
     inset: 0;
+
     pointer-events: none;
 
     background: linear-gradient(
@@ -246,18 +308,26 @@ main {
     );
 }
 
-/* DESCRIPTION */
+/* ========================================
+   CONTENT BELOW IMAGE
+======================================== */
 
 .note-description {
+    width: 100%;
+
     min-height: 100px;
+
     margin-top: 28px;
 
     color: #c7c3d8;
+
     font-size: 15px;
     line-height: 1.9;
 }
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+======================================== */
 
 .note-footer {
     width: 100%;
@@ -269,32 +339,110 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 20px;
 
     border-top: 1px solid var(--border);
 }
 
-.footer-logo {
-    font-size: 21px;
+/* FOOTER LOGO IMAGE */
+
+.note-footer .footer-logo {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    text-decoration: none;
 }
+
+.note-footer .footer-logo img {
+    display: block;
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.note-footer .footer-logo:hover img {
+    transform: scale(1.08);
+}
+
+/* FOOTER DESCRIPTION */
 
 .note-footer p {
     color: var(--muted);
+
     font-size: 12px;
+    line-height: 1.7;
 }
 
 .note-footer p strong {
     color: #ded9ee;
+    font-weight: 700;
 }
+
+/* COPYRIGHT */
 
 .note-footer > span {
     color: var(--muted);
+
     font-size: 11px;
+    line-height: 1.7;
+
+    text-align: right;
 }
 
-/* RESPONSIVE */
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.note-hero {
+    animation: fadeUp 0.7s ease both;
+}
+
+.note-content {
+    animation: fadeUp 0.9s ease both;
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .note-hero,
+    .note-content {
+        max-width: 760px;
+    }
+
+    .note-footer {
+        padding: 25px 24px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
 
 @media (max-width: 700px) {
+
+    /* HEADER */
 
     .note-header {
         padding: 22px 20px;
@@ -309,12 +457,15 @@ main {
         font-size: 11px;
     }
 
+    /* HERO */
+
     .note-hero {
         margin-top: 55px;
         padding: 0 20px;
     }
 
     .note-hero h1 {
+        font-size: clamp(42px, 11vw, 58px);
         letter-spacing: -2px;
     }
 
@@ -322,37 +473,93 @@ main {
         font-size: 13px;
     }
 
+    /* CONTENT */
+
     .note-content {
         margin-top: 35px;
+        margin-bottom: 70px;
+
         padding: 0 20px;
     }
+
+    /* IMAGE */
 
     .note-image {
         border-radius: 14px;
     }
 
+    /* DESCRIPTION */
+
     .note-description {
+        margin-top: 22px;
         font-size: 14px;
     }
+
+    /* FOOTER */
 
     .note-footer {
         padding: 25px 20px;
 
         flex-direction: column;
         align-items: center;
+
         text-align: center;
+
         gap: 12px;
+    }
+
+    .note-footer > span {
+        text-align: center;
     }
 }
 
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
 @media (max-width: 380px) {
+
+    .note-header {
+        padding: 20px 16px;
+    }
 
     .back-home {
         gap: 6px;
+        padding: 9px 11px;
+
         font-size: 10px;
+    }
+
+    .note-hero {
+        padding: 0 18px;
     }
 
     .note-hero h1 {
         font-size: 40px;
+    }
+
+    .note-content {
+        padding: 0 18px;
+    }
+
+    .note-footer .footer-logo img {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
