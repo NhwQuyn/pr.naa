@@ -57,40 +57,66 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-    /* ========================================
+/* ========================================
    HERO PROFILE IMAGE SWITCHER
+   Nguyen Le Thanh Loc
 ======================================== */
 
-const heroImageSwitcher = document.getElementById("heroImageSwitcher");
-const heroProfileImage = document.getElementById("heroProfileImage");
+document.addEventListener("DOMContentLoaded", () => {
 
-const heroImages = [
-    "https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg",
-    "https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
-];
+    const heroImageSwitcher =
+        document.getElementById("heroImageSwitcher");
 
-let currentHeroImage = 0;
+    const heroProfileImage =
+        document.getElementById("heroProfileImage");
 
-if (heroImageSwitcher && heroProfileImage) {
+    const heroImages = [
+        "https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg",
+        "https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
+    ];
+
+    let currentHeroImage = 0;
+    let isSwitching = false;
+
+    if (!heroImageSwitcher || !heroProfileImage) return;
 
     heroImageSwitcher.style.cursor = "pointer";
 
     function switchHeroImage() {
 
-        currentHeroImage =
-            (currentHeroImage + 1) % heroImages.length;
+        if (isSwitching) return;
 
-        heroProfileImage.style.opacity = "0";
+        isSwitching = true;
 
-        setTimeout(() => {
-            heroProfileImage.src = heroImages[currentHeroImage];
-            heroProfileImage.style.opacity = "1";
-        }, 180);
+        const nextIndex = (currentHeroImage + 1) % heroImages.length;
+        const nextImage = new Image();
+
+        nextImage.onload = () => {
+
+            heroProfileImage.style.opacity = "0";
+
+            setTimeout(() => {
+
+                heroProfileImage.src = heroImages[nextIndex];
+                currentHeroImage = nextIndex;
+
+                heroProfileImage.style.opacity = "1";
+                isSwitching = false;
+
+            }, 180);
+        };
+
+        nextImage.onerror = () => {
+            console.error("Không thể tải ảnh:", heroImages[nextIndex]);
+            isSwitching = false;
+        };
+
+        nextImage.src = heroImages[nextIndex];
     }
 
     heroImageSwitcher.addEventListener("click", switchHeroImage);
-}
 
+});
 
     /* CURRENT YEAR */
 
