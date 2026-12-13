@@ -3,11 +3,18 @@
 <html lang="en">
 
 <head>
+    <!-- BASIC META -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#080713">
-    <meta name="description" content="Notes & Thoughts - Nguyen Le Thanh Loc">
+
+    <meta
+        name="description"
+        content="Notes & Thoughts - A personal collection of notes, ideas and thoughts by Nguyen Le Thanh Loc."
+    >
+
+    <meta name="author" content="Nguyen Le Thanh Loc">
 
     <title>Notes & Thoughts | Nguyen Le Thanh Loc</title>
 
@@ -15,59 +22,94 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- FONT AWESOME -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
-    <!-- CSS -->
+    <!-- NOTE CSS -->
     <link rel="stylesheet" href="../css/note.css">
 </head>
 
 <body>
 
-    <!-- BACKGROUND -->
+    <!-- =================================
+         BACKGROUND
+    ================================== -->
+
     <div class="background-glow"></div>
 
-    <!-- HEADER -->
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
     <header class="note-header">
 
+        <!-- WEBSITE LOGO -->
         <a href="../../index.html" class="logo">
             NLTL<span>.</span>
         </a>
 
+        <!-- BACK HOME -->
         <a href="../../index.html" class="back-home">
+
             <i class="fa-solid fa-arrow-left"></i>
+
             <span>Back to Home</span>
+
         </a>
 
     </header>
 
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
     <main>
 
-        <!-- HERO -->
+        <!-- HERO SECTION -->
         <section class="note-hero">
 
             <span class="eyebrow">
+
                 <span class="status-dot"></span>
+
                 PERSONAL SPACE
+
             </span>
 
+
             <h1>
+
                 Notes <span>&</span><br>
+
                 Thoughts<span class="dot">.</span>
+
             </h1>
+
 
             <p>
                 A personal collection of notes, ideas and thoughts.
             </p>
 
+
             <div class="hero-line"></div>
 
         </section>
 
-        <!-- NOTE CONTENT -->
+
+        <!-- =================================
+             NOTES CONTENT
+        ================================== -->
+
         <section class="note-content" id="noteContent">
 
             <!-- MAIN IMAGE -->
@@ -83,12 +125,21 @@
 
             </div>
 
+
             <!-- CONTENT BELOW IMAGE -->
-            <div class="note-description" id="noteDescription">
+            <div
+                class="note-description"
+                id="noteDescription"
+            >
 
                 <!--
-                    YOUR CONTENT GOES HERE.
-                    Nội dung sẽ được bổ sung sau.
+                    =================================
+                    FUTURE CONTENT
+
+                    Bạn sẽ tự bổ sung nội dung
+                    tại khu vực này sau.
+
+                    =================================
                 -->
 
             </div>
@@ -97,33 +148,52 @@
 
     </main>
 
-     
-<!-- FOOTER -->
 
-<footer class="note-footer">
+    <!-- =================================
+         FOOTER
+    ================================== -->
 
-    <a href="../../index.html" class="footer-logo">
-        <img
-            src="https://cdn.upanhlaylink.com/i/pE8MkEjG.png"
-            alt="NL Logo"
-        >
-    </a>
+    <footer class="note-footer">
 
-    <p>
-        Designed with creativity by
-        <strong>Nguyen Le Thanh Loc</strong>
-    </p>
+        <!-- FOOTER LOGO -->
+        <a href="../../index.html" class="footer-logo">
 
-    <span>
-        © <span id="noteYear"></span>
-        Nguyen Le Thanh Loc. All Rights Reserved.
-    </span>
+            <img
+                src="https://cdn.upanhlaylink.com/i/pE8MkEjG.png"
+                alt="NL Logo"
+            >
 
-</footer>
+        </a>
 
 
-    <!-- JAVASCRIPT -->
+        <!-- CREDIT -->
+        <p>
+
+            Designed with creativity by
+
+            <strong>Nguyen Le Thanh Loc</strong>
+
+        </p>
+
+
+        <!-- COPYRIGHT -->
+        <span>
+
+            © <span id="noteYear"></span>
+
+            Nguyen Le Thanh Loc. All Rights Reserved.
+
+        </span>
+
+    </footer>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
     <script src="../js/note.js" defer></script>
 
 </body>
+
 </html>
