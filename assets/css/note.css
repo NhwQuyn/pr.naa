@@ -584,30 +584,53 @@ main {
 }
 
 /* ========================================
-   NOTE TEXT FRAME
+   COMBINED VIDEO + TEXT FRAME
 ======================================== */
 
-.note-text-frame {
-    position: relative;
+.note-combined-frame {
     width: 100%;
-    margin: 22px 0 38px;
-    padding: 28px;
+    margin: 25px 0 40px;
+
+    overflow: hidden;
 
     background: linear-gradient(
         145deg,
         rgba(134, 71, 255, 0.10),
-        rgba(21, 19, 41, 0.95)
+        rgba(21, 19, 41, 0.98)
     );
 
-    border: 1px solid rgba(189, 145, 255, 0.25);
-    border-radius: 18px;
+    border: 1px solid rgba(189, 145, 255, 0.28);
+    border-radius: 20px;
 
     box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.2),
+        0 15px 40px rgba(0, 0, 0, 0.25),
         inset 0 0 25px rgba(134, 71, 255, 0.04);
 }
 
-.note-text-frame .note-category {
+
+/* VIDEO */
+
+.combined-video {
+    width: 100%;
+    overflow: hidden;
+    background: #080713;
+}
+
+.combined-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* TEXT */
+
+.combined-content {
+    padding: 28px;
+}
+
+.combined-content .note-category {
     display: block;
     margin-bottom: 14px;
 
@@ -617,24 +640,26 @@ main {
     letter-spacing: 2px;
 }
 
-.note-text-frame h2 {
-    margin: 0 0 14px;
+.combined-content h2 {
+    margin-bottom: 15px;
 
     color: #fff;
     font-family: "Space Grotesk", sans-serif;
     font-size: 25px;
-    font-weight: 700;
 }
 
-.note-text-frame p {
-    margin: 0 0 13px;
+.combined-content p {
+    margin-bottom: 13px;
 
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 14px;
     line-height: 1.9;
 }
 
-.note-quote {
+
+/* QUOTE */
+
+.combined-content .note-quote {
     margin-top: 22px;
     padding: 15px 18px;
 
@@ -649,13 +674,35 @@ main {
     border-radius: 5px;
 }
 
+
+/* ENGLISH TEXT */
+
+.combined-content .note-english {
+    margin-top: 20px;
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* MOBILE */
+
 @media (max-width: 600px) {
-    .note-text-frame {
-        padding: 21px;
-        border-radius: 14px;
+
+    .note-combined-frame {
+        border-radius: 15px;
     }
 
-    .note-text-frame h2 {
+    .combined-content {
+        padding: 21px;
+    }
+
+    .combined-content h2 {
         font-size: 22px;
     }
+
 }
