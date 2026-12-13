@@ -1,0 +1,358 @@
+
+/* ========================================
+   NOTES & THOUGHTS
+   Nguyen Le Thanh Loc
+======================================== */
+
+:root {
+    --bg: #080713;
+    --panel: #151329;
+    --purple: #8647ff;
+    --purple-light: #bd91ff;
+    --blue: #27baff;
+    --green: #42e8a0;
+    --text: #ffffff;
+    --muted: #9692aa;
+    --border: rgba(189, 145, 255, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: "Inter", sans-serif;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(134, 71, 255, 0.13),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 60%,
+            rgba(39, 186, 255, 0.07),
+            transparent 30%
+        );
+}
+
+/* HEADER */
+
+.note-header {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo,
+.footer-logo {
+    color: var(--text);
+    text-decoration: none;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--purple-light);
+}
+
+/* BACK HOME */
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 17px;
+
+    color: #d8d3e8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    background: rgba(21, 19, 41, 0.7);
+
+    transition: 0.3s ease;
+}
+
+.back-home:hover {
+    color: white;
+    border-color: var(--purple);
+    background: rgba(134, 71, 255, 0.13);
+    transform: translateY(-2px);
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+/* HERO */
+
+.note-hero {
+    max-width: 850px;
+    margin: 75px auto 0;
+    padding: 0 24px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--purple-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--green);
+
+    box-shadow: 0 0 12px var(--green);
+}
+
+.note-hero h1 {
+    margin-top: 25px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+
+.note-hero h1 span:not(.dot) {
+    color: var(--purple-light);
+}
+
+.note-hero h1 .dot {
+    color: var(--blue);
+}
+
+.note-hero p {
+    margin-top: 20px;
+
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-line {
+    width: 55px;
+    height: 3px;
+    margin-top: 30px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
+}
+
+/* NOTE CONTENT */
+
+.note-content {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 48px auto 100px;
+    padding: 0 24px;
+}
+
+/* IMAGE */
+
+.note-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 18px;
+    border: 1px solid var(--border);
+
+    background: var(--panel);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(134, 71, 255, 0.06);
+}
+
+.note-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.note-image:hover img {
+    transform: scale(1.025);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        transparent 65%,
+        rgba(8, 7, 19, 0.12)
+    );
+}
+
+/* DESCRIPTION */
+
+.note-description {
+    min-height: 100px;
+    margin-top: 28px;
+
+    color: #c7c3d8;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+.note-footer {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+    padding: 28px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    font-size: 21px;
+}
+
+.note-footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.note-footer p strong {
+    color: #ded9ee;
+}
+
+.note-footer > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .note-header {
+        padding: 22px 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .back-home {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .note-hero {
+        margin-top: 55px;
+        padding: 0 20px;
+    }
+
+    .note-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .note-hero p {
+        font-size: 13px;
+    }
+
+    .note-content {
+        margin-top: 35px;
+        padding: 0 20px;
+    }
+
+    .note-image {
+        border-radius: 14px;
+    }
+
+    .note-description {
+        font-size: 14px;
+    }
+
+    .note-footer {
+        padding: 25px 20px;
+
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .back-home {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .note-hero h1 {
+        font-size: 40px;
+    }
+}
