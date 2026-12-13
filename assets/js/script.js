@@ -280,7 +280,14 @@ const playlistTracks = [
   artist:"Personal Playlist • Track 05",
   src:"https://files.catbox.moe/2deut0.mp3",
   cover:"https://cdn.upanhlaylink.com/i/KRm8HdxU.jpeg"
+  },
+  {
+  title:"Nói Trước Bước Không Qua",
+  artist:"Personal Playlist • Track 06",
+  src:"https://files.catbox.moe/akf5f5.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
   }
+
 
 ];
 
