@@ -2118,3 +2118,58 @@ input:focus-visible {
         font-size: 22px !important;
     }
 }
+
+/* FLOATING TIME */
+
+.floating-time {
+    position: fixed;
+    right: 25px;
+    bottom: 105px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #bd91ff;
+    background: rgba(25, 19, 48, .95);
+
+    border: 1px solid rgba(189, 145, 255, .55);
+
+    box-shadow:
+        0 0 15px rgba(134, 71, 255, .35),
+        inset 0 0 12px rgba(134, 71, 255, .12);
+
+    font-size: 21px;
+
+    text-decoration: none;
+
+    z-index: 9999;
+
+    transition: .3s ease;
+}
+
+.floating-time:hover {
+    transform: translateY(-5px) rotate(8deg);
+
+    color: #ffffff;
+
+    background: #8647ff;
+
+    box-shadow:
+        0 0 25px rgba(134, 71, 255, .65);
+}
+
+@media (max-width: 768px) {
+    .floating-time {
+        right: 18px;
+        bottom: 95px;
+
+        width: 48px;
+        height: 48px;
+    }
+}
