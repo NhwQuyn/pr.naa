@@ -286,6 +286,12 @@ const playlistTracks = [
   artist:"Personal Playlist • Track 06",
   src:"https://files.catbox.moe/akf5f5.mp3",
   cover:"https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
+  },
+   {
+  title:"Không Sao Đâu Em Đừng Buồn",
+  artist:"Personal Playlist • Track 07",
+  src:"https://files.catbox.moe/0iz353.mp3",
+  cover:"https://cdn.upanhlaylink.com/i/MpMupJ8i.jpeg"
   }
 
 
