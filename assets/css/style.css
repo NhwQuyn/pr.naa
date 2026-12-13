@@ -2058,119 +2058,63 @@ input:focus-visible {
     }
 }
 
-
 /* ========================================
-   FLOATING LOCATION - HUE
+   FLOATING HUE LOCATION BUTTON
 ======================================== */
 
 .floating-location {
     position: fixed !important;
+    right: 20px !important;
+    bottom: 25px !important;
+    z-index: 2147483647 !important;
 
-    right: 22px !important;
-    bottom: 30px !important;
-
-    z-index: 100000 !important;
-
-    width: 58px;
-    height: 58px;
+    width: 60px !important;
+    height: 60px !important;
 
     display: flex !important;
-    align-items: center;
-    justify-content: center;
+    align-items: center !important;
+    justify-content: center !important;
 
-    visibility: visible !important;
-    opacity: 1 !important;
+    background: linear-gradient(135deg, #8647ff, #4922a5) !important;
+    color: #ffffff !important;
 
-    color: #fff !important;
-    font-size: 24px;
+    border: 1px solid #bd91ff !important;
+    border-radius: 50% !important;
 
-    background: linear-gradient(
-        135deg,
-        #8647ff,
-        #27baff
-    );
-
-    border: 1px solid rgba(189, 145, 255, .8);
-    border-radius: 50%;
+    font-size: 25px !important;
+    text-decoration: none !important;
 
     box-shadow:
-        0 0 18px rgba(134, 71, 255, .5),
-        0 0 40px rgba(39, 186, 255, .25);
+        0 0 15px rgba(134, 71, 255, .7),
+        0 0 35px rgba(134, 71, 255, .35) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 
     transition: .3s ease;
 }
 
 .floating-location i {
     display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    color: #fff !important;
+    color: #ffffff !important;
+}
+
+.floating-location .location-tooltip {
+    display: none !important;
 }
 
 .floating-location:hover {
-    transform: translateY(-5px) scale(1.08);
-}
-
-.location-pulse {
-    position: absolute;
-    inset: -6px;
-
-    border: 2px solid rgba(189, 145, 255, .6);
-    border-radius: 50%;
-
-    animation: locationPulse 2s infinite;
-    pointer-events: none;
-}
-
-.location-tooltip {
-    position: absolute;
-    right: 72px;
-
-    padding: 9px 13px;
-
-    color: white;
-    background: #19142b;
-
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
-    font-size: 10px;
-    font-weight: 700;
-    white-space: nowrap;
-
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.floating-location:hover .location-tooltip {
-    opacity: 1;
-    visibility: visible;
-}
-
-@keyframes locationPulse {
-    from {
-        transform: scale(.9);
-        opacity: .8;
-    }
-
-    to {
-        transform: scale(1.5);
-        opacity: 0;
-    }
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #8647ff;
 }
 
 @media (max-width: 600px) {
     .floating-location {
-        right: 17px !important;
+        right: 18px !important;
         bottom: 22px !important;
-
-        width: 53px;
-        height: 53px;
-        font-size: 22px;
-    }
-
-    .location-tooltip {
-        display: none;
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 22px !important;
     }
 }
