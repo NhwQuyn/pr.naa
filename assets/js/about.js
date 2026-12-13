@@ -57,6 +57,39 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+    /* ========================================
+   HERO PROFILE IMAGE SWITCHER
+======================================== */
+
+const heroImageSwitcher = document.getElementById("heroImageSwitcher");
+const heroProfileImage = document.getElementById("heroProfileImage");
+
+const heroImages = [
+    "https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg",
+    "https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
+];
+
+let currentHeroImage = 0;
+
+if (heroImageSwitcher && heroProfileImage) {
+
+    heroImageSwitcher.style.cursor = "pointer";
+
+    function switchHeroImage() {
+
+        currentHeroImage =
+            (currentHeroImage + 1) % heroImages.length;
+
+        heroProfileImage.style.opacity = "0";
+
+        setTimeout(() => {
+            heroProfileImage.src = heroImages[currentHeroImage];
+            heroProfileImage.style.opacity = "1";
+        }, 180);
+    }
+
+    heroImageSwitcher.addEventListener("click", switchHeroImage);
+}
 
 
     /* CURRENT YEAR */
