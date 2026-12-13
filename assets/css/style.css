@@ -2057,3 +2057,23 @@ input:focus-visible {
         transition: none !important;
     }
 }
+
+
+/* ========================================
+   PAGE LOADER FIX
+======================================== */
+
+body.page-loading {
+    overflow: hidden;
+}
+
+.page-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Đảm bảo nội dung website vẫn hiển thị */
+body > *:not(.page-loader) {
+    visibility: visible;
+}
