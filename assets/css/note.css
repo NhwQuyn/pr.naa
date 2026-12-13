@@ -72,7 +72,7 @@ body {
 }
 
 
-/* ========================================
+* ========================================
    HEADER
 ======================================== */
 
@@ -88,62 +88,24 @@ body {
     justify-content: space-between;
 }
 
-
-/* ========================================
-   LOGO TEXT - NLTL.
-======================================== */
+/* LOGO TEXT */
 
 .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-
     color: var(--text);
     text-decoration: none;
 
     font-family: "Space Grotesk", sans-serif;
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 800;
 
-    letter-spacing: -1.5px;
-    line-height: 1;
-
-    transition:
-        transform 0.3s ease,
-        filter 0.3s ease;
+    letter-spacing: -1px;
 }
 
-.logo .logo-main {
-    color: #ffffff;
-}
-
-.logo .logo-accent {
+.logo span {
     color: var(--purple-light);
 }
 
-.logo .logo-dot {
-    color: var(--blue);
-    margin-left: -2px;
-}
-
-/* LOGO HOVER */
-
-.logo:hover {
-    transform: translateY(-2px);
-
-    filter: drop-shadow(
-        0 0 9px rgba(134, 71, 255, 0.45)
-    );
-}
-
-.logo:active {
-    transform: scale(0.96);
-}
-
-
-/* ========================================
-   BACK HOME
-======================================== */
+/* BACK HOME */
 
 .back-home {
     display: inline-flex;
@@ -184,30 +146,6 @@ body {
 .back-home:hover i {
     transform: translateX(-3px);
 }
-
-
-/* ========================================
-   MOBILE HEADER
-======================================== */
-
-@media (max-width: 600px) {
-
-    .note-header {
-        padding: 22px 18px;
-    }
-
-    .logo {
-        font-size: 23px;
-    }
-
-    .back-home {
-        padding: 9px 13px;
-        gap: 7px;
-        font-size: 12px;
-    }
-
-}
-
 
 /* ========================================
    MAIN
@@ -644,4 +582,76 @@ main {
     height: auto;
     object-fit: cover;
     border-radius: inherit;
+}
+
+/* ========================================
+   NLTL LOGO - NOTES & THOUGHTS
+======================================== */
+
+.note-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+
+    color: #ffffff;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+.note-logo .logo-main {
+    color: #ffffff;
+}
+
+.note-logo .logo-accent {
+    color: #bd91ff;
+}
+
+.note-logo .logo-dot {
+    color: #27baff;
+    margin-left: -3px;
+}
+
+/* HOVER */
+
+.note-logo:hover {
+    transform: translateY(-2px);
+
+    filter: drop-shadow(
+        0 0 9px rgba(134, 71, 255, 0.5)
+    );
+}
+
+/* ACTIVE */
+
+.note-logo:active {
+    transform: scale(0.96);
+}
+
+/* FOCUS */
+
+.note-logo:focus-visible {
+    outline: 2px solid #bd91ff;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .note-logo {
+        font-size: 23px;
+    }
+
 }
