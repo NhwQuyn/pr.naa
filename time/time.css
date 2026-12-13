@@ -1,11 +1,26 @@
 
+/* =========================================
+   DATE & TIME
+   INFINITE HOURGLASS
+   NGUYEN LE THANH LOC
+========================================= */
+
 :root {
-    --bg: #080713;
-    --panel: #141126;
-    --purple: #8647ff;
-    --light: #bd91ff;
-    --text: #ffffff;
-    --muted: #9991ad;
+    --bg: #020e1d;
+    --panel: #06172a;
+    --card: #071c31;
+    --card-light: #0b243c;
+
+    --cyan: #69d7ff;
+    --cyan-light: #b8eaff;
+    --blue: #1686d2;
+    --green: #62e6ad;
+
+    --text: #f4f8ff;
+    --muted: #a9c2d4;
+
+    --border: rgba(105, 215, 255, .28);
+    --glow: rgba(70, 190, 255, .18);
 }
 
 * {
@@ -14,207 +29,719 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
+    font-family: "Inter", sans-serif;
     background:
-        radial-gradient(circle at 50% 0%,
-        rgba(134,71,255,.17), transparent 45%),
+        radial-gradient(circle at 50% 35%, #102b43 0%, transparent 45%),
         var(--bg);
-
     color: var(--text);
-    font-family: 'Inter', sans-serif;
 }
 
-.time-container {
-    width: min(900px, 92%);
-    margin: auto;
-    padding: 45px 0;
+button,
+a {
+    font: inherit;
 }
 
-.time-header {
-    text-align: center;
-    margin-bottom: 35px;
+button {
+    cursor: pointer;
 }
 
-.back-home {
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    color: var(--light);
+.time-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.time-panel {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    padding: 45px;
+    border: 1px solid rgba(105, 215, 255, .55);
+    border-radius: 30px;
+    background: rgba(4, 19, 35, .94);
+    box-shadow:
+        0 0 45px rgba(43, 151, 207, .12),
+        inset 0 0 35px rgba(43, 151, 207, .035);
+}
+
+/* HEADER */
+
+.close-button {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: var(--cyan);
+    font-size: 29px;
     text-decoration: none;
-    margin-bottom: 35px;
+    transition: .3s;
 }
 
-.time-label,
-.section-label {
-    display: block;
-    color: var(--light);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+.close-button:hover {
+    transform: rotate(90deg);
+    color: white;
 }
 
-.time-header h1 {
-    font-size: clamp(30px, 6vw, 48px);
-    margin-bottom: 12px;
+.page-heading {
+    text-align: center;
+    margin-bottom: 38px;
 }
 
-.time-header p,
-.birthday-card p {
+.page-heading span {
+    color: var(--cyan);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 6px;
+}
+
+.page-heading p {
     color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
 }
 
-.time-card {
-    background: rgba(20,17,38,.92);
-    border: 1px solid rgba(189,145,255,.17);
-    border-radius: 22px;
-    padding: 28px;
-    margin-bottom: 22px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+/* CLOCK CARD */
+
+.clock-card,
+.calendar-card,
+.birthday-card {
+    background: linear-gradient(
+        145deg,
+        rgba(11, 36, 60, .98),
+        rgba(5, 24, 43, .98)
+    );
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: inset 0 0 25px rgba(70, 190, 255, .025);
 }
 
 .clock-card {
     text-align: center;
 }
 
-#clock {
-    font-size: clamp(45px, 10vw, 76px);
-    font-weight: 800;
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
     letter-spacing: 3px;
-    color: var(--light);
-    font-variant-numeric: tabular-nums;
 }
 
-#current-date {
-    margin-top: 12px;
-    font-size: 16px;
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-weight: 500;
 }
 
-.timezone {
-    margin-top: 20px;
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+    animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 4px var(--green);
+    }
+}
+
+/* HOURGLASS */
+
+.hourglass-area {
+    margin: 35px 0 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hourglass-stage {
+    width: 150px;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 600px;
+}
+
+.hourglass {
+    position: relative;
+    width: 84px;
+    height: 138px;
+    transform-origin: center;
+    animation: glassFlip 8s linear infinite;
+    filter: drop-shadow(0 0 12px rgba(105, 215, 255, .35));
+}
+
+.glass-rim {
+    position: absolute;
+    left: 2px;
+    width: 80px;
+    height: 3px;
+    background: var(--cyan);
+    border-radius: 5px;
+    z-index: 4;
+    box-shadow: 0 0 8px rgba(105, 215, 255, .45);
+}
+
+.rim-top {
+    top: 0;
+}
+
+.rim-bottom {
+    bottom: 0;
+}
+
+.glass-chamber {
+    position: absolute;
+    left: 8px;
+    width: 68px;
+    height: 65px;
+    overflow: hidden;
+    background: rgba(20, 54, 81, .45);
+    border-left: 2px solid var(--cyan);
+    border-right: 2px solid var(--cyan);
+}
+
+.upper-chamber {
+    top: 3px;
+    clip-path: polygon(0 0, 100% 0, 55% 100%, 45% 100%);
+}
+
+.lower-chamber {
+    bottom: 3px;
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+}
+
+.sand {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        #d5f2ff 0%,
+        #69d7ff 55%,
+        #1686d2 100%
+    );
+    box-shadow: 0 0 12px rgba(105, 215, 255, .45);
+}
+
+.upper-sand {
+    height: 82%;
+    animation: sandUpper 8s linear infinite;
+}
+
+.lower-sand {
+    height: 0%;
+    animation: sandLower 8s linear infinite;
+}
+
+.sand-stream {
+    position: absolute;
+    top: 68px;
+    left: 41px;
+    width: 2px;
+    height: 17px;
+    background: var(--cyan-light);
+    box-shadow: 0 0 9px var(--cyan);
+    z-index: 3;
+    animation: sandStream 8s linear infinite;
+}
+
+/*
+   CYCLE:
+   0-45%  : Upper chamber empties.
+   45-50% : Both chambers hold while flipping.
+   50-95% : Reverse flow.
+   95-100%: Return to starting orientation.
+*/
+
+@keyframes glassFlip {
+    0%, 45% {
+        transform: rotate(0deg);
+    }
+
+    50%, 95% {
+        transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sandUpper {
+    0% {
+        height: 82%;
+    }
+
+    45% {
+        height: 0%;
+    }
+
+    50% {
+        height: 0%;
+    }
+
+    95% {
+        height: 82%;
+    }
+
+    100% {
+        height: 82%;
+    }
+}
+
+@keyframes sandLower {
+    0% {
+        height: 0%;
+    }
+
+    45% {
+        height: 82%;
+    }
+
+    50% {
+        height: 82%;
+    }
+
+    95% {
+        height: 0%;
+    }
+
+    100% {
+        height: 0%;
+    }
+}
+
+@keyframes sandStream {
+    0%, 5%, 48%, 53%, 98%, 100% {
+        opacity: 0;
+    }
+
+    10%, 43%, 58%, 93% {
+        opacity: 1;
+    }
+}
+
+.hourglass-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hourglass-label span {
+    font-size: 24px;
+}
+
+.hourglass-message {
     color: var(--muted);
     font-size: 12px;
+    margin-top: 8px;
+    min-height: 18px;
 }
 
-.calendar-header {
+/* DIGITAL TIME */
+
+.date-display {
+    color: var(--muted);
+    font-size: 17px;
+    margin-top: 10px;
+    text-transform: capitalize;
+}
+
+.digital-clock {
+    margin: 28px 0 18px;
+    color: #fff;
+    font-size: clamp(42px, 8vw, 68px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 25px rgba(105, 215, 255, .1);
+}
+
+.location-label {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.location-label i {
+    margin-right: 6px;
+}
+
+.clock-divider {
+    height: 1px;
+    width: 100%;
+    background: rgba(105, 215, 255, .2);
+    margin: 35px 0;
+}
+
+.timezone-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* CONTROLS */
+
+.hourglass-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.control-button {
+    padding: 12px 16px;
+    color: var(--cyan-light);
+    background: rgba(105, 215, 255, .07);
+    border: 1px solid rgba(105, 215, 255, .25);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.control-button:hover {
+    background: rgba(105, 215, 255, .18);
+    transform: translateY(-2px);
+}
+
+.control-button i {
+    margin-right: 6px;
+}
+
+.hourglass-cycle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.cycle-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 9px var(--green);
+}
+
+/* PAUSE ANIMATION */
+
+.hourglass-paused .hourglass,
+.hourglass-paused .sand,
+.hourglass-paused .sand-stream {
+    animation-play-state: paused !important;
+}
+
+/* CALENDAR */
+
+.calendar-card,
+.birthday-card {
+    margin-top: 25px;
+}
+
+.section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
 }
 
-.calendar-header button {
-    width: 38px;
-    height: 38px;
-    border: 1px solid #39304e;
-    background: #211b32;
-    color: var(--light);
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    text-align: center;
-}
-
-.calendar-day {
-    padding: 13px 2px;
-    border-radius: 10px;
-    color: #ddd5eb;
-    font-size: 13px;
-}
-
-.calendar-day.weekday {
-    color: var(--light);
+.section-number {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 2px;
     font-weight: 700;
 }
 
-.calendar-day.today {
-    background: var(--purple);
-    color: white;
-    font-weight: 800;
+.section-heading h2 {
+    color: #fff;
+    font-size: 19px;
+    margin-top: 7px;
 }
 
-.calendar-day.birthday {
-    border: 1px solid var(--light);
-    color: var(--light);
+.section-heading > i {
+    color: var(--cyan);
+    font-size: 24px;
 }
 
-.birthday-card {
+.calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.calendar-navigation h3 {
+    color: var(--cyan-light);
+    font-size: 15px;
+}
+
+.calendar-navigation button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--cyan);
+    background: transparent;
+    transition: .25s;
+}
+
+.calendar-navigation button:hover {
+    background: rgba(105, 215, 255, .15);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
     text-align: center;
 }
 
-.birthday-icon {
-    color: var(--light);
-    font-size: 32px;
-    margin-bottom: 20px;
+.calendar-weekdays span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding-bottom: 10px;
 }
 
-.birthday-card h2 {
-    font-size: 26px;
-    margin-bottom: 12px;
+.calendar-day {
+    position: relative;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dceaf5;
+    font-size: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .025);
 }
+
+.calendar-day.empty {
+    background: transparent;
+}
+
+.calendar-day.today {
+    color: #061728;
+    background: var(--cyan);
+    font-weight: 800;
+    box-shadow: 0 0 12px rgba(105, 215, 255, .3);
+}
+
+.calendar-day.birthday {
+    color: #fff;
+    border: 1px solid #b68cff;
+    background: rgba(134, 71, 255, .2);
+    font-weight: 800;
+}
+
+.calendar-day.today.birthday {
+    background: var(--cyan);
+    border: 2px solid #b68cff;
+    color: #061728;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.today-dot,
+.birthday-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.today-dot {
+    background: var(--cyan);
+}
+
+.birthday-dot {
+    background: #b68cff;
+}
+
+/* BIRTHDAY */
 
 .birthday-date {
-    font-size: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.birthday-day {
+    color: var(--cyan);
+    font-size: 65px;
     font-weight: 800;
-    color: var(--light);
-    margin: 15px 0;
+    line-height: 1;
+}
+
+.birthday-date strong {
+    display: block;
+    color: white;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.birthday-date small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.birthday-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
 }
 
 .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-top: 28px;
 }
 
-.countdown-grid div {
-    padding: 17px 5px;
-    border-radius: 14px;
-    background: #211b32;
+.countdown-item {
+    padding: 18px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(105, 215, 255, .045);
 }
 
-.countdown-grid strong {
-    display: block;
-    font-size: 27px;
-    color: var(--light);
+.countdown-item strong {
+    color: var(--cyan);
+    font-size: 25px;
     font-variant-numeric: tabular-nums;
 }
 
-.countdown-grid span {
-    display: block;
+.countdown-item span {
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
 }
+
+/* FOOTER */
 
 .time-footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+    color: #718ba2;
+    font-size: 9px;
+    letter-spacing: 2px;
 }
 
-@media(max-width: 500px) {
-    .time-container {
-        padding: 28px 0;
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .time-page {
+        padding: 25px 12px;
     }
 
-    .time-card {
-        padding: 20px 14px;
+    .time-panel {
+        padding: 28px 16px;
+        border-radius: 24px;
     }
 
+    .close-button {
+        top: 17px;
+        right: 18px;
+        font-size: 25px;
+    }
+
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading span {
+        font-size: 20px;
+        letter-spacing: 5px;
+    }
+
+    .clock-card,
+    .calendar-card,
+    .birthday-card {
+        padding: 23px 16px;
+        border-radius: 23px;
+    }
+
+    .digital-clock {
+        font-size: clamp(38px, 10vw, 53px);
+        letter-spacing: 3px;
+    }
+
+    .date-display {
+        font-size: 14px;
+    }
+
+    .timezone-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hourglass-controls {
+        flex-direction: column;
+    }
+
+    .control-button {
+        width: 100%;
+    }
+
+    .calendar-weekdays,
     .calendar-grid {
-        gap: 3px;
+        gap: 4px;
     }
 
     .calendar-day {
-        padding: 11px 1px;
+        min-height: 36px;
         font-size: 11px;
     }
 
@@ -222,7 +749,34 @@ body {
         gap: 6px;
     }
 
-    .countdown-grid strong {
+    .countdown-item {
+        padding: 14px 3px;
+    }
+
+    .countdown-item strong {
         font-size: 21px;
+    }
+
+    .countdown-item span {
+        font-size: 8px;
+    }
+
+    .time-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+
+    .live-dot {
+        animation: none;
     }
 }
