@@ -563,3 +563,22 @@ main {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ========================================
+   NOTE VIDEO
+======================================== */
+
+.note-video {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.note-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: inherit;
+}
