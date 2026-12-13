@@ -3,24 +3,27 @@
    DATE & TIME
    INFINITE HOURGLASS
    NGUYEN LE THANH LOC
+   PURPLE HYBRID THEME
 ========================================= */
 
+/* ROOT */
+
 :root {
-    --bg: #020e1d;
-    --panel: #06172a;
-    --card: #071c31;
-    --card-light: #0b243c;
+    --bg: #080713;
+    --panel: #100d20;
+    --card: #17112b;
+    --card-light: #21183b;
 
-    --cyan: #69d7ff;
-    --cyan-light: #b8eaff;
-    --blue: #1686d2;
-    --green: #62e6ad;
+    --cyan: #8647ff;
+    --cyan-light: #bd91ff;
+    --blue: #6335c9;
+    --green: #42e8a0;
 
-    --text: #f4f8ff;
-    --muted: #a9c2d4;
+    --text: #f7f3ff;
+    --muted: #b6a9cc;
 
-    --border: rgba(105, 215, 255, .28);
-    --glow: rgba(70, 190, 255, .18);
+    --border: rgba(134, 71, 255, .28);
+    --glow: rgba(134, 71, 255, .18);
 }
 
 * {
@@ -36,9 +39,15 @@ html {
 body {
     min-height: 100vh;
     font-family: "Inter", sans-serif;
+
     background:
-        radial-gradient(circle at 50% 35%, #102b43 0%, transparent 45%),
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(100, 53, 180, .20) 0%,
+            transparent 45%
+        ),
         var(--bg);
+
     color: var(--text);
 }
 
@@ -51,10 +60,13 @@ button {
     cursor: pointer;
 }
 
+/* PAGE */
+
 .time-page {
     width: 100%;
     min-height: 100vh;
     padding: 45px 18px;
+
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -65,12 +77,15 @@ button {
     width: 100%;
     max-width: 750px;
     padding: 45px;
-    border: 1px solid rgba(105, 215, 255, .55);
+
+    border: 1px solid rgba(134, 71, 255, .55);
     border-radius: 30px;
-    background: rgba(4, 19, 35, .94);
+
+    background: rgba(12, 9, 26, .96);
+
     box-shadow:
-        0 0 45px rgba(43, 151, 207, .12),
-        inset 0 0 35px rgba(43, 151, 207, .035);
+        0 0 45px rgba(134, 71, 255, .14),
+        inset 0 0 35px rgba(134, 71, 255, .035);
 }
 
 /* HEADER */
@@ -79,9 +94,11 @@ button {
     position: absolute;
     top: 30px;
     right: 30px;
+
     color: var(--cyan);
     font-size: 29px;
     text-decoration: none;
+
     transition: .3s;
 }
 
@@ -115,13 +132,16 @@ button {
 .birthday-card {
     background: linear-gradient(
         145deg,
-        rgba(11, 36, 60, .98),
-        rgba(5, 24, 43, .98)
+        rgba(30, 21, 53, .98),
+        rgba(13, 10, 29, .98)
     );
+
     border: 1px solid var(--border);
     border-radius: 28px;
     padding: 32px;
-    box-shadow: inset 0 0 25px rgba(70, 190, 255, .025);
+
+    box-shadow:
+        inset 0 0 25px rgba(134, 71, 255, .035);
 }
 
 .clock-card {
@@ -132,6 +152,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     color: var(--muted);
     font-size: 13px;
     font-weight: 700;
@@ -142,6 +163,7 @@ button {
     display: flex;
     align-items: center;
     gap: 9px;
+
     color: var(--green);
     font-weight: 500;
 }
@@ -150,8 +172,10 @@ button {
     width: 10px;
     height: 10px;
     border-radius: 50%;
+
     background: var(--green);
     box-shadow: 0 0 14px var(--green);
+
     animation: livePulse 1.5s infinite;
 }
 
@@ -166,6 +190,7 @@ button {
 
 .hourglass-area {
     margin: 35px 0 22px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -174,9 +199,11 @@ button {
 .hourglass-stage {
     width: 150px;
     height: 175px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     perspective: 600px;
 }
 
@@ -184,20 +211,29 @@ button {
     position: relative;
     width: 84px;
     height: 138px;
+
     transform-origin: center;
     animation: glassFlip 8s linear infinite;
-    filter: drop-shadow(0 0 12px rgba(105, 215, 255, .35));
+
+    filter: drop-shadow(
+        0 0 12px rgba(134, 71, 255, .4)
+    );
 }
 
 .glass-rim {
     position: absolute;
     left: 2px;
+
     width: 80px;
     height: 3px;
+
     background: var(--cyan);
     border-radius: 5px;
+
     z-index: 4;
-    box-shadow: 0 0 8px rgba(105, 215, 255, .45);
+
+    box-shadow:
+        0 0 8px rgba(134, 71, 255, .55);
 }
 
 .rim-top {
@@ -211,35 +247,54 @@ button {
 .glass-chamber {
     position: absolute;
     left: 8px;
+
     width: 68px;
     height: 65px;
+
     overflow: hidden;
-    background: rgba(20, 54, 81, .45);
+
+    background: rgba(134, 71, 255, .09);
+
     border-left: 2px solid var(--cyan);
     border-right: 2px solid var(--cyan);
 }
 
 .upper-chamber {
     top: 3px;
-    clip-path: polygon(0 0, 100% 0, 55% 100%, 45% 100%);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        55% 100%,
+        45% 100%
+    );
 }
 
 .lower-chamber {
     bottom: 3px;
-    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+
+    clip-path: polygon(
+        45% 0,
+        55% 0,
+        100% 100%,
+        0 100%
+    );
 }
 
 .sand {
     position: absolute;
     bottom: 0;
     width: 100%;
+
     background: linear-gradient(
         135deg,
-        #d5f2ff 0%,
-        #69d7ff 55%,
-        #1686d2 100%
+        #e6d5ff 0%,
+        #bd91ff 55%,
+        #8647ff 100%
     );
-    box-shadow: 0 0 12px rgba(105, 215, 255, .45);
+
+    box-shadow:
+        0 0 12px rgba(134, 71, 255, .5);
 }
 
 .upper-sand {
@@ -256,21 +311,21 @@ button {
     position: absolute;
     top: 68px;
     left: 41px;
+
     width: 2px;
     height: 17px;
+
     background: var(--cyan-light);
-    box-shadow: 0 0 9px var(--cyan);
+
+    box-shadow:
+        0 0 9px var(--cyan);
+
     z-index: 3;
+
     animation: sandStream 8s linear infinite;
 }
 
-/*
-   CYCLE:
-   0-45%  : Upper chamber empties.
-   45-50% : Both chambers hold while flipping.
-   50-95% : Reverse flow.
-   95-100%: Return to starting orientation.
-*/
+/* HOURGLASS CYCLE */
 
 @keyframes glassFlip {
     0%, 45% {
@@ -340,10 +395,13 @@ button {
     }
 }
 
+/* HOURGLASS LABEL */
+
 .hourglass-label {
     display: flex;
     align-items: center;
     gap: 9px;
+
     color: var(--cyan);
     font-size: 10px;
     font-weight: 700;
@@ -372,12 +430,16 @@ button {
 
 .digital-clock {
     margin: 28px 0 18px;
+
     color: #fff;
     font-size: clamp(42px, 8vw, 68px);
     font-weight: 800;
     letter-spacing: 5px;
+
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 25px rgba(105, 215, 255, .1);
+
+    text-shadow:
+        0 0 25px rgba(134, 71, 255, .18);
 }
 
 .location-label {
@@ -394,7 +456,9 @@ button {
 .clock-divider {
     height: 1px;
     width: 100%;
-    background: rgba(105, 215, 255, .2);
+
+    background: rgba(134, 71, 255, .2);
+
     margin: 35px 0;
 }
 
@@ -416,19 +480,27 @@ button {
 
 .control-button {
     padding: 12px 16px;
+
     color: var(--cyan-light);
-    background: rgba(105, 215, 255, .07);
-    border: 1px solid rgba(105, 215, 255, .25);
+
+    background: rgba(134, 71, 255, .08);
+
+    border: 1px solid rgba(134, 71, 255, .28);
     border-radius: 30px;
+
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
+
     transition: .25s;
 }
 
 .control-button:hover {
-    background: rgba(105, 215, 255, .18);
+    background: rgba(134, 71, 255, .2);
     transform: translateY(-2px);
+
+    box-shadow:
+        0 0 15px rgba(134, 71, 255, .15);
 }
 
 .control-button i {
@@ -440,7 +512,9 @@ button {
     justify-content: center;
     align-items: center;
     gap: 8px;
+
     margin-top: 20px;
+
     color: var(--green);
     font-size: 10px;
     letter-spacing: 2px;
@@ -449,9 +523,13 @@ button {
 .cycle-dot {
     width: 7px;
     height: 7px;
+
     border-radius: 50%;
+
     background: var(--green);
-    box-shadow: 0 0 9px var(--green);
+
+    box-shadow:
+        0 0 9px var(--green);
 }
 
 /* PAUSE ANIMATION */
@@ -509,15 +587,18 @@ button {
 .calendar-navigation button {
     width: 36px;
     height: 36px;
+
     border: 1px solid var(--border);
     border-radius: 50%;
+
     color: var(--cyan);
     background: transparent;
+
     transition: .25s;
 }
 
 .calendar-navigation button:hover {
-    background: rgba(105, 215, 255, .15);
+    background: rgba(134, 71, 255, .16);
 }
 
 .calendar-weekdays,
@@ -537,13 +618,18 @@ button {
 
 .calendar-day {
     position: relative;
+
     min-height: 38px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #dceaf5;
+
+    color: #e8ddf8;
     font-size: 12px;
+
     border-radius: 10px;
+
     background: rgba(255, 255, 255, .025);
 }
 
@@ -552,30 +638,37 @@ button {
 }
 
 .calendar-day.today {
-    color: #061728;
+    color: #fff;
     background: var(--cyan);
     font-weight: 800;
-    box-shadow: 0 0 12px rgba(105, 215, 255, .3);
+
+    box-shadow:
+        0 0 12px rgba(134, 71, 255, .4);
 }
 
 .calendar-day.birthday {
     color: #fff;
-    border: 1px solid #b68cff;
+
+    border: 1px solid #bd91ff;
+
     background: rgba(134, 71, 255, .2);
+
     font-weight: 800;
 }
 
 .calendar-day.today.birthday {
     background: var(--cyan);
-    border: 2px solid #b68cff;
-    color: #061728;
+    border: 2px solid #bd91ff;
+    color: #fff;
 }
 
 .calendar-legend {
     display: flex;
     justify-content: center;
     gap: 25px;
+
     margin-top: 20px;
+
     color: var(--muted);
     font-size: 11px;
 }
@@ -583,8 +676,10 @@ button {
 .today-dot,
 .birthday-dot {
     display: inline-block;
+
     width: 8px;
     height: 8px;
+
     border-radius: 50%;
     margin-right: 5px;
 }
@@ -594,7 +689,7 @@ button {
 }
 
 .birthday-dot {
-    background: #b68cff;
+    background: #bd91ff;
 }
 
 /* BIRTHDAY */
@@ -644,13 +739,16 @@ button {
 
 .countdown-item {
     padding: 18px 5px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+
     border: 1px solid var(--border);
     border-radius: 15px;
-    background: rgba(105, 215, 255, .045);
+
+    background: rgba(134, 71, 255, .055);
 }
 
 .countdown-item strong {
@@ -672,8 +770,10 @@ button {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
+
     margin-top: 30px;
-    color: #718ba2;
+
+    color: #88799f;
     font-size: 9px;
     letter-spacing: 2px;
 }
