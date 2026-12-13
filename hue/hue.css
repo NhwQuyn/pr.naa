@@ -746,3 +746,93 @@ a {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* HUE GOOGLE MAP LINK */
+
+.hue-map-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hue-image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #080713;
+}
+
+.hue-location-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    transition: transform .5s ease,
+                filter .5s ease;
+}
+
+.hue-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .85),
+        transparent 65%
+    );
+}
+
+.hue-image-location {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hue-image-location i {
+    color: #bd91ff;
+    margin-right: 7px;
+}
+
+.hue-map-action {
+    align-self: flex-start;
+    padding: 11px 16px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px;
+
+    color: #fff;
+    background: rgba(20, 15, 40, .7);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: .3s ease;
+}
+
+.hue-map-link:hover .hue-location-image {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.hue-map-link:hover .hue-map-action {
+    background: #8647ff;
+    border-color: #8647ff;
+}
+
+@media (max-width: 600px) {
+    .hue-location-image {
+        min-height: 210px;
+    }
+
+    .hue-image-overlay {
+        padding: 15px;
+    }
+}
