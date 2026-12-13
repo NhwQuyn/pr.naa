@@ -6,7 +6,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* MOBILE NAVIGATION */
+    /* ========================================
+       MOBILE NAVIGATION
+    ======================================== */
 
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".navigation");
@@ -14,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (menuToggle && navigation) {
 
         menuToggle.addEventListener("click", () => {
+
             const isOpen = navigation.classList.toggle("active");
 
             menuToggle.setAttribute(
@@ -27,7 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         navigation.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", () => {
+
                 navigation.classList.remove("active");
 
                 menuToggle.setAttribute(
@@ -38,13 +43,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 menuToggle.innerHTML =
                     '<i class="fa-solid fa-bars"></i>';
             });
+
         });
 
         document.addEventListener("click", event => {
+
             if (
                 !navigation.contains(event.target) &&
                 !menuToggle.contains(event.target)
             ) {
+
                 navigation.classList.remove("active");
 
                 menuToggle.setAttribute(
@@ -55,14 +63,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 menuToggle.innerHTML =
                     '<i class="fa-solid fa-bars"></i>';
             }
+
         });
     }
-/* ========================================
-   HERO PROFILE IMAGE SWITCHER
-   Nguyen Le Thanh Loc
-======================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+
+    /* ========================================
+       HERO PROFILE IMAGE SWITCHER
+    ======================================== */
 
     const heroImageSwitcher =
         document.getElementById("heroImageSwitcher");
@@ -78,56 +86,77 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentHeroImage = 0;
     let isSwitching = false;
 
-    if (!heroImageSwitcher || !heroProfileImage) return;
+    if (heroImageSwitcher && heroProfileImage) {
 
-    heroImageSwitcher.style.cursor = "pointer";
+        heroImageSwitcher.style.cursor = "pointer";
 
-    function switchHeroImage() {
+        function switchHeroImage() {
 
-        if (isSwitching) return;
+            if (isSwitching) return;
 
-        isSwitching = true;
+            isSwitching = true;
 
-        const nextIndex = (currentHeroImage + 1) % heroImages.length;
-        const nextImage = new Image();
+            const nextIndex =
+                (currentHeroImage + 1) % heroImages.length;
 
-        nextImage.onload = () => {
+            const preloadImage = new Image();
 
-            heroProfileImage.style.opacity = "0";
+            preloadImage.onload = () => {
 
-            setTimeout(() => {
+                heroProfileImage.style.opacity = "0";
 
-                heroProfileImage.src = heroImages[nextIndex];
-                currentHeroImage = nextIndex;
+                setTimeout(() => {
 
-                heroProfileImage.style.opacity = "1";
+                    heroProfileImage.src =
+                        heroImages[nextIndex];
+
+                    currentHeroImage = nextIndex;
+
+                    heroProfileImage.style.opacity = "1";
+
+                    isSwitching = false;
+
+                }, 180);
+
+            };
+
+            preloadImage.onerror = () => {
+
+                console.error(
+                    "Không thể tải ảnh:",
+                    heroImages[nextIndex]
+                );
+
                 isSwitching = false;
+            };
 
-            }, 180);
-        };
+            preloadImage.src = heroImages[nextIndex];
+        }
 
-        nextImage.onerror = () => {
-            console.error("Không thể tải ảnh:", heroImages[nextIndex]);
-            isSwitching = false;
-        };
+        heroImageSwitcher.addEventListener(
+            "click",
+            switchHeroImage
+        );
 
-        nextImage.src = heroImages[nextIndex];
+        console.log("HERO IMAGE SWITCHER: READY");
     }
 
-    heroImageSwitcher.addEventListener("click", switchHeroImage);
 
-});
+    /* ========================================
+       CURRENT YEAR
+    ======================================== */
 
-    /* CURRENT YEAR */
-
-    const yearElement = document.getElementById("current-year");
+    const yearElement =
+        document.getElementById("current-year");
 
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
 
 
-    /* BANKING COPY FUNCTION */
+    /* ========================================
+       BANKING COPY FUNCTION
+    ======================================== */
 
     document.querySelectorAll(".copy-bank").forEach(button => {
 
@@ -145,10 +174,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const textElement = button.querySelector("span");
             const iconElement = button.querySelector("i");
 
-            if (!accountNumber ||
-                accountNumber.startsWith("YOUR_")) {
+            if (!textElement || !iconElement) return;
 
-                textElement.textContent = "CHƯA CÓ SỐ TÀI KHOẢN";
+            if (
+                !accountNumber ||
+                accountNumber.startsWith("YOUR_")
+            ) {
+
+                textElement.textContent =
+                    "CHƯA CÓ SỐ TÀI KHOẢN";
 
                 setTimeout(() => {
                     textElement.textContent = "SAO CHÉP";
@@ -163,7 +197,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error("Clipboard unavailable");
                 }
 
-                await navigator.clipboard.writeText(accountNumber);
+                await navigator.clipboard.writeText(
+                    accountNumber
+                );
 
                 textElement.textContent = "ĐÃ SAO CHÉP";
 
@@ -173,12 +209,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 button.classList.add("copied");
 
                 setTimeout(() => {
+
                     textElement.textContent = "SAO CHÉP";
 
                     iconElement.className =
                         "fa-regular fa-copy";
 
                     button.classList.remove("copied");
+
                 }, 1800);
 
             } catch (error) {
@@ -196,7 +234,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* SCROLL REVEAL */
+    /* ========================================
+       SCROLL REVEAL
+    ======================================== */
 
     const revealElements = document.querySelectorAll(
         ".section-heading, .who-card, .story-card, " +
@@ -215,7 +255,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
+
                         entry.target.classList.add("visible");
+
                         observer.unobserve(entry.target);
                     }
 
