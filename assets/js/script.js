@@ -7,67 +7,31 @@
 
 
 /* ========================================
-   UNIVERSAL PAGE LOADER
-   INDEX + ABOUT
+   PAGE LOADER
 ======================================== */
 
 (function () {
 
-    function startLoader() {
+    const loader = document.getElementById("pageLoader");
 
-        const loader = document.getElementById("pageLoader");
+    if (!loader) return;
 
-        if (!loader) {
-            document.body.classList.remove("page-loading");
-            return;
-        }
+    function hideLoader() {
+        loader.classList.add("hide");
 
-        let completed = false;
+        document.body.classList.remove("page-loading");
 
-        function hideLoader() {
-
-            if (completed) return;
-
-            completed = true;
-
-            loader.classList.add("hide");
-
-            document.body.classList.remove("page-loading");
-
-            setTimeout(function () {
-                if (loader.parentNode) {
-                    loader.parentNode.removeChild(loader);
-                }
-            }, 800);
-        }
-
-        // Chờ trang tải hoàn tất
-        if (document.readyState === "complete") {
-            setTimeout(hideLoader, 500);
-        } else {
-            window.addEventListener("load", function () {
-                setTimeout(hideLoader, 500);
-            }, { once: true });
-        }
-
-        // Chống Loading vô hạn
-        setTimeout(hideLoader, 5000);
-
-        // Xử lý khi quay lại trang
-        window.addEventListener("pageshow", function () {
-            hideLoader();
-        }, { once: true });
-
+        setTimeout(() => {
+            loader.remove();
+        }, 800);
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            startLoader,
-            { once: true }
-        );
+    if (document.readyState === "complete") {
+        setTimeout(hideLoader, 500);
     } else {
-        startLoader();
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 500);
+        }, { once: true });
     }
 
 })();
