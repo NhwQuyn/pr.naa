@@ -4,26 +4,32 @@
    Nguyen Le Thanh Loc
 ======================================== */
 
+
 /* ========================================
-   PAGE LOADER
+   UNIVERSAL PAGE LOADER
+   FIX: INDEX + ABOUT
 ======================================== */
 
 (function () {
-
     const loader = document.getElementById("pageLoader");
 
     if (!loader) return;
 
+    let hidden = false;
+
     function hideLoader() {
+        if (hidden) return;
+
+        hidden = true;
+
         loader.classList.add("hide");
 
-        document.body.classList.remove("page-loading");
-
         setTimeout(() => {
-            loader.remove();
+            loader.style.display = "none";
         }, 800);
     }
 
+    // Trang đã tải xong
     if (document.readyState === "complete") {
         setTimeout(hideLoader, 500);
     } else {
@@ -32,7 +38,16 @@
         }, { once: true });
     }
 
+    // Hỗ trợ Safari và Back/Forward Cache
+    window.addEventListener("pageshow", () => {
+        setTimeout(hideLoader, 500);
+    });
+
+    // Fallback: không để Loading kéo dài vô hạn
+    setTimeout(hideLoader, 5000);
+
 })();
+
 
 
 /* CLOCK */
