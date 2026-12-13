@@ -71,6 +71,7 @@ body {
         );
 }
 
+
 /* ========================================
    HEADER
 ======================================== */
@@ -87,24 +88,62 @@ body {
     justify-content: space-between;
 }
 
-/* LOGO TEXT */
+
+/* ========================================
+   LOGO TEXT - NLTL.
+======================================== */
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
     color: var(--text);
     text-decoration: none;
 
     font-family: "Space Grotesk", sans-serif;
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 800;
 
-    letter-spacing: -1px;
+    letter-spacing: -1.5px;
+    line-height: 1;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
 }
 
-.logo span {
+.logo .logo-main {
+    color: #ffffff;
+}
+
+.logo .logo-accent {
     color: var(--purple-light);
 }
 
-/* BACK HOME */
+.logo .logo-dot {
+    color: var(--blue);
+    margin-left: -2px;
+}
+
+/* LOGO HOVER */
+
+.logo:hover {
+    transform: translateY(-2px);
+
+    filter: drop-shadow(
+        0 0 9px rgba(134, 71, 255, 0.45)
+    );
+}
+
+.logo:active {
+    transform: scale(0.96);
+}
+
+
+/* ========================================
+   BACK HOME
+======================================== */
 
 .back-home {
     display: inline-flex;
@@ -145,6 +184,30 @@ body {
 .back-home:hover i {
     transform: translateX(-3px);
 }
+
+
+/* ========================================
+   MOBILE HEADER
+======================================== */
+
+@media (max-width: 600px) {
+
+    .note-header {
+        padding: 22px 18px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .back-home {
+        padding: 9px 13px;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+}
+
 
 /* ========================================
    MAIN
