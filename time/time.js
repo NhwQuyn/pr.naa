@@ -7,11 +7,12 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    const TIMEZONE = "Asia/Ho_Chi_Minh";
+    const CYCLE_DURATION = 8000;
+
     /* =====================================
        VIETNAM TIME
     ===================================== */
-
-    const TIMEZONE = "Asia/Ho_Chi_Minh";
 
     const clockElement = document.getElementById("clock");
     const dateElement = document.getElementById("currentDate");
@@ -54,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (dateElement) {
-            const formattedDate =
+            dateElement.textContent =
                 new Intl.DateTimeFormat("vi-VN", {
                     timeZone: TIMEZONE,
                     weekday: "long",
@@ -62,10 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     month: "long",
                     year: "numeric"
                 }).format(now);
-
-            dateElement.textContent =
-                formattedDate.charAt(0).toUpperCase() +
-                formattedDate.slice(1);
         }
     }
 
@@ -86,22 +83,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = document.getElementById("hourglassMessage");
     const cycleStatus = document.getElementById("cycleStatus");
 
-    const CYCLE_DURATION = 8000;
-
     let isPaused = false;
     let cycleStart = performance.now();
-    let pausedAt = 0;
     let accumulatedTime = 0;
     let previousCycle = 0;
 
+    function getElapsedTime() {
+        if (isPaused) {
+            return accumulatedTime;
+        }
+
+        return accumulatedTime + (performance.now() - cycleStart);
+    }
+
     function updateHourglassStatus() {
-        if (isPaused) return;
+        if (!stage || !message || !cycleStatus || isPaused) return;
 
-        const now = performance.now();
-
-        const elapsed =
-            accumulatedTime + (now - cycleStart);
-
+        const elapsed = getElapsedTime();
         const progress = elapsed % CYCLE_DURATION;
         const percentage = progress / CYCLE_DURATION;
 
@@ -113,72 +111,75 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (percentage < 0.45) {
-
             message.textContent = "Cát đang chảy xuống...";
-            cycleStatus.textContent = "SAND FLOWING · CYCLE " + currentCycle;
+            cycleStatus.textContent =
+                "SAND FLOWING · CYCLE " + currentCycle;
 
         } else if (percentage < 0.50) {
-
             message.textContent = "Bình dưới đã đầy!";
             cycleStatus.textContent = "SAND CHAMBER FULL";
 
         } else if (percentage < 0.55) {
-
             message.textContent = "Đồng hồ cát đang tự lật 180°...";
             cycleStatus.textContent = "AUTOMATIC FLIP";
 
         } else if (percentage < 0.95) {
-
             message.textContent = "Cát tiếp tục chảy sau khi lật...";
-            cycleStatus.textContent = "NEW FLOW · CYCLE " + currentCycle;
+            cycleStatus.textContent =
+                "NEW FLOW · CYCLE " + currentCycle;
 
         } else {
-
             message.textContent = "Chuẩn bị hoàn thành vòng lặp...";
             cycleStatus.textContent = "INFINITE LOOP";
         }
     }
 
     function pauseHourglass() {
-
         if (!stage) return;
 
-        isPaused = !isPaused;
+        if (!isPaused) {
+            // Lưu chính xác thời gian đã chạy
+            accumulatedTime = getElapsedTime();
+            isPaused = true;
 
-        stage.classList.toggle("hourglass-paused", isPaused);
+            stage.classList.add("hourglass-paused");
 
-        if (isPaused) {
+            if (pauseButton) {
+                pauseButton.innerHTML =
+                    '<i class="fa-solid fa-play"></i> TIẾP TỤC CÁT';
+            }
 
-            pausedAt = performance.now();
+            if (message) {
+                message.textContent = "Đồng hồ cát đang tạm dừng.";
+            }
 
-            pauseButton.innerHTML =
-                '<i class="fa-solid fa-play"></i> TIẾP TỤC CÁT';
-
-            message.textContent = "Đồng hồ cát đang tạm dừng.";
-            cycleStatus.textContent = "HOURGLASS PAUSED";
+            if (cycleStatus) {
+                cycleStatus.textContent = "HOURGLASS PAUSED";
+            }
 
         } else {
-
-            accumulatedTime += pausedAt - cycleStart;
+            // Tiếp tục từ đúng vị trí đã dừng
             cycleStart = performance.now();
+            isPaused = false;
 
-            pauseButton.innerHTML =
-                '<i class="fa-solid fa-pause"></i> TẠM DỪNG CÁT';
+            stage.classList.remove("hourglass-paused");
 
-            cycleStart = performance.now();
-            accumulatedTime = getCurrentElapsed();
+            if (pauseButton) {
+                pauseButton.innerHTML =
+                    '<i class="fa-solid fa-pause"></i> TẠM DỪNG CÁT';
+            }
 
-            message.textContent = "Cát tiếp tục chảy...";
-            cycleStatus.textContent = "INFINITE LOOP ACTIVE";
+            if (message) {
+                message.textContent = "Cát tiếp tục chảy...";
+            }
+
+            if (cycleStatus) {
+                cycleStatus.textContent = "INFINITE LOOP ACTIVE";
+            }
         }
     }
 
-    function getCurrentElapsed() {
-        return accumulatedTime;
-    }
-
     function resetHourglass() {
-
         if (!stage || !hourglass) return;
 
         isPaused = false;
@@ -188,16 +189,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stage.classList.remove("hourglass-paused");
 
-        pauseButton.innerHTML =
-            '<i class="fa-solid fa-pause"></i> TẠM DỪNG CÁT';
+        if (pauseButton) {
+            pauseButton.innerHTML =
+                '<i class="fa-solid fa-pause"></i> TẠM DỪNG CÁT';
+        }
 
-        message.textContent = "Cát bắt đầu chảy...";
-        cycleStatus.textContent = "INFINITE LOOP ACTIVE";
+        if (message) {
+            message.textContent = "Cát bắt đầu chảy...";
+        }
 
-        /*
-          Restart every animation together.
-        */
+        if (cycleStatus) {
+            cycleStatus.textContent = "INFINITE LOOP ACTIVE";
+        }
 
+        // Khởi động lại toàn bộ hoạt ảnh
         const animatedElements = [
             hourglass,
             ...hourglass.querySelectorAll(".sand, .sand-stream")
@@ -218,10 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
         resetButton.addEventListener("click", resetHourglass);
     }
 
-    /*
-      Update status without interrupting CSS animations.
-    */
-
+    updateHourglassStatus();
     setInterval(updateHourglassStatus, 100);
 
 
@@ -242,13 +244,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "October", "November", "December"
     ];
 
-    let currentVietnamDate = getVietnamParts();
+    const currentVietnamDate = getVietnamParts();
 
     let displayedYear = currentVietnamDate.year;
     let displayedMonth = currentVietnamDate.month - 1;
 
     function renderCalendar() {
-
         if (!calendarElement || !monthYearElement) return;
 
         calendarElement.innerHTML = "";
@@ -264,23 +265,15 @@ document.addEventListener("DOMContentLoaded", () => {
             Date.UTC(displayedYear, displayedMonth + 1, 0)
         ).getUTCDate();
 
-        /*
-          Convert Sunday-first to Monday-first.
-        */
-
         const startOffset = (firstDay + 6) % 7;
 
         for (let i = 0; i < startOffset; i++) {
-
             const emptyCell = document.createElement("div");
-
             emptyCell.className = "calendar-day empty";
-
             calendarElement.appendChild(emptyCell);
         }
 
         for (let day = 1; day <= totalDays; day++) {
-
             const cell = document.createElement("div");
 
             cell.className = "calendar-day";
@@ -292,8 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 displayedYear === currentVietnamDate.year;
 
             const isBirthday =
-                day === 26 &&
-                displayedMonth === 3;
+                day === 26 && displayedMonth === 3;
 
             if (isToday) {
                 cell.classList.add("today");
@@ -310,7 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function changeMonth(amount) {
-
         displayedMonth += amount;
 
         if (displayedMonth > 11) {
@@ -352,35 +343,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const secondsElement = document.getElementById("seconds");
 
     function updateBirthdayCountdown() {
-
-        if (
-            !daysElement ||
-            !hoursElement ||
-            !minutesElement ||
-            !secondsElement
-        ) return;
-
         const vn = getVietnamParts();
 
-        /*
-          Shift current timestamp to UTC+7 wall-clock time.
-          UTC getters then represent Vietnam calendar fields.
-        */
-
-        const vietnamNow =
-            Date.now() + 7 * 60 * 60 * 1000;
-
-        const thisYearBirthday = Date.UTC(
-            vn.year, 3, 26, 0, 0, 0
+        // Chuyển giờ Việt Nam thành mốc UTC tương ứng
+        const vietnamNow = Date.UTC(
+            vn.year,
+            vn.month - 1,
+            vn.day,
+            vn.hour,
+            vn.minute,
+            vn.second
         );
 
-        let nextBirthday = thisYearBirthday;
+        let birthdayYear = vn.year;
+
+        const thisYearBirthday = Date.UTC(
+            birthdayYear, 3, 26, 0, 0, 0
+        );
 
         if (vietnamNow >= thisYearBirthday) {
-            nextBirthday = Date.UTC(
-                vn.year + 1, 3, 26, 0, 0, 0
-            );
+            birthdayYear++;
         }
+
+        const nextBirthday = Date.UTC(
+            birthdayYear, 3, 26, 0, 0, 0
+        );
 
         let difference = Math.max(
             0,
@@ -388,31 +375,47 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const days = Math.floor(
-            difference / (1000 * 60 * 60 * 24)
+            difference / 86400000
         );
 
-        difference %= 1000 * 60 * 60 * 24;
+        difference %= 86400000;
 
         const hours = Math.floor(
-            difference / (1000 * 60 * 60)
+            difference / 3600000
         );
 
-        difference %= 1000 * 60 * 60;
+        difference %= 3600000;
 
         const minutes = Math.floor(
-            difference / (1000 * 60)
+            difference / 60000
         );
 
-        difference %= 1000 * 60;
+        difference %= 60000;
 
         const seconds = Math.floor(
             difference / 1000
         );
 
-        daysElement.textContent = String(days).padStart(2, "0");
-        hoursElement.textContent = String(hours).padStart(2, "0");
-        minutesElement.textContent = String(minutes).padStart(2, "0");
-        secondsElement.textContent = String(seconds).padStart(2, "0");
+        // Cập nhật từng ô độc lập
+        if (daysElement) {
+            daysElement.textContent =
+                String(days).padStart(2, "0");
+        }
+
+        if (hoursElement) {
+            hoursElement.textContent =
+                String(hours).padStart(2, "0");
+        }
+
+        if (minutesElement) {
+            minutesElement.textContent =
+                String(minutes).padStart(2, "0");
+        }
+
+        if (secondsElement) {
+            secondsElement.textContent =
+                String(seconds).padStart(2, "0");
+        }
     }
 
     updateBirthdayCountdown();
