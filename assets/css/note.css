@@ -584,16 +584,32 @@ main {
 }
 
 /* ========================================
-   NOTE TEXT CONTENT
+   NOTE TEXT FRAME
 ======================================== */
 
-.note-text {
-    padding: 28px 4px 36px;
+.note-text-frame {
+    position: relative;
+    width: 100%;
+    margin: 22px 0 38px;
+    padding: 28px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(134, 71, 255, 0.10),
+        rgba(21, 19, 41, 0.95)
+    );
+
+    border: 1px solid rgba(189, 145, 255, 0.25);
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.2),
+        inset 0 0 25px rgba(134, 71, 255, 0.04);
 }
 
-.note-category {
-    display: inline-block;
-    margin-bottom: 12px;
+.note-text-frame .note-category {
+    display: block;
+    margin-bottom: 14px;
 
     color: var(--purple-light);
     font-size: 10px;
@@ -601,19 +617,45 @@ main {
     letter-spacing: 2px;
 }
 
-.note-text h2 {
-    margin-bottom: 12px;
+.note-text-frame h2 {
+    margin: 0 0 14px;
 
-    color: #ffffff;
+    color: #fff;
     font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(22px, 4vw, 30px);
+    font-size: 25px;
     font-weight: 700;
 }
 
-.note-text p {
-    max-width: 720px;
+.note-text-frame p {
+    margin: 0 0 13px;
 
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.72);
     font-size: 14px;
     line-height: 1.9;
+}
+
+.note-quote {
+    margin-top: 22px;
+    padding: 15px 18px;
+
+    color: var(--purple-light);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.8;
+
+    background: rgba(134, 71, 255, 0.08);
+    border-left: 3px solid var(--purple);
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .note-text-frame {
+        padding: 21px;
+        border-radius: 14px;
+    }
+
+    .note-text-frame h2 {
+        font-size: 22px;
+    }
 }
