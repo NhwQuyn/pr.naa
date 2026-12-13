@@ -1489,16 +1489,18 @@ button:focus-visible {
         box-shadow: 0 0 3px rgba(66, 232, 160, .3);
     }
 }
+/* HERO IMAGE SWITCH EFFECT */
 
 #heroImageSwitcher {
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 #heroProfileImage {
     opacity: 1;
-    transition: opacity 0.25s ease, transform 0.4s ease;
+    transition: opacity 0.25s ease;
 }
 
 #heroImageSwitcher:active {
-    transform: scale(0.98);
+    transform: scale(0.99);
 }
