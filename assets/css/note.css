@@ -582,3 +582,38 @@ main {
     object-fit: cover;
     border-radius: inherit;
 }
+
+/* ========================================
+   NOTE TEXT CONTENT
+======================================== */
+
+.note-text {
+    padding: 28px 4px 36px;
+}
+
+.note-category {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: var(--purple-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.note-text h2 {
+    margin-bottom: 12px;
+
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+}
+
+.note-text p {
+    max-width: 720px;
+
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+    line-height: 1.9;
+}
