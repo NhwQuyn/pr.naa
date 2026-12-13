@@ -5,46 +5,70 @@
 ======================================== */
 
 
+
 /* ========================================
    UNIVERSAL PAGE LOADER
-   FIX: INDEX + ABOUT
+   INDEX + ABOUT
 ======================================== */
 
 (function () {
-    const loader = document.getElementById("pageLoader");
 
-    if (!loader) return;
+    function startLoader() {
 
-    let hidden = false;
+        const loader = document.getElementById("pageLoader");
 
-    function hideLoader() {
-        if (hidden) return;
+        if (!loader) {
+            document.body.classList.remove("page-loading");
+            return;
+        }
 
-        hidden = true;
+        let completed = false;
 
-        loader.classList.add("hide");
+        function hideLoader() {
 
-        setTimeout(() => {
-            loader.style.display = "none";
-        }, 800);
-    }
+            if (completed) return;
 
-    // Trang đã tải xong
-    if (document.readyState === "complete") {
-        setTimeout(hideLoader, 500);
-    } else {
-        window.addEventListener("load", () => {
+            completed = true;
+
+            loader.classList.add("hide");
+
+            document.body.classList.remove("page-loading");
+
+            setTimeout(function () {
+                if (loader.parentNode) {
+                    loader.parentNode.removeChild(loader);
+                }
+            }, 800);
+        }
+
+        // Chờ trang tải hoàn tất
+        if (document.readyState === "complete") {
             setTimeout(hideLoader, 500);
+        } else {
+            window.addEventListener("load", function () {
+                setTimeout(hideLoader, 500);
+            }, { once: true });
+        }
+
+        // Chống Loading vô hạn
+        setTimeout(hideLoader, 5000);
+
+        // Xử lý khi quay lại trang
+        window.addEventListener("pageshow", function () {
+            hideLoader();
         }, { once: true });
+
     }
 
-    // Hỗ trợ Safari và Back/Forward Cache
-    window.addEventListener("pageshow", () => {
-        setTimeout(hideLoader, 500);
-    });
-
-    // Fallback: không để Loading kéo dài vô hạn
-    setTimeout(hideLoader, 5000);
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            startLoader,
+            { once: true }
+        );
+    } else {
+        startLoader();
+    }
 
 })();
 
