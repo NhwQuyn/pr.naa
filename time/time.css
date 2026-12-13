@@ -9,21 +9,19 @@
 /* ROOT */
 
 :root {
+
     --bg: #080713;
-    --panel: #100d20;
-    --card: #17112b;
-    --card-light: #21183b;
 
-    --cyan: #8647ff;
-    --cyan-light: #bd91ff;
-    --blue: #6335c9;
-    --green: #42e8a0;
+    --panel: #141126;
 
-    --text: #f7f3ff;
-    --muted: #b6a9cc;
+    --purple: #8647ff;
 
-    --border: rgba(134, 71, 255, .28);
-    --glow: rgba(134, 71, 255, .18);
+    --light: #bd91ff;
+
+    --text: #ffffff;
+
+    --muted: #9991ad;
+
 }
 
 * {
