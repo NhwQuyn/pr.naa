@@ -2514,3 +2514,35 @@ input:focus-visible {
     }
 
 }
+
+/* RESTORE TERMINAL BELOW VERIFIED */
+
+@media screen and (max-width: 600px) {
+
+    .hero-identity {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .hero-name-block {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero-terminal {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        bottom: auto !important;
+
+        transform: none !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin-top: 20px !important;
+        z-index: 2;
+    }
+}
