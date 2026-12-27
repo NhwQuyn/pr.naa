@@ -2319,48 +2319,101 @@ input:focus-visible {
 }
 
 
+
 /* =========================
-   FLOATING UPSTORY BUTTON
+   FLOATING STORIES ICON
 ========================= */
 
-.upstory-float {
+.story-launcher {
     position: fixed;
-    right: 22px;
-    bottom: 24px;
-    z-index: 9999;
+    right: 20px;
+    bottom: 95px;
+
+    z-index: 99999;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
 
-    padding: 9px 16px 9px 9px;
-
-    background: rgba(16, 13, 32, 0.95);
-
-    border: 1px solid rgba(139, 92, 246, 0.7);
-    border-radius: 50px;
-
-    color: #f3f5ff;
     text-decoration: none;
 
-    font-size: 13px;
-    font-weight: 700;
+    font-family: 'Inter', sans-serif;
 
-    box-shadow:
-        0 0 15px rgba(139, 92, 246, 0.25),
-        0 0 35px rgba(139, 92, 246, 0.08);
-
-    backdrop-filter: blur(15px);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
-.upstory-icon {
-    width: 36px;
-    height: 36px;
+.story-launcher:hover {
+    transform: translateY(-5px);
+}
+
+/* NEON STORY RING */
+
+.story-launcher-ring {
+    position: relative;
+
+    width: 62px;
+    height: 62px;
+
+    padding: 3px;
+    box-sizing: border-box;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #27baff,
+        #ff4fd8,
+        #8b5cf6
+    );
+
+    background-size: 250% 250%;
+
+    animation: storyGradient 4s ease infinite;
+
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.35),
+        0 0 25px rgba(39, 186, 255, 0.15);
+}
+
+/* AVATAR */
+
+.story-launcher-inner {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #080713;
+
+    border: 3px solid #080713;
+
+    box-sizing: border-box;
+}
+
+.story-launcher-inner img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+/* PLUS ICON */
+
+.story-launcher-plus {
+    position: absolute;
+
+    right: -2px;
+    bottom: -2px;
+
+    width: 23px;
+    height: 23px;
 
     display: flex;
     align-items: center;
@@ -2368,55 +2421,65 @@ input:focus-visible {
 
     border-radius: 50%;
 
+    color: white;
+
     background: linear-gradient(
         135deg,
-        #42d9ff,
         #8b5cf6,
-        #ec4899
+        #27baff
     );
 
-    box-shadow:
-        0 0 15px rgba(139, 92, 246, 0.5);
+    border: 2px solid #080713;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
 }
 
-.upstory-icon i {
-    font-size: 27px;
-    font-style: normal;
-    font-weight: 300;
-    line-height: 1;
-    color: #ffffff;
+/* LABEL */
+
+.story-launcher-name {
+    color: #bd91ff;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    text-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
 }
 
-.upstory-label {
-    letter-spacing: 0.4px;
-}
+/* ANIMATION */
 
-.upstory-float:hover {
-    transform: translateY(-4px);
+@keyframes storyGradient {
+    0% {
+        background-position: 0% 50%;
+    }
 
-    border-color: #b69aff;
+    50% {
+        background-position: 100% 50%;
+    }
 
-    box-shadow:
-        0 0 20px rgba(139, 92, 246, 0.45),
-        0 0 40px rgba(139, 92, 246, 0.15);
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
-
-    .upstory-float {
+    .story-launcher {
         right: 15px;
-        bottom: 18px;
-
-        padding: 8px 14px 8px 8px;
-
-        font-size: 12px;
+        bottom: 90px;
     }
 
-    .upstory-icon {
-        width: 34px;
-        height: 34px;
+    .story-launcher-ring {
+        width: 56px;
+        height: 56px;
     }
 
+    .story-launcher-name {
+        font-size: 9px;
+    }
 }
