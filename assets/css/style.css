@@ -2511,51 +2511,23 @@ input:focus-visible {
 
 }
 
+/* RESTORE HERO TERMINAL POSITION */
+
 @media screen and (max-width: 600px) {
 
-    .hero-identity {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-
-    .hero-name-block {
-        min-width: 0;
-        flex: 1;
-    }
-
-    .hero-name-block h1 {
-        display: block;
-    }
-
-    .hero-name-block .verified {
-        display: inline-block;
-        position: relative;
-        margin-top: 8px;
-    }
-
     .hero-terminal {
-        position: relative !important;
-        top: auto !important;
-        right: auto !important;
+        position: absolute !important;
+        top: 80px !important;
+        right: 20px !important;
         left: auto !important;
         bottom: auto !important;
+
+        width: 190px !important;
+        max-width: 190px !important;
+
+        margin: 0 !important;
         transform: none !important;
-
-        display: block;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-
-        margin-top: 25px;
-        clear: both;
+        z-index: 5;
     }
 
-    .hero-terminal-body {
-        width: 100%;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-        word-break: normal;
-    }
 }
-
