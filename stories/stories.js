@@ -3,6 +3,7 @@
 
 /* =========================
    STORIES + LOCAL DEMO AUTH
+   COMPLETE VERSION
 ========================= */
 
 const DB_NAME = "nglethlocStoriesDB";
@@ -12,8 +13,9 @@ const ACCOUNT_KEY = "nglethlocLocalAccounts";
 const SESSION_KEY = "nglethlocStorySession";
 
 const STORY_LIFETIME = 24 * 60 * 60 * 1000;
+const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
-let db;
+let db = null;
 let currentAccount = null;
 let selectedFile = null;
 let stories = [];
@@ -21,6 +23,65 @@ let viewerStories = [];
 let viewerIndex = 0;
 
 const $ = id => document.getElementById(id);
+
+/* =========================
+   MEDIA HELPERS
+========================= */
+
+const mediaURLCache = new WeakMap();
+
+function getMediaType(file) {
+    if (!file) return "image";
+
+    const mime = (file.type || "").toLowerCase();
+    const name = (file.name || "").toLowerCase();
+
+    if (
+        mime.startsWith("video/") ||
+        /\.(mp4|mov|webm|m4v|3gp|ogv)$/i.test(name)
+    ) {
+        return "video";
+    }
+
+    return "image";
+}
+
+function getMediaURL(file) {
+    if (!(file instanceof Blob)) {
+        throw new Error("File Story không hợp lệ.");
+    }
+
+    let url = mediaURLCache.get(file);
+
+    if (!url) {
+        url = URL.createObjectURL(file);
+        mediaURLCache.set(file, url);
+    }
+
+    return url;
+}
+
+function isValidMedia(file) {
+    if (!file) return false;
+
+    const mime = (file.type || "").toLowerCase();
+    const name = (file.name || "").toLowerCase();
+
+    return (
+        mime.startsWith("image/") ||
+        mime.startsWith("video/") ||
+        /\.(jpg|jpeg|png|gif|webp|avif|bmp|mp4|mov|webm|m4v|3gp|ogv)$/i.test(name)
+    );
+}
+
+function setStatus(message, isError = false) {
+    const element = $("uploadStatus");
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = isError ? "#ff6b81" : "";
+}
 
 /* =========================
    DATABASE
@@ -43,36 +104,72 @@ function openDatabase() {
 
         request.onsuccess = () => {
             db = request.result;
+
+            db.onversionchange = () => {
+                db.close();
+                db = null;
+            };
+
             resolve(db);
         };
 
-        request.onerror = () => reject(request.error);
+        request.onerror = () => {
+            reject(request.error);
+        };
+
+        request.onblocked = () => {
+            reject(new Error("Database đang bị khóa bởi tab khác."));
+        };
     });
 }
 
 function getAllStories() {
     return new Promise((resolve, reject) => {
-        const transaction = db.transaction(STORE_NAME, "readonly");
-        const store = transaction.objectStore(STORE_NAME);
-        const request = store.getAll();
+        if (!db) {
+            reject(new Error("Database chưa khởi tạo."));
+            return;
+        }
 
-        request.onsuccess = () => resolve(request.result || []);
-        request.onerror = () => reject(request.error);
+        const transaction = db.transaction(STORE_NAME, "readonly");
+        const request = transaction.objectStore(STORE_NAME).getAll();
+
+        request.onsuccess = () => {
+            resolve(request.result || []);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
     });
 }
 
 function saveStory(story) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa khởi tạo."));
+            return;
+        }
+
         const transaction = db.transaction(STORE_NAME, "readwrite");
         const request = transaction.objectStore(STORE_NAME).add(story);
 
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+            resolve(request.result);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
     });
 }
 
 function deleteStory(id) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa khởi tạo."));
+            return;
+        }
+
         const transaction = db.transaction(STORE_NAME, "readwrite");
         const request = transaction.objectStore(STORE_NAME).delete(id);
 
@@ -81,22 +178,19 @@ function deleteStory(id) {
     });
 }
 
-function clearUserStories(email) {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const all = await getAllStories();
+async function clearUserStories(email) {
+    const all = await getAllStories();
 
-            const transaction = db.transaction(STORE_NAME, "readwrite");
-            const store = transaction.objectStore(STORE_NAME);
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, "readwrite");
+        const store = transaction.objectStore(STORE_NAME);
 
-            all.filter(story => story.ownerEmail === email)
-               .forEach(story => store.delete(story.id));
+        all.filter(story => story.ownerEmail === email)
+            .forEach(story => store.delete(story.id));
 
-            transaction.oncomplete = () => resolve();
-            transaction.onerror = () => reject(transaction.error);
-        } catch (error) {
-            reject(error);
-        }
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
     });
 }
 
@@ -118,7 +212,9 @@ function saveAccounts(accounts) {
 
 async function hashPassword(password) {
     if (!crypto.subtle) {
-        throw new Error("Trình duyệt không hỗ trợ mã hóa. Hãy chạy bằng HTTPS hoặc localhost.");
+        throw new Error(
+            "Trình duyệt không hỗ trợ mã hóa. Hãy chạy bằng HTTPS hoặc localhost."
+        );
     }
 
     const data = new TextEncoder().encode(password);
@@ -138,10 +234,13 @@ function getSession() {
 }
 
 function saveSession(account) {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-        email: account.email,
-        name: account.name
-    }));
+    sessionStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+            email: account.email,
+            name: account.name
+        })
+    );
 }
 
 function removeSession() {
@@ -189,33 +288,47 @@ function renderAccount() {
     }
 }
 
+/* =========================
+   REGISTER
+========================= */
+
 async function registerAccount(event) {
     event.preventDefault();
 
     const name = $("registerName").value.trim();
     const email = $("registerEmail").value.trim().toLowerCase();
     const password = $("registerPassword").value;
-    const confirm = $("confirmPassword").value;
+    const confirmPassword = $("confirmPassword").value;
 
     if (name.length < 2) {
-        $("authMessage").textContent = "Tên hiển thị cần ít nhất 2 ký tự.";
+        $("authMessage").textContent =
+            "Tên hiển thị cần ít nhất 2 ký tự.";
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        $("authMessage").textContent =
+            "Vui lòng nhập địa chỉ email hợp lệ.";
         return;
     }
 
     if (password.length < 8) {
-        $("authMessage").textContent = "Mật khẩu cần ít nhất 8 ký tự.";
+        $("authMessage").textContent =
+            "Mật khẩu cần ít nhất 8 ký tự.";
         return;
     }
 
-    if (password !== confirm) {
-        $("authMessage").textContent = "Mật khẩu xác nhận không khớp.";
+    if (password !== confirmPassword) {
+        $("authMessage").textContent =
+            "Mật khẩu xác nhận không khớp.";
         return;
     }
 
     const accounts = getAccounts();
 
     if (accounts.some(account => account.email === email)) {
-        $("authMessage").textContent = "Email này đã được đăng ký.";
+        $("authMessage").textContent =
+            "Email này đã được đăng ký.";
         return;
     }
 
@@ -231,17 +344,29 @@ async function registerAccount(event) {
 
         saveAccounts(accounts);
 
-        currentAccount = { name, email };
+        currentAccount = {
+            name,
+            email
+        };
+
         saveSession(currentAccount);
 
         renderAccount();
         closeAuth();
+
         await loadStories();
 
     } catch (error) {
-        $("authMessage").textContent = error.message;
+        console.error(error);
+
+        $("authMessage").textContent =
+            error.message || "Không thể tạo tài khoản.";
     }
 }
+
+/* =========================
+   LOGIN
+========================= */
 
 async function loginAccount(event) {
     event.preventDefault();
@@ -251,13 +376,15 @@ async function loginAccount(event) {
 
     try {
         const passwordHash = await hashPassword(password);
+
         const account = getAccounts().find(item =>
             item.email === email &&
             item.passwordHash === passwordHash
         );
 
         if (!account) {
-            $("authMessage").textContent = "Email hoặc mật khẩu không đúng.";
+            $("authMessage").textContent =
+                "Email hoặc mật khẩu không đúng.";
             return;
         }
 
@@ -267,25 +394,37 @@ async function loginAccount(event) {
         };
 
         saveSession(currentAccount);
+
         renderAccount();
         closeAuth();
+
         await loadStories();
 
     } catch (error) {
-        $("authMessage").textContent = error.message;
+        console.error(error);
+
+        $("authMessage").textContent =
+            error.message || "Không thể đăng nhập.";
     }
 }
+
+/* =========================
+   LOGOUT
+========================= */
 
 async function logoutAccount() {
     currentAccount = null;
     removeSession();
 
     selectedFile = null;
+
     $("storyFile").value = "";
     $("previewBox").innerHTML = "";
     $("storyCaption").value = "";
 
+    closeViewer();
     renderAccount();
+
     await loadStories();
     closeAuth();
 }
@@ -299,23 +438,32 @@ async function loadStories() {
 
     if (!currentAccount) {
         stories = [];
+
         renderStories();
         renderArchive();
 
-        $("uploadStatus").textContent = "Đăng nhập để đăng Story.";
+        setStatus("Đăng nhập để đăng Story.");
+
         return;
     }
 
-    const allStories = await getAllStories();
+    try {
+        const allStories = await getAllStories();
 
-    stories = allStories.filter(story =>
-        story.ownerEmail === currentAccount.email
-    );
+        stories = allStories.filter(story =>
+            story.ownerEmail === currentAccount.email
+        );
 
-    renderStories();
-    renderArchive();
+        renderStories();
+        renderArchive();
 
-    $("uploadStatus").textContent = "";
+        setStatus("");
+
+    } catch (error) {
+        console.error(error);
+
+        setStatus("Không thể tải Stories.", true);
+    }
 }
 
 function isActive(story) {
@@ -323,18 +471,24 @@ function isActive(story) {
 }
 
 /* =========================
-   STORY PREVIEW
+   CHOOSE FILE
 ========================= */
 
 function chooseFile() {
     if (!currentAccount) {
         openAuth();
-        $("uploadStatus").textContent = "Hãy đăng nhập trước khi đăng Story.";
+
+        setStatus("Hãy đăng nhập trước khi đăng Story.");
+
         return;
     }
 
     $("storyFile").click();
 }
+
+/* =========================
+   PREVIEW FILE
+========================= */
 
 function previewFile() {
     const file = $("storyFile").files[0];
@@ -344,35 +498,55 @@ function previewFile() {
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/") &&
-        !file.type.startsWith("video/")) {
-        $("uploadStatus").textContent = "Chỉ hỗ trợ hình ảnh và video.";
+    if (!isValidMedia(file)) {
+        setStatus("Chỉ hỗ trợ hình ảnh và video.", true);
+
         selectedFile = null;
+
         return;
     }
 
-    if (file.size > 50 * 1024 * 1024) {
-        $("uploadStatus").textContent = "File tối đa 50MB.";
+    if (file.size > MAX_FILE_SIZE) {
+        setStatus("File tối đa 50MB.", true);
+
         selectedFile = null;
         $("storyFile").value = "";
+
         return;
     }
 
-    const url = URL.createObjectURL(file);
-    let media;
+    try {
+        const type = getMediaType(file);
+        let media;
 
-    if (file.type.startsWith("video/")) {
-        media = document.createElement("video");
-        media.controls = true;
-    } else {
-        media = document.createElement("img");
-        media.alt = "Story preview";
+        if (type === "video") {
+            media = document.createElement("video");
+
+            media.controls = true;
+            media.muted = true;
+            media.playsInline = true;
+            media.preload = "metadata";
+
+            media.setAttribute("playsinline", "");
+            media.setAttribute("webkit-playsinline", "");
+        } else {
+            media = document.createElement("img");
+            media.alt = "Story preview";
+        }
+
+        media.src = getMediaURL(file);
+
+        $("previewBox").appendChild(media);
+
+        setStatus("");
+
+    } catch (error) {
+        console.error(error);
+
+        selectedFile = null;
+
+        setStatus("Không thể xem trước file.", true);
     }
-
-    media.src = url;
-    $("previewBox").appendChild(media);
-
-    $("uploadStatus").textContent = "";
 }
 
 /* =========================
@@ -382,23 +556,37 @@ function previewFile() {
 async function publishStory() {
     if (!currentAccount) {
         openAuth();
-        $("uploadStatus").textContent = "Bạn cần đăng nhập để đăng Story.";
+
+        setStatus("Bạn cần đăng nhập để đăng Story.");
+
         return;
     }
 
     if (!selectedFile) {
-        $("uploadStatus").textContent = "Vui lòng chọn hình ảnh hoặc video.";
+        setStatus("Vui lòng chọn hình ảnh hoặc video.", true);
+        return;
+    }
+
+    if (!isValidMedia(selectedFile)) {
+        setStatus("File không được hỗ trợ.", true);
+        return;
+    }
+
+    if (selectedFile.size > MAX_FILE_SIZE) {
+        setStatus("File tối đa 50MB.", true);
         return;
     }
 
     const story = {
         ownerEmail: currentAccount.email,
         ownerName: currentAccount.name,
+
         file: selectedFile,
-        type: selectedFile.type.startsWith("video/")
-            ? "video"
-            : "image",
+
+        type: getMediaType(selectedFile),
+
         caption: $("storyCaption").value.trim(),
+
         createdAt: Date.now()
     };
 
@@ -406,37 +594,64 @@ async function publishStory() {
         await saveStory(story);
 
         selectedFile = null;
+
         $("storyFile").value = "";
         $("previewBox").innerHTML = "";
         $("storyCaption").value = "";
 
-        $("uploadStatus").textContent = "Đăng Story thành công!";
+        setStatus("Đăng Story thành công!");
 
         await loadStories();
 
     } catch (error) {
         console.error(error);
-        $("uploadStatus").textContent =
-            "Không thể lưu Story. Có thể dung lượng trình duyệt đã đầy.";
+
+        setStatus(
+            "Không thể lưu Story. Có thể dung lượng trình duyệt đã đầy.",
+            true
+        );
     }
 }
 
 /* =========================
-   MEDIA ELEMENT
+   CREATE MEDIA ELEMENT
 ========================= */
 
 function createMedia(story, className = "") {
     let element;
 
-    if (story.type === "video") {
+    const type =
+        story.type === "video" || getMediaType(story.file) === "video"
+            ? "video"
+            : "image";
+
+    if (type === "video") {
         element = document.createElement("video");
+
+        element.controls = true;
+        element.autoplay = true;
         element.muted = true;
+        element.playsInline = true;
+        element.preload = "auto";
+
+        element.setAttribute("playsinline", "");
+        element.setAttribute("webkit-playsinline", "");
+
+        element.addEventListener("error", () => {
+            console.error(
+                "Video Story không thể phát:",
+                element.error
+            );
+        });
+
     } else {
         element = document.createElement("img");
+
         element.alt = "Story";
+        element.loading = "lazy";
     }
 
-    element.src = URL.createObjectURL(story.file);
+    element.src = getMediaURL(story.file);
 
     if (className) {
         element.className = className;
@@ -451,11 +666,13 @@ function createMedia(story, className = "") {
 
 function renderStories() {
     const container = $("storyList");
+
     container.innerHTML = "";
 
     if (!currentAccount) {
         container.innerHTML =
             '<p class="empty-text">Đăng nhập để xem Stories.</p>';
+
         return;
     }
 
@@ -466,20 +683,26 @@ function renderStories() {
     if (!activeStories.length) {
         container.innerHTML =
             '<p class="empty-text">Chưa có Story nào. Hãy đăng Story đầu tiên!</p>';
+
         return;
     }
 
     activeStories.forEach((story, index) => {
         const item = document.createElement("div");
+
         item.className = "story-item";
 
         const ring = document.createElement("div");
+
         ring.className = "story-ring";
 
-        ring.appendChild(createMedia(story));
+        const media = createMedia(story);
+
+        ring.appendChild(media);
 
         const name = document.createElement("span");
-        name.textContent = currentAccount.name;
+
+        name.textContent = story.ownerName || currentAccount.name;
 
         item.append(ring, name);
 
@@ -497,11 +720,13 @@ function renderStories() {
 
 function renderArchive() {
     const container = $("archiveList");
+
     container.innerHTML = "";
 
     if (!currentAccount) {
         container.innerHTML =
             '<p class="empty-text">Đăng nhập để xem kho lưu trữ.</p>';
+
         return;
     }
 
@@ -511,56 +736,88 @@ function renderArchive() {
     if (!archived.length) {
         container.innerHTML =
             '<p class="empty-text">Kho lưu trữ đang trống.</p>';
+
         return;
     }
 
     archived.forEach(story => {
         const card = document.createElement("article");
+
         card.className = "archive-card";
 
         const media = createMedia(story, "archive-media");
 
-        media.addEventListener("click", () => {
+        media.addEventListener("click", event => {
+            event.stopPropagation();
+
             openViewer(archived, archived.indexOf(story));
         });
 
         const info = document.createElement("div");
+
         info.className = "archive-info";
 
         const date = new Date(story.createdAt).toLocaleString("vi-VN");
 
         const caption = document.createElement("p");
-        caption.textContent = story.caption || "Story không có nội dung.";
+
+        caption.textContent =
+            story.caption || "Story không có nội dung.";
 
         const time = document.createElement("p");
-        time.textContent = date + (isActive(story) ? " · Đang hoạt động" : " · Đã hết hạn");
+
+        time.textContent = date +
+            (isActive(story)
+                ? " · Đang hoạt động"
+                : " · Đã hết hạn");
 
         const actions = document.createElement("div");
+
         actions.className = "archive-actions";
 
         const view = document.createElement("button");
+
         view.textContent = "Xem";
+
         view.addEventListener("click", () => {
             openViewer(archived, archived.indexOf(story));
         });
 
         const remove = document.createElement("button");
+
         remove.textContent = "Xóa";
         remove.className = "delete-button";
 
         remove.addEventListener("click", async () => {
-            if (!confirm("Bạn có chắc muốn xóa Story này?")) return;
+            if (!confirm("Bạn có chắc muốn xóa Story này?")) {
+                return;
+            }
 
-            await deleteStory(story.id);
-            await loadStories();
+            try {
+                await deleteStory(story.id);
+
+                await loadStories();
+
+            } catch (error) {
+                console.error(error);
+
+                alert("Không thể xóa Story.");
+            }
         });
 
         actions.append(view, remove);
+
         info.append(caption, time, actions);
+
         card.append(media, info);
+
         container.appendChild(card);
     });
 }
+
+/* =========================
+   CLEAR ARCHIVE
+========================= */
 
 async function clearArchive() {
     if (!currentAccount) {
@@ -568,10 +825,24 @@ async function clearArchive() {
         return;
     }
 
-    if (!confirm("Xóa toàn bộ Stories của tài khoản này?")) return;
+    if (!confirm("Xóa toàn bộ Stories của tài khoản này?")) {
+        return;
+    }
 
-    await clearUserStories(currentAccount.email);
-    await loadStories();
+    try {
+        await clearUserStories(currentAccount.email);
+
+        closeViewer();
+
+        await loadStories();
+
+        setStatus("Đã xóa toàn bộ Stories.");
+
+    } catch (error) {
+        console.error(error);
+
+        setStatus("Không thể xóa kho Story.", true);
+    }
 }
 
 /* =========================
@@ -592,20 +863,54 @@ function renderViewer() {
 
     if (!story) return;
 
-    $("viewerContent").innerHTML = "";
-    $("viewerContent").appendChild(createMedia(story));
+    const container = $("viewerContent");
 
-    $("viewerCaption").textContent = story.caption || "";
+    container.innerHTML = "";
+
+    const media = createMedia(story);
+
+    container.appendChild(media);
+
+    $("viewerCaption").textContent =
+        story.caption || "";
 
     const progress = $("viewerProgress");
+
+    const percentage =
+        ((viewerIndex + 1) / viewerStories.length) * 100;
+
     progress.style.background =
-        `linear-gradient(90deg, var(--purple) ${((viewerIndex + 1) / viewerStories.length) * 100}%, #383044 0%)`;
+        `linear-gradient(
+            90deg,
+            var(--purple) ${percentage}%,
+            #383044 ${percentage}%
+        )`;
+
+    if (media.tagName === "VIDEO") {
+        media.load();
+
+        const playPromise = media.play();
+
+        if (
+            playPromise &&
+            typeof playPromise.catch === "function"
+        ) {
+            playPromise.catch(error => {
+                console.log(
+                    "Video cần chạm nút Play:",
+                    error.message
+                );
+            });
+        }
+    }
 }
 
 function nextStory() {
     if (viewerIndex < viewerStories.length - 1) {
         viewerIndex++;
+
         renderViewer();
+
     } else {
         closeViewer();
     }
@@ -614,13 +919,18 @@ function nextStory() {
 function previousStory() {
     if (viewerIndex > 0) {
         viewerIndex--;
+
         renderViewer();
     }
 }
 
 function closeViewer() {
     $("storyViewer").classList.remove("show");
+
     $("viewerContent").innerHTML = "";
+
+    viewerStories = [];
+    viewerIndex = 0;
 }
 
 /* =========================
@@ -649,11 +959,13 @@ async function initStories() {
         }
 
         renderAccount();
+
         await loadStories();
 
     } catch (error) {
         console.error(error);
-        $("uploadStatus").textContent = "Không thể khởi tạo Stories.";
+
+        setStatus("Không thể khởi tạo Stories.", true);
     }
 }
 
@@ -662,9 +974,11 @@ async function initStories() {
 ========================= */
 
 $("accountButton").addEventListener("click", openAuth);
+
 $("closeAuth").addEventListener("click", closeAuth);
 
 $("loginForm").addEventListener("submit", loginAccount);
+
 $("registerForm").addEventListener("submit", registerAccount);
 
 $("logoutButton").addEventListener("click", logoutAccount);
@@ -676,17 +990,29 @@ document.querySelectorAll(".auth-tab").forEach(button => {
 });
 
 $("chooseFile").addEventListener("click", chooseFile);
+
 $("storyFile").addEventListener("change", previewFile);
+
 $("publishStory").addEventListener("click", publishStory);
 
 $("clearArchive").addEventListener("click", clearArchive);
 
 $("closeViewer").addEventListener("click", closeViewer);
+
 $("nextStory").addEventListener("click", nextStory);
+
 $("previousStory").addEventListener("click", previousStory);
 
 $("authModal").addEventListener("click", event => {
-    if (event.target === $("authModal")) closeAuth();
+    if (event.target === $("authModal")) {
+        closeAuth();
+    }
+});
+
+$("storyViewer").addEventListener("click", event => {
+    if (event.target === $("storyViewer")) {
+        closeViewer();
+    }
 });
 
 document.addEventListener("keydown", event => {
@@ -696,9 +1022,18 @@ document.addEventListener("keydown", event => {
     }
 
     if ($("storyViewer").classList.contains("show")) {
-        if (event.key === "ArrowRight") nextStory();
-        if (event.key === "ArrowLeft") previousStory();
+        if (event.key === "ArrowRight") {
+            nextStory();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousStory();
+        }
     }
 });
+
+/* =========================
+   START
+========================= */
 
 initStories();
