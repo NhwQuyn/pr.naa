@@ -2320,7 +2320,7 @@ input:focus-visible {
 
 
 /* ========================================
-   HERO RESPONSIVE FIX — MOBILE
+   HERO RESPONSIVE FIX — MOBILE FINAL
    RGB NAME + AVATAR + TERMINAL
 ======================================== */
 
@@ -2364,7 +2364,7 @@ input:focus-visible {
         justify-content: flex-start;
         gap: 14px;
         position: relative;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         box-sizing: border-box;
     }
 
@@ -2397,8 +2397,6 @@ input:focus-visible {
         overflow: visible;
     }
 
-    /* GIỮ NGUYEN LE / THANH LOC */
-
     .hero-name-block h1 br {
         display: block;
     }
@@ -2430,6 +2428,7 @@ input:focus-visible {
 
     .hero-terminal {
         position: relative !important;
+
         top: auto !important;
         right: auto !important;
         left: auto !important;
@@ -2437,6 +2436,7 @@ input:focus-visible {
 
         transform: none !important;
 
+        display: block;
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
@@ -2444,10 +2444,11 @@ input:focus-visible {
         height: auto;
         max-height: 420px;
 
-        margin: 0;
-        box-sizing: border-box;
+        margin: 0 !important;
 
+        box-sizing: border-box;
         overflow: hidden;
+
         z-index: 1;
     }
 
@@ -2469,7 +2470,7 @@ input:focus-visible {
         overflow-x: hidden;
 
         overflow-wrap: anywhere;
-        word-break: break-word;
+        word-break: normal;
     }
 
     .hero-terminal-body * {
@@ -2486,7 +2487,9 @@ input:focus-visible {
     }
 }
 
-/* MÀN HÌNH RẤT NHỎ */
+/* ========================================
+   SMALL MOBILE
+======================================== */
 
 @media screen and (max-width: 380px) {
 
@@ -2507,27 +2510,6 @@ input:focus-visible {
 
     .hero-role {
         font-size: 12px;
-    }
-
-}
-
-/* RESTORE HERO TERMINAL POSITION */
-
-@media screen and (max-width: 600px) {
-
-    .hero-terminal {
-        position: absolute !important;
-        top: 80px !important;
-        right: 20px !important;
-        left: auto !important;
-        bottom: auto !important;
-
-        width: 190px !important;
-        max-width: 190px !important;
-
-        margin: 0 !important;
-        transform: none !important;
-        z-index: 5;
     }
 
 }
