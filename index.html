@@ -155,10 +155,13 @@ class="hero-avatar"
 loading="eager"
 >
 
-<h1 class="hero-rgb-name">
-    <span class="rgb-line" id="rgbName1">Nguyen Le</span><br>
-    <span class="rgb-line" id="rgbName2">Thanh Loc</span>
-    <i class="fa-solid fa-circle-check verified"></i>
+
+<div class="hero-name-block">
+
+<h1>
+Nguyen Le<br>
+<span class="name-highlight">Thanh Loc</span>
+<i class="fa-solid fa-circle-check verified"></i>
 </h1>
 
 <div class="hero-role">
@@ -573,52 +576,6 @@ Let's talk for great ideas! Feel free to connect with me.
 
 </a>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    const colors = [
-        "#ff1744",
-        "#ff9100",
-        "#ffee00",
-        "#00ff85",
-        "#00eaff",
-        "#7b2cff",
-        "#ff00d4"
-    ];
-
-    document.querySelectorAll(".rgb-line").forEach((line, row) => {
-
-        const text = line.textContent;
-        line.textContent = "";
-
-        [...text].forEach((char, index) => {
-
-            if (char === " ") {
-                line.appendChild(document.createTextNode(" "));
-                return;
-            }
-
-            const span = document.createElement("span");
-            const color = colors[(index + row * 3) % colors.length];
-
-            span.className = "rgb-letter";
-            span.textContent = char;
-
-            span.style.color = color;
-            span.style.textShadow = `
-                0 0 5px ${color},
-                0 0 12px ${color},
-                0 0 25px ${color},
-                0 0 40px ${color}
-            `;
-
-            span.style.animationDelay = `${index * 0.08}s`;
-
-            line.appendChild(span);
-        });
-    });
-});
-</script>
 
 </body>
 </html>
