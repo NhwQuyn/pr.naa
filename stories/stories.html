@@ -1,257 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080713">
-<meta name="description" content="Stories - Nguyen Le Thanh Loc">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080713">
+    <title>Stories | Nguyen Le Thanh Loc</title>
 
-<title>Stories | Nguyen Le Thanh Loc</title>
-
-<link rel="stylesheet" href="stories.css">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="stories.css">
 </head>
-
 <body>
 
-<header class="stories-header">
-    <a href="../index.html" class="back-home">
-        <i class="fas fa-arrow-left"></i>
-        Home
-    </a>
-
-    <div class="brand">
-        <span class="brand-icon">S</span>
-        <span>STORIES</span>
-    </div>
-
-    <button class="account-button" id="accountButton">
-        <i class="fas fa-user-circle"></i>
-        <span id="accountLabel">Đăng nhập</span>
-    </button>
+<header class="topbar">
+    <a href="../index.html" class="back-home">← Portfolio</a>
+    <div class="brand">STORIES<span>+</span></div>
+    <button id="accountButton" class="account-button">Đăng nhập</button>
 </header>
 
-<main class="stories-container">
+<main class="container">
 
     <section class="welcome">
-        <span class="eyebrow">PERSONAL STORY SPACE</span>
-        <h1>Your <span>Stories.</span></h1>
-        <p>Chia sẻ những khoảnh khắc trong hành trình của bạn.</p>
+        <div>
+            <div class="eyebrow">COMMUNITY STORIES</div>
+            <h1>Moments <span>of Life.</span></h1>
+            <p>Chia sẻ khoảnh khắc của bạn.</p>
+        </div>
+        <button id="openUpload" class="primary-button">＋ Đăng Story</button>
     </section>
 
-    <!-- STORY LIST -->
     <section class="story-section">
         <div class="section-heading">
-            <h2>Stories gần đây</h2>
-            <span class="section-note">Tự hết hạn sau 24 giờ</span>
+            <h2>Stories</h2>
+            <span id="storyCount">0 bài đăng</span>
         </div>
 
-        <div class="story-list" id="storyList">
-            <p class="empty-text">Đăng nhập để xem Stories.</p>
-        </div>
-    </section>
-
-    <!-- UPLOAD -->
-    <section class="upload-section">
-        <div class="upload-card">
-
-            <div class="upload-icon">
-                <i class="fas fa-cloud-arrow-up"></i>
-            </div>
-
-            <h2>Đăng Story mới</h2>
-            <p>Chia sẻ hình ảnh hoặc video của bạn.</p>
-
-            <input
-                type="file"
-                id="storyFile"
-                accept="image/*,video/*"
-                hidden
-            >
-
-            <button class="primary-button" id="chooseFile">
-                <i class="fas fa-plus"></i>
-                Chọn hình ảnh / video
-            </button>
-
-            <div id="previewBox" class="preview-box"></div>
-
-            <textarea
-                id="storyCaption"
-                placeholder="Viết nội dung Story..."
-                maxlength="500"
-            ></textarea>
-
-            <button class="primary-button publish-button" id="publishStory">
-                <i class="fas fa-paper-plane"></i>
-                Đăng Story
-            </button>
-
-            <p class="status-message" id="uploadStatus"></p>
+        <div id="storyList" class="story-grid">
+            <div class="empty-state">Đang tải Stories...</div>
         </div>
     </section>
 
-    <!-- ARCHIVE -->
-    <section class="archive-section">
+    <section id="mySection" class="story-section">
         <div class="section-heading">
-            <h2>Story Archive</h2>
-            <button id="clearArchive" class="text-button">
-                Xóa toàn bộ
-            </button>
+            <h2>Story của tôi</h2>
         </div>
-
-        <div id="archiveList" class="archive-list">
-            <p class="empty-text">Đăng nhập để xem kho lưu trữ.</p>
-        </div>
-    </section>
-
-    <!-- ACCOUNT FILE LINK -->
-    <section class="account-file-section">
-        <a href="tk.txt" target="_blank" class="tk-link">
-            <i class="fas fa-file-lines"></i>
-            <span>Thông tin tài khoản</span>
-            <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
+        <div id="myStories" class="story-grid"></div>
     </section>
 
 </main>
 
 <!-- AUTH MODAL -->
-<div class="modal" id="authModal">
+<div id="authModal" class="modal hidden">
     <div class="modal-card">
+        <button class="close-button" id="closeAuth">×</button>
 
-        <button class="modal-close" id="closeAuth">
-            <i class="fas fa-times"></i>
+        <div class="eyebrow">YOUR ACCOUNT</div>
+        <h2>Welcome back.</h2>
+
+        <div class="auth-tabs">
+            <button class="active" data-tab="login">Đăng nhập</button>
+            <button data-tab="register">Đăng ký</button>
+        </div>
+
+        <form id="loginForm">
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Mật khẩu" required>
+            <button class="primary-button full-button">Đăng nhập</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <input name="username" placeholder="Tên tài khoản" minlength="3" maxlength="30" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Mật khẩu (tối thiểu 8 ký tự)" minlength="8" required>
+            <button class="primary-button full-button">Tạo tài khoản</button>
+        </form>
+
+        <p id="authMessage" class="message"></p>
+        <p class="small-note">Tài khoản chỉ được lưu trên trình duyệt này.</p>
+    </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div id="uploadModal" class="modal hidden">
+    <div class="modal-card upload-card">
+        <button class="close-button" id="closeUpload">×</button>
+
+        <div class="eyebrow">SHARE YOUR MOMENT</div>
+        <h2>Đăng Story</h2>
+
+        <label class="file-picker">
+            <input id="storyFile" type="file" accept="image/*,video/mp4,video/webm">
+            <span>＋ Chọn ảnh hoặc video</span>
+        </label>
+
+        <div id="previewBox" class="preview-box hidden"></div>
+
+        <textarea id="storyCaption" maxlength="500" placeholder="Viết vài dòng về khoảnh khắc này..."></textarea>
+
+        <p class="small-note">Ảnh/video tối đa 50MB. Story tự hết hạn sau 24 giờ.</p>
+
+        <button id="publishStory" class="primary-button full-button" disabled>
+            Đăng Story
         </button>
 
-        <div id="authForms">
-
-            <div class="auth-heading">
-                <span class="eyebrow">STORIES ACCOUNT</span>
-                <h2>Welcome <span>Back.</span></h2>
-            </div>
-
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-tab="login">Đăng nhập</button>
-                <button class="auth-tab" data-tab="register">Đăng ký</button>
-            </div>
-
-            <form id="loginForm">
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="Email"
-                    autocomplete="email"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="loginPassword"
-                    placeholder="Mật khẩu"
-                    autocomplete="current-password"
-                    required
-                >
-
-                <button class="primary-button" type="submit">
-                    Đăng nhập
-                </button>
-            </form>
-
-            <form id="registerForm" hidden>
-                <input
-                    type="text"
-                    id="registerName"
-                    placeholder="Tên hiển thị"
-                    maxlength="40"
-                    autocomplete="name"
-                    required
-                >
-
-                <input
-                    type="email"
-                    id="registerEmail"
-                    placeholder="Email"
-                    autocomplete="email"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="registerPassword"
-                    placeholder="Mật khẩu (tối thiểu 8 ký tự)"
-                    minlength="8"
-                    autocomplete="new-password"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Xác nhận mật khẩu"
-                    minlength="8"
-                    autocomplete="new-password"
-                    required
-                >
-
-                <button class="primary-button" type="submit">
-                    Tạo tài khoản
-                </button>
-            </form>
-
-            <p class="auth-message" id="authMessage"></p>
-
-            <p class="auth-warning">
-                Bản demo lưu tài khoản trên trình duyệt hiện tại.
-                Không sử dụng mật khẩu quan trọng.
-            </p>
-        </div>
-
-        <div id="accountPanel" hidden>
-            <div class="user-avatar">
-                <i class="fas fa-user"></i>
-            </div>
-
-            <h2 id="profileName">User</h2>
-            <p id="profileEmail"></p>
-
-            <button class="primary-button" id="logoutButton">
-                <i class="fas fa-sign-out-alt"></i>
-                Đăng xuất
-            </button>
-        </div>
-
+        <p id="uploadStatus" class="message"></p>
     </div>
 </div>
 
 <!-- STORY VIEWER -->
-<div class="story-viewer" id="storyViewer">
-
+<div id="storyViewer" class="viewer hidden">
     <div class="viewer-top">
-        <div class="viewer-progress" id="viewerProgress"></div>
-
-        <button id="closeViewer">
-            <i class="fas fa-times"></i>
-        </button>
+        <button id="previousStory">‹</button>
+        <div id="viewerProgress"></div>
+        <button id="nextStory">›</button>
+        <button id="closeViewer">×</button>
     </div>
 
-    <div class="viewer-content" id="viewerContent"></div>
+    <div id="viewerContent" class="viewer-content"></div>
 
-    <div class="viewer-caption" id="viewerCaption"></div>
-
-    <div class="viewer-controls">
-        <button id="previousStory">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-
-        <button id="nextStory">
-            <i class="fas fa-chevron-right"></i>
-        </button>
+    <div class="viewer-caption">
+        <strong id="viewerOwner"></strong>
+        <p id="viewerCaption"></p>
     </div>
-
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script src="stories.js"></script>
 </body>
