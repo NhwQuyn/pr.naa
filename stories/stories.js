@@ -3,7 +3,8 @@
 
 /* =========================================
    LIFE HUB STORIES COMMUNITY
-   Local browser storage only
+   GitHub Pages + IndexedDB + localStorage
+   Persistent local login session
 ========================================= */
 
 const DB_NAME = "nglethlocStoriesDB";
@@ -16,12 +17,17 @@ const UPDATE_KEY = "nglethlocStoriesUpdate";
 
 const STORY_LIFETIME = 24 * 60 * 60 * 1000;
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
+
 const IMAGE_VIDEO_TYPES = [
     "video/mp4",
     "video/webm"
 ];
 
-let db;
+/* =========================================
+   GLOBAL STATE
+========================================= */
+
+let db = null;
 let currentAccount = null;
 let stories = [];
 
@@ -38,8 +44,10 @@ let viewerStartTime = 0;
 let viewerDuration = 5000;
 
 let cardURLs = [];
+
 let publishing = false;
 let refreshing = false;
+let initialized = false;
 
 /* =========================================
    ELEMENTS
@@ -94,10 +102,12 @@ function toast(message) {
 }
 
 function createID() {
-    return crypto.randomUUID
-        ? crypto.randomUUID()
-        : Date.now().toString(36) +
-          Math.random().toString(36).slice(2);
+    if (crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
 }
 
 function formatTime(timestamp) {
@@ -118,42 +128,10 @@ function formatTime(timestamp) {
     return "Đã đăng";
 }
 
-function getAccounts() {
-    try {
-        const data = JSON.parse(
-            localStorage.getItem(ACCOUNT_KEY) || "[]"
-        );
-
-        return Array.isArray(data) ? data : [];
-    } catch {
-        return [];
-    }
-}
-
-function saveAccounts(accounts) {
-    localStorage.setItem(
-        ACCOUNT_KEY,
-        JSON.stringify(accounts)
-    );
-}
-
-async function hashPassword(password) {
-    if (!crypto.subtle) {
-        throw new Error("Crypto API không hỗ trợ.");
-    }
-
-    const buffer = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(password)
-    );
-
-    return Array.from(new Uint8Array(buffer))
-        .map(v => v.toString(16).padStart(2, "0"))
-        .join("");
-}
-
 function revokeURL(url) {
-    if (url) URL.revokeObjectURL(url);
+    if (url) {
+        URL.revokeObjectURL(url);
+    }
 }
 
 function clearCardURLs() {
@@ -168,12 +146,390 @@ function createCardURL(blob) {
 }
 
 function safeStory(story) {
-    return story &&
+    return !!(
+        story &&
         story.id &&
         story.userId &&
         story.media &&
         story.createdAt &&
-        story.expiresAt;
+        story.expiresAt
+    );
+}
+
+function showModal(modal) {
+    if (modal) {
+        modal.classList.remove("hidden");
+    }
+}
+
+function hideModal(modal) {
+    if (modal) {
+        modal.classList.add("hidden");
+    }
+}
+
+/* =========================================
+   LOCAL STORAGE
+========================================= */
+
+function getAccounts() {
+    try {
+        const raw = localStorage.getItem(ACCOUNT_KEY);
+
+        if (!raw) return [];
+
+        const data = JSON.parse(raw);
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+        console.error("Không đọc được tài khoản:", error);
+        return [];
+    }
+}
+
+function saveAccounts(accounts) {
+    try {
+        localStorage.setItem(
+            ACCOUNT_KEY,
+            JSON.stringify(accounts)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error("Không lưu được tài khoản:", error);
+        return false;
+    }
+}
+
+function hashPassword(password) {
+    if (!crypto.subtle) {
+        throw new Error(
+            "Crypto API không hỗ trợ trên trình duyệt này."
+        );
+    }
+
+    return crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(password)
+    ).then(buffer => {
+        return Array.from(new Uint8Array(buffer))
+            .map(v => v.toString(16).padStart(2, "0"))
+            .join("");
+    });
+}
+
+/* =========================================
+   ACCOUNT SESSION
+========================================= */
+
+function saveSession(account) {
+    if (!account || !account.id) {
+        throw new Error("Tài khoản không hợp lệ.");
+    }
+
+    try {
+        localStorage.setItem(
+            SESSION_KEY,
+            account.id
+        );
+
+        currentAccount = account;
+
+        updateAccountButton();
+
+        return true;
+
+    } catch (error) {
+        console.error("Không lưu được phiên:", error);
+
+        currentAccount = null;
+
+        updateAccountButton();
+
+        throw error;
+    }
+}
+
+function loadSession() {
+    try {
+        const savedSession = localStorage.getItem(
+            SESSION_KEY
+        );
+
+        if (!savedSession) {
+            currentAccount = null;
+            updateAccountButton();
+            return false;
+        }
+
+        let accountId = savedSession;
+
+        // Hỗ trợ session dạng ID hoặc JSON
+        try {
+            const parsed = JSON.parse(savedSession);
+
+            if (parsed && typeof parsed === "object") {
+                accountId =
+                    parsed.id ||
+                    parsed.userId ||
+                    "";
+            }
+        } catch {
+            // ID dạng chuỗi bình thường
+        }
+
+        const accounts = getAccounts();
+
+        currentAccount = accounts.find(
+            account => account.id === accountId
+        ) || null;
+
+        if (!currentAccount) {
+            localStorage.removeItem(SESSION_KEY);
+        }
+
+        updateAccountButton();
+
+        return !!currentAccount;
+
+    } catch (error) {
+        console.error(
+            "Lỗi khôi phục phiên đăng nhập:",
+            error
+        );
+
+        currentAccount = null;
+        updateAccountButton();
+
+        return false;
+    }
+}
+
+function logoutAccount() {
+    try {
+        localStorage.removeItem(SESSION_KEY);
+    } catch (error) {
+        console.error(error);
+    }
+
+    currentAccount = null;
+
+    updateAccountButton();
+    renderStories();
+
+    toast("Đã đăng xuất");
+}
+
+function updateAccountButton() {
+    if (!accountButton) return;
+
+    accountButton.textContent = currentAccount
+        ? currentAccount.username + " · Đăng xuất"
+        : "Đăng nhập";
+}
+
+if (accountButton) {
+    accountButton.addEventListener("click", () => {
+        if (currentAccount) {
+            if (!confirm("Bạn muốn đăng xuất?")) return;
+
+            logoutAccount();
+
+        } else {
+            showModal(authModal);
+        }
+    });
+}
+
+/* =========================================
+   AUTH MODAL
+========================================= */
+
+if ($("closeAuth")) {
+    $("closeAuth").addEventListener("click", () => {
+        hideModal(authModal);
+    });
+}
+
+document.querySelectorAll(".auth-tabs button")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll(".auth-tabs button")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            const tab = button.dataset.tab;
+
+            if (loginForm) {
+                loginForm.classList.toggle(
+                    "hidden",
+                    tab !== "login"
+                );
+            }
+
+            if (registerForm) {
+                registerForm.classList.toggle(
+                    "hidden",
+                    tab !== "register"
+                );
+            }
+
+            if (authMessage) {
+                authMessage.textContent = "";
+            }
+        });
+    });
+
+/* =========================================
+   REGISTER
+========================================= */
+
+if (registerForm) {
+    registerForm.addEventListener(
+        "submit",
+        async event => {
+            event.preventDefault();
+
+            const username =
+                registerForm.elements.username.value.trim();
+
+            const email =
+                registerForm.elements.email.value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                registerForm.elements.password.value;
+
+            authMessage.textContent = "";
+
+            if (username.length < 3) {
+                authMessage.textContent =
+                    "Tên tài khoản cần ít nhất 3 ký tự.";
+                return;
+            }
+
+            if (password.length < 8) {
+                authMessage.textContent =
+                    "Mật khẩu cần ít nhất 8 ký tự.";
+                return;
+            }
+
+            const accounts = getAccounts();
+
+            const exists = accounts.some(account => {
+                return (
+                    account.email === email ||
+                    account.username.toLowerCase() ===
+                        username.toLowerCase()
+                );
+            });
+
+            if (exists) {
+                authMessage.textContent =
+                    "Email hoặc tên tài khoản đã tồn tại.";
+                return;
+            }
+
+            try {
+                const account = {
+                    id: createID(),
+                    username,
+                    email,
+                    passwordHash: await hashPassword(password),
+                    createdAt: Date.now()
+                };
+
+                accounts.push(account);
+
+                if (!saveAccounts(accounts)) {
+                    throw new Error(
+                        "Không thể lưu tài khoản."
+                    );
+                }
+
+                saveSession(account);
+
+                renderStories();
+
+                hideModal(authModal);
+
+                registerForm.reset();
+
+                toast("Đăng ký thành công");
+
+            } catch (error) {
+                console.error(error);
+
+                authMessage.textContent =
+                    "Không thể tạo tài khoản. Hãy thử lại.";
+            }
+        }
+    );
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+if (loginForm) {
+    loginForm.addEventListener(
+        "submit",
+        async event => {
+            event.preventDefault();
+
+            const email =
+                loginForm.elements.email.value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                loginForm.elements.password.value;
+
+            authMessage.textContent = "";
+
+            const account = getAccounts().find(
+                item => item.email === email
+            );
+
+            if (!account) {
+                authMessage.textContent =
+                    "Email hoặc mật khẩu không chính xác.";
+                return;
+            }
+
+            try {
+                const hash = await hashPassword(password);
+
+                if (hash !== account.passwordHash) {
+                    authMessage.textContent =
+                        "Email hoặc mật khẩu không chính xác.";
+                    return;
+                }
+
+                saveSession(account);
+
+                renderStories();
+
+                hideModal(authModal);
+
+                loginForm.reset();
+
+                toast("Đăng nhập thành công");
+
+            } catch (error) {
+                console.error(error);
+
+                authMessage.textContent =
+                    "Không thể đăng nhập. Hãy thử lại.";
+            }
+        }
+    );
 }
 
 /* =========================================
@@ -190,24 +546,39 @@ function openDatabase() {
         request.onupgradeneeded = event => {
             const database = event.target.result;
 
-            if (!database.objectStoreNames.contains(STORE_NAME)) {
-                const store = database.createObjectStore(
+            let store;
+
+            if (
+                !database.objectStoreNames.contains(
+                    STORE_NAME
+                )
+            ) {
+                store = database.createObjectStore(
                     STORE_NAME,
                     { keyPath: "id" }
                 );
+            } else {
+                store = event.target.transaction
+                    .objectStore(STORE_NAME);
+            }
 
+            if (!store.indexNames.contains("createdAt")) {
                 store.createIndex(
                     "createdAt",
                     "createdAt",
                     { unique: false }
                 );
+            }
 
+            if (!store.indexNames.contains("userId")) {
                 store.createIndex(
                     "userId",
                     "userId",
                     { unique: false }
                 );
+            }
 
+            if (!store.indexNames.contains("expiresAt")) {
                 store.createIndex(
                     "expiresAt",
                     "expiresAt",
@@ -227,12 +598,27 @@ function openDatabase() {
             resolve(db);
         };
 
-        request.onerror = () => reject(request.error);
+        request.onerror = () => {
+            reject(request.error);
+        };
+
+        request.onblocked = () => {
+            reject(
+                new Error(
+                    "Database đang bị chặn bởi tab khác."
+                )
+            );
+        };
     });
 }
 
 function getAllStories() {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa sẵn sàng."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readonly"
@@ -246,12 +632,19 @@ function getAllStories() {
             resolve(request.result || []);
         };
 
-        request.onerror = () => reject(request.error);
+        request.onerror = () => {
+            reject(request.error);
+        };
     });
 }
 
 function saveStory(story) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa sẵn sàng."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readwrite"
@@ -262,13 +655,24 @@ function saveStory(story) {
             .put(story);
 
         transaction.oncomplete = resolve;
-        transaction.onerror = () => reject(transaction.error);
-        transaction.onabort = () => reject(transaction.error);
+
+        transaction.onerror = () => {
+            reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
+            reject(transaction.error);
+        };
     });
 }
 
 function deleteStory(id) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa sẵn sàng."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readwrite"
@@ -279,344 +683,209 @@ function deleteStory(id) {
             .delete(id);
 
         transaction.oncomplete = resolve;
-        transaction.onerror = () => reject(transaction.error);
-        transaction.onabort = () => reject(transaction.error);
-    });
-}
 
-/* =========================================
-   ACCOUNT SESSION
-========================================= */
-
-function loadSession() {
-    const session = localStorage.getItem(SESSION_KEY);
-
-    if (!session) {
-        currentAccount = null;
-        return;
-    }
-
-    currentAccount = getAccounts().find(
-        account => account.id === session
-    ) || null;
-
-    if (!currentAccount) {
-        localStorage.removeItem(SESSION_KEY);
-    }
-}
-
-function updateAccountButton() {
-    accountButton.textContent = currentAccount
-        ? currentAccount.username + " · Đăng xuất"
-        : "Đăng nhập";
-}
-
-accountButton.addEventListener("click", () => {
-    if (currentAccount) {
-        if (!confirm("Bạn muốn đăng xuất?")) return;
-
-        localStorage.removeItem(SESSION_KEY);
-
-        currentAccount = null;
-
-        updateAccountButton();
-        renderStories();
-
-        toast("Đã đăng xuất");
-    } else {
-        authModal.classList.remove("hidden");
-    }
-});
-
-/* =========================================
-   AUTH TABS
-========================================= */
-
-$("closeAuth").addEventListener("click", () => {
-    authModal.classList.add("hidden");
-});
-
-document.querySelectorAll(".auth-tabs button").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".auth-tabs button")
-            .forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-
-        const tab = button.dataset.tab;
-
-        loginForm.classList.toggle("hidden", tab !== "login");
-        registerForm.classList.toggle("hidden", tab !== "register");
-
-        authMessage.textContent = "";
-    });
-});
-
-/* =========================================
-   REGISTER
-========================================= */
-
-registerForm.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const username = registerForm.username.value.trim();
-    const email = registerForm.email.value.trim().toLowerCase();
-    const password = registerForm.password.value;
-
-    authMessage.textContent = "";
-
-    if (username.length < 3) {
-        authMessage.textContent =
-            "Tên tài khoản cần ít nhất 3 ký tự.";
-        return;
-    }
-
-    if (password.length < 8) {
-        authMessage.textContent =
-            "Mật khẩu cần ít nhất 8 ký tự.";
-        return;
-    }
-
-    const accounts = getAccounts();
-
-    if (accounts.some(account =>
-        account.email === email ||
-        account.username.toLowerCase() === username.toLowerCase()
-    )) {
-        authMessage.textContent =
-            "Email hoặc tên tài khoản đã tồn tại.";
-        return;
-    }
-
-    try {
-        const account = {
-            id: createID(),
-            username,
-            email,
-            passwordHash: await hashPassword(password),
-            createdAt: Date.now()
+        transaction.onerror = () => {
+            reject(transaction.error);
         };
 
-        accounts.push(account);
-
-        saveAccounts(accounts);
-
-        localStorage.setItem(SESSION_KEY, account.id);
-
-        currentAccount = account;
-
-        updateAccountButton();
-        renderStories();
-
-        authModal.classList.add("hidden");
-        registerForm.reset();
-
-        toast("Đăng ký thành công");
-    } catch (error) {
-        console.error(error);
-
-        authMessage.textContent =
-            "Không thể tạo tài khoản trên trình duyệt.";
-    }
-});
+        transaction.onabort = () => {
+            reject(transaction.error);
+        };
+    });
+}
 
 /* =========================================
-   LOGIN
+   UPLOAD MODAL
 ========================================= */
 
-loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
+if ($("openUpload")) {
+    $("openUpload").addEventListener("click", () => {
+        if (!currentAccount) {
+            showModal(authModal);
 
-    const email = loginForm.email.value.trim().toLowerCase();
-    const password = loginForm.password.value;
+            toast("Đăng nhập để đăng Story");
 
-    authMessage.textContent = "";
-
-    const account = getAccounts().find(
-        item => item.email === email
-    );
-
-    if (!account) {
-        authMessage.textContent =
-            "Email hoặc mật khẩu không chính xác.";
-        return;
-    }
-
-    try {
-        const hash = await hashPassword(password);
-
-        if (hash !== account.passwordHash) {
-            authMessage.textContent =
-                "Email hoặc mật khẩu không chính xác.";
             return;
         }
 
-        localStorage.setItem(SESSION_KEY, account.id);
+        showModal(uploadModal);
+    });
+}
 
-        currentAccount = account;
-
-        updateAccountButton();
-        renderStories();
-
-        authModal.classList.add("hidden");
-        loginForm.reset();
-
-        toast("Đăng nhập thành công");
-    } catch (error) {
-        console.error(error);
-
-        authMessage.textContent =
-            "Không thể đăng nhập.";
-    }
-});
-
-/* =========================================
-   UPLOAD
-========================================= */
-
-$("openUpload").addEventListener("click", () => {
-    if (!currentAccount) {
-        authModal.classList.remove("hidden");
-        toast("Đăng nhập để đăng Story");
-        return;
-    }
-
-    uploadModal.classList.remove("hidden");
-});
-
-$("closeUpload").addEventListener("click", closeUpload);
+if ($("closeUpload")) {
+    $("closeUpload").addEventListener(
+        "click",
+        closeUpload
+    );
+}
 
 function closeUpload() {
-    uploadModal.classList.add("hidden");
+    hideModal(uploadModal);
 
     selectedFile = null;
 
-    storyFile.value = "";
-    storyCaption.value = "";
+    if (storyFile) {
+        storyFile.value = "";
+    }
 
-    previewBox.innerHTML = "";
-    previewBox.classList.add("hidden");
+    if (storyCaption) {
+        storyCaption.value = "";
+    }
 
-    publishStory.disabled = true;
-    publishStory.textContent = "Đăng Story";
+    if (previewBox) {
+        previewBox.innerHTML = "";
+        previewBox.classList.add("hidden");
+    }
 
-    uploadStatus.textContent = "";
+    if (publishStory) {
+        publishStory.disabled = true;
+        publishStory.textContent = "Đăng Story";
+    }
+
+    if (uploadStatus) {
+        uploadStatus.textContent = "";
+    }
 
     revokeURL(previewURL);
     previewURL = null;
 }
 
-storyFile.addEventListener("change", () => {
-    const file = storyFile.files[0];
-
-    selectedFile = null;
-
-    publishStory.disabled = true;
-
-    previewBox.innerHTML = "";
-    previewBox.classList.add("hidden");
-
-    revokeURL(previewURL);
-    previewURL = null;
-
-    uploadStatus.textContent = "";
-
-    if (!file) return;
-
-    if (file.size > MAX_FILE_SIZE) {
-        uploadStatus.textContent = "File vượt quá 50MB.";
-        storyFile.value = "";
-        return;
-    }
-
-    const validImage = file.type.startsWith("image/");
-    const validVideo = IMAGE_VIDEO_TYPES.includes(file.type);
-
-    if (!validImage && !validVideo) {
-        uploadStatus.textContent =
-            "Chỉ hỗ trợ ảnh và video MP4, WEBM.";
-
-        storyFile.value = "";
-        return;
-    }
-
-    selectedFile = file;
-
-    previewURL = URL.createObjectURL(file);
-
-    const media = document.createElement(
-        validVideo ? "video" : "img"
-    );
-
-    media.src = previewURL;
-
-    if (validVideo) {
-        media.controls = true;
-        media.muted = true;
-        media.playsInline = true;
-    }
-
-    previewBox.appendChild(media);
-    previewBox.classList.remove("hidden");
-
-    publishStory.disabled = false;
-});
-
 /* =========================================
-   PUBLISH
+   FILE PREVIEW
 ========================================= */
 
-publishStory.addEventListener("click", async () => {
-    if (publishing) return;
+if (storyFile) {
+    storyFile.addEventListener("change", () => {
+        const file = storyFile.files[0];
 
-    if (!currentAccount || !selectedFile) {
-        toast("Bạn cần đăng nhập và chọn file.");
-        return;
-    }
+        selectedFile = null;
 
-    publishing = true;
+        publishStory.disabled = true;
 
-    publishStory.disabled = true;
-    publishStory.textContent = "Đang đăng...";
+        previewBox.innerHTML = "";
+        previewBox.classList.add("hidden");
 
-    try {
-        const now = Date.now();
+        revokeURL(previewURL);
+        previewURL = null;
 
-        const story = {
-            id: createID(),
-            userId: currentAccount.id,
-            username: currentAccount.username,
-            media: selectedFile,
-            mediaType: selectedFile.type.startsWith("video/")
-                ? "video"
-                : "image",
-            caption: storyCaption.value.trim(),
-            createdAt: now,
-            expiresAt: now + STORY_LIFETIME
-        };
+        uploadStatus.textContent = "";
 
-        await saveStory(story);
+        if (!file) return;
 
-        await loadStories();
-        renderStories();
+        if (file.size > MAX_FILE_SIZE) {
+            uploadStatus.textContent =
+                "File vượt quá 50MB.";
 
-        closeUpload();
+            storyFile.value = "";
 
-        notifyChanged();
+            return;
+        }
 
-        toast("Đăng Story thành công");
-    } catch (error) {
-        console.error(error);
+        const validImage =
+            file.type.startsWith("image/");
 
-        uploadStatus.textContent =
-            "Không thể lưu Story. Bộ nhớ có thể đã đầy.";
-    } finally {
-        publishing = false;
+        const validVideo =
+            IMAGE_VIDEO_TYPES.includes(file.type);
 
-        publishStory.textContent = "Đăng Story";
-        publishStory.disabled = !selectedFile;
-    }
-});
+        if (!validImage && !validVideo) {
+            uploadStatus.textContent =
+                "Chỉ hỗ trợ ảnh và video MP4, WEBM.";
+
+            storyFile.value = "";
+
+            return;
+        }
+
+        selectedFile = file;
+
+        previewURL = URL.createObjectURL(file);
+
+        const media = document.createElement(
+            validVideo ? "video" : "img"
+        );
+
+        media.src = previewURL;
+
+        if (validVideo) {
+            media.controls = true;
+            media.muted = true;
+            media.playsInline = true;
+        }
+
+        previewBox.appendChild(media);
+
+        previewBox.classList.remove("hidden");
+
+        publishStory.disabled = false;
+    });
+}
+
+/* =========================================
+   PUBLISH STORY
+========================================= */
+
+if (publishStory) {
+    publishStory.addEventListener(
+        "click",
+        async () => {
+            if (publishing) return;
+
+            if (!currentAccount || !selectedFile) {
+                toast(
+                    "Bạn cần đăng nhập và chọn file."
+                );
+                return;
+            }
+
+            publishing = true;
+
+            publishStory.disabled = true;
+            publishStory.textContent = "Đang đăng...";
+
+            try {
+                const now = Date.now();
+
+                const story = {
+                    id: createID(),
+                    userId: currentAccount.id,
+                    username: currentAccount.username,
+                    media: selectedFile,
+                    mediaType: selectedFile.type.startsWith(
+                        "video/"
+                    ) ? "video" : "image",
+                    caption: storyCaption.value.trim(),
+                    createdAt: now,
+                    expiresAt: now + STORY_LIFETIME
+                };
+
+                await saveStory(story);
+
+                await loadStories();
+
+                renderStories();
+
+                closeUpload();
+
+                notifyChanged();
+
+                toast("Đăng Story thành công");
+
+            } catch (error) {
+                console.error(error);
+
+                uploadStatus.textContent =
+                    "Không thể lưu Story. Bộ nhớ có thể đã đầy.";
+
+            } finally {
+                publishing = false;
+
+                publishStory.textContent = "Đăng Story";
+
+                publishStory.disabled = !selectedFile;
+            }
+        }
+    );
+}
 
 /* =========================================
    LOAD STORIES
@@ -624,15 +893,22 @@ publishStory.addEventListener("click", async () => {
 
 async function loadStories() {
     const all = await getAllStories();
+
     const now = Date.now();
 
-    stories = all.filter(
-        story => safeStory(story) && story.expiresAt > now
-    );
+    stories = all.filter(story => {
+        return (
+            safeStory(story) &&
+            story.expiresAt > now
+        );
+    });
 
-    const expired = all.filter(
-        story => !safeStory(story) || story.expiresAt <= now
-    );
+    const expired = all.filter(story => {
+        return (
+            !safeStory(story) ||
+            story.expiresAt <= now
+        );
+    });
 
     for (const story of expired) {
         if (story && story.id) {
@@ -640,7 +916,9 @@ async function loadStories() {
         }
     }
 
-    stories.sort((a, b) => b.createdAt - a.createdAt);
+    stories.sort(
+        (a, b) => b.createdAt - a.createdAt
+    );
 }
 
 /* =========================================
@@ -649,10 +927,13 @@ async function loadStories() {
 
 function createStoryCard(story) {
     const card = document.createElement("div");
+
     card.className = "story-card";
 
     const media = document.createElement(
-        story.mediaType === "video" ? "video" : "img"
+        story.mediaType === "video"
+            ? "video"
+            : "img"
     );
 
     media.src = createCardURL(story.media);
@@ -664,10 +945,12 @@ function createStoryCard(story) {
     }
 
     const user = document.createElement("div");
+
     user.className = "story-user";
     user.textContent = story.username;
 
     const time = document.createElement("div");
+
     time.className = "story-time";
     time.textContent = formatTime(story.createdAt);
 
@@ -676,23 +959,31 @@ function createStoryCard(story) {
     card.appendChild(media);
     card.appendChild(user);
 
-    card.addEventListener("click", () => openStory(story));
+    card.addEventListener("click", () => {
+        openStory(story);
+    });
 
     return card;
 }
 
 /* =========================================
-   RENDER
+   RENDER STORIES
 ========================================= */
 
 function renderStories() {
+    if (!storyList || !myStories) return;
+
     clearCardURLs();
 
     storyList.innerHTML = "";
     myStories.innerHTML = "";
 
-    $("storyCount").textContent =
-        stories.length + " bài đăng";
+    const count = $("storyCount");
+
+    if (count) {
+        count.textContent =
+            stories.length + " bài đăng";
+    }
 
     if (!stories.length) {
         storyList.innerHTML = `
@@ -703,14 +994,18 @@ function renderStories() {
         `;
     } else {
         stories.forEach(story => {
-            storyList.appendChild(createStoryCard(story));
+            storyList.appendChild(
+                createStoryCard(story)
+            );
         });
     }
 
-    const mine = stories.filter(
-        story => currentAccount &&
-        story.userId === currentAccount.id
-    );
+    const mine = stories.filter(story => {
+        return (
+            currentAccount &&
+            story.userId === currentAccount.id
+        );
+    });
 
     if (!mine.length) {
         myStories.innerHTML = `
@@ -718,6 +1013,7 @@ function renderStories() {
                 Bạn chưa đăng Story.
             </div>
         `;
+
         return;
     }
 
@@ -736,31 +1032,48 @@ function renderStories() {
         button.style.padding = "8px 12px";
         button.style.fontSize = "11px";
 
-        button.addEventListener("click", async event => {
-            event.stopPropagation();
+        button.addEventListener(
+            "click",
+            async event => {
+                event.stopPropagation();
 
-            if (!currentAccount ||
-                story.userId !== currentAccount.id) {
-                toast("Bạn không có quyền xóa Story này.");
-                return;
+                if (
+                    !currentAccount ||
+                    story.userId !== currentAccount.id
+                ) {
+                    toast(
+                        "Bạn không có quyền xóa Story này."
+                    );
+
+                    return;
+                }
+
+                if (
+                    !confirm(
+                        "Bạn muốn xóa Story này?"
+                    )
+                ) {
+                    return;
+                }
+
+                try {
+                    await deleteStory(story.id);
+
+                    await loadStories();
+
+                    renderStories();
+
+                    notifyChanged();
+
+                    toast("Đã xóa Story");
+
+                } catch (error) {
+                    console.error(error);
+
+                    toast("Không thể xóa Story.");
+                }
             }
-
-            if (!confirm("Bạn muốn xóa Story này?")) return;
-
-            try {
-                await deleteStory(story.id);
-
-                await loadStories();
-                renderStories();
-
-                notifyChanged();
-
-                toast("Đã xóa Story");
-            } catch (error) {
-                console.error(error);
-                toast("Không thể xóa Story.");
-            }
-        });
+        );
 
         card.appendChild(button);
 
@@ -785,9 +1098,11 @@ function createProgressBars() {
 
     viewerStories.forEach((story, index) => {
         const track = document.createElement("div");
+
         track.className = "progress-track";
 
         const fill = document.createElement("div");
+
         fill.className = "progress-fill";
 
         if (index < viewerIndex) {
@@ -795,18 +1110,24 @@ function createProgressBars() {
         }
 
         track.appendChild(fill);
+
         viewerProgress.appendChild(track);
     });
 }
+
+/* =========================================
+   VIEWER TIMER
+========================================= */
 
 function startViewerProgress() {
     stopViewerTimers();
 
     viewerStartTime = Date.now();
 
-    viewerDuration = viewerStories[viewerIndex].mediaType === "video"
-        ? 15000
-        : 5000;
+    viewerDuration =
+        viewerStories[viewerIndex].mediaType === "video"
+            ? 15000
+            : 5000;
 
     const fill = viewerProgress.children[viewerIndex]
         ?.querySelector(".progress-fill");
@@ -816,7 +1137,8 @@ function startViewerProgress() {
     fill.style.width = "0%";
 
     viewerProgressTimer = setInterval(() => {
-        const elapsed = Date.now() - viewerStartTime;
+        const elapsed =
+            Date.now() - viewerStartTime;
 
         const percent = Math.min(
             100,
@@ -824,6 +1146,7 @@ function startViewerProgress() {
         );
 
         fill.style.width = percent + "%";
+
     }, 50);
 
     viewerTimer = setTimeout(() => {
@@ -832,13 +1155,14 @@ function startViewerProgress() {
 }
 
 /* =========================================
-   VIEWER
+   STORY VIEWER
 ========================================= */
 
 function clearViewerMedia() {
     viewerContent.innerHTML = "";
 
     revokeURL(viewerURL);
+
     viewerURL = null;
 }
 
@@ -857,11 +1181,12 @@ function openStory(story) {
 
     showViewerStory();
 
-    storyViewer.classList.remove("hidden");
+    showModal(storyViewer);
 }
 
 function showViewerStory() {
     stopViewerTimers();
+
     clearViewerMedia();
 
     const story = viewerStories[viewerIndex];
@@ -874,7 +1199,9 @@ function showViewerStory() {
     viewerURL = URL.createObjectURL(story.media);
 
     const media = document.createElement(
-        story.mediaType === "video" ? "video" : "img"
+        story.mediaType === "video"
+            ? "video"
+            : "img"
     );
 
     media.src = viewerURL;
@@ -888,8 +1215,12 @@ function showViewerStory() {
     viewerContent.appendChild(media);
 
     viewerOwner.textContent = story.username;
-    viewerCaption.textContent = story.caption || "";
-    viewerTime.textContent = formatTime(story.createdAt);
+
+    viewerCaption.textContent =
+        story.caption || "";
+
+    viewerTime.textContent =
+        formatTime(story.createdAt);
 
     startViewerProgress();
 }
@@ -898,7 +1229,10 @@ function nextViewerStory() {
     if (viewerIndex < viewerStories.length - 1) {
         viewerIndex++;
 
+        createProgressBars();
+
         showViewerStory();
+
     } else {
         closeViewer();
     }
@@ -908,6 +1242,8 @@ function previousViewerStory() {
     if (viewerIndex > 0) {
         viewerIndex--;
 
+        createProgressBars();
+
         showViewerStory();
     }
 }
@@ -915,7 +1251,7 @@ function previousViewerStory() {
 function closeViewer() {
     stopViewerTimers();
 
-    storyViewer.classList.add("hidden");
+    hideModal(storyViewer);
 
     clearViewerMedia();
 
@@ -923,9 +1259,26 @@ function closeViewer() {
     viewerIndex = 0;
 }
 
-$("nextStory").addEventListener("click", nextViewerStory);
-$("previousStory").addEventListener("click", previousViewerStory);
-$("closeViewer").addEventListener("click", closeViewer);
+if ($("nextStory")) {
+    $("nextStory").addEventListener(
+        "click",
+        nextViewerStory
+    );
+}
+
+if ($("previousStory")) {
+    $("previousStory").addEventListener(
+        "click",
+        previousViewerStory
+    );
+}
+
+if ($("closeViewer")) {
+    $("closeViewer").addEventListener(
+        "click",
+        closeViewer
+    );
+}
 
 /* =========================================
    TAP + SWIPE
@@ -934,47 +1287,88 @@ $("closeViewer").addEventListener("click", closeViewer);
 let touchStartX = 0;
 let touchStartY = 0;
 
-viewerContent.addEventListener("touchstart", event => {
-    const touch = event.changedTouches[0];
+if (viewerContent) {
+    viewerContent.addEventListener(
+        "touchstart",
+        event => {
+            const touch = event.changedTouches[0];
 
-    touchStartX = touch.clientX;
-    touchStartY = touch.clientY;
-}, { passive: true });
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
 
-viewerContent.addEventListener("touchend", event => {
-    const touch = event.changedTouches[0];
+        },
+        { passive: true }
+    );
 
-    const dx = touch.clientX - touchStartX;
-    const dy = touch.clientY - touchStartY;
+    viewerContent.addEventListener(
+        "touchend",
+        event => {
+            const touch = event.changedTouches[0];
 
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) {
+            const dx =
+                touch.clientX - touchStartX;
+
+            const dy =
+                touch.clientY - touchStartY;
+
+            if (
+                Math.abs(dx) > 60 &&
+                Math.abs(dx) > Math.abs(dy)
+            ) {
+                if (dx < 0) {
+                    nextViewerStory();
+                } else {
+                    previousViewerStory();
+                }
+
+                return;
+            }
+
+            if (
+                Math.abs(dx) < 20 &&
+                Math.abs(dy) < 20
+            ) {
+                const rect =
+                    viewerContent.getBoundingClientRect();
+
+                if (
+                    touch.clientX <
+                    rect.left + rect.width / 2
+                ) {
+                    previousViewerStory();
+                } else {
+                    nextViewerStory();
+                }
+            }
+
+        },
+        { passive: true }
+    );
+}
+
+document.addEventListener(
+    "keydown",
+    event => {
+        if (
+            !storyViewer ||
+            storyViewer.classList.contains("hidden")
+        ) {
+            return;
+        }
+
+        if (event.key === "ArrowRight") {
             nextViewerStory();
-        } else {
+        }
+
+        if (event.key === "ArrowLeft") {
             previousViewerStory();
         }
 
-        return;
-    }
-
-    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) {
-        const rect = viewerContent.getBoundingClientRect();
-
-        if (touch.clientX < rect.left + rect.width / 2) {
-            previousViewerStory();
-        } else {
-            nextViewerStory();
+        if (event.key === "Escape") {
+            closeViewer();
         }
     }
-}, { passive: true });
-
-document.addEventListener("keydown", event => {
-    if (storyViewer.classList.contains("hidden")) return;
-
-    if (event.key === "ArrowRight") nextViewerStory();
-    if (event.key === "ArrowLeft") previousViewerStory();
-    if (event.key === "Escape") closeViewer();
-});
+);
 
 /* =========================================
    CROSS-TAB UPDATE
@@ -991,19 +1385,25 @@ function notifyChanged() {
     }
 }
 
-window.addEventListener("storage", event => {
-    if (event.key === ACCOUNT_KEY ||
-        event.key === SESSION_KEY) {
-        loadSession();
+window.addEventListener(
+    "storage",
+    event => {
+        if (
+            event.key === ACCOUNT_KEY ||
+            event.key === SESSION_KEY
+        ) {
+            loadSession();
 
-        updateAccountButton();
-        renderStories();
-    }
+            updateAccountButton();
 
-    if (event.key === UPDATE_KEY) {
-        refreshStories();
+            renderStories();
+        }
+
+        if (event.key === UPDATE_KEY) {
+            refreshStories();
+        }
     }
-});
+);
 
 async function refreshStories() {
     if (refreshing || !db) return;
@@ -1014,8 +1414,13 @@ async function refreshStories() {
         await loadStories();
 
         renderStories();
+
     } catch (error) {
-        console.error(error);
+        console.error(
+            "Không thể cập nhật Stories:",
+            error
+        );
+
     } finally {
         refreshing = false;
     }
@@ -1029,6 +1434,7 @@ setInterval(async () => {
     if (!db || refreshing) return;
 
     await refreshStories();
+
 }, 60000);
 
 /* =========================================
@@ -1036,25 +1442,44 @@ setInterval(async () => {
 ========================================= */
 
 async function initStories() {
-    try {
-        db = await openDatabase();
+    if (initialized) return;
 
+    initialized = true;
+
+    try {
+        // Khôi phục phiên trước khi tải dữ liệu Story
         loadSession();
 
         updateAccountButton();
 
+        // Mở database
+        db = await openDatabase();
+
+        // Khôi phục phiên lần nữa sau khi khởi tạo
+        loadSession();
+
+        updateAccountButton();
+
+        // Tải Story
         await loadStories();
 
+        // Render giao diện
         renderStories();
-    } catch (error) {
-        console.error(error);
 
-        storyList.innerHTML = `
-            <div class="empty-state">
-                Không thể mở bộ nhớ Stories.<br>
-                Hãy kiểm tra trình duyệt hoặc thử tải lại.
-            </div>
-        `;
+    } catch (error) {
+        console.error(
+            "Lỗi khởi tạo Stories:",
+            error
+        );
+
+        if (storyList) {
+            storyList.innerHTML = `
+                <div class="empty-state">
+                    Không thể mở bộ nhớ Stories.<br>
+                    Hãy kiểm tra trình duyệt hoặc thử tải lại.
+                </div>
+            `;
+        }
     }
 }
 
