@@ -1,1 +1,190 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080713">
+    <meta name="description" content="Stories - Nguyen Le Thanh Loc">
+
+    <title>Stories | Nguyen Le Thanh Loc</title>
+
+    <link rel="stylesheet" href="stories.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="stories-app">
+
+    <!-- HEADER -->
+    <header class="stories-header">
+
+        <a href="../index.html" class="stories-back">
+            ←
+            <span>Back to Home</span>
+        </a>
+
+        <div class="stories-logo">
+            <span class="stories-logo-icon">S</span>
+            <span>STORIES</span>
+        </div>
+
+        <span class="stories-status">
+            <span class="status-dot"></span>
+            24H
+        </span>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="stories-main">
+
+        <section class="stories-intro">
+
+            <span class="stories-tag">PERSONAL MOMENTS</span>
+
+            <h1>
+                Your <span>Stories.</span>
+            </h1>
+
+            <p>
+                Capture moments, share your world.
+            </p>
+
+        </section>
+
+        <!-- STORY LIST -->
+        <section class="stories-list-section">
+
+            <div class="stories-list" id="storiesList">
+
+                <!-- ADD STORY -->
+                <button class="story-add" id="addStoryBtn">
+
+                    <span class="story-add-avatar">
+                        <img src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg" alt="Your avatar">
+                        <span class="story-add-plus">+</span>
+                    </span>
+
+                    <span class="story-add-label">Your Story</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- EMPTY -->
+        <section class="stories-empty" id="storiesEmpty">
+
+            <div class="stories-empty-icon">✦</div>
+
+            <h2>No stories yet</h2>
+
+            <p>
+                Your moments will appear here.
+            </p>
+
+            <button class="primary-btn" id="emptyAddBtn">
+                + Create your first story
+            </button>
+
+        </section>
+
+        <!-- UPLOAD MODAL -->
+        <div class="upload-modal" id="uploadModal">
+
+            <div class="upload-card">
+
+                <button class="modal-close" id="closeUpload">×</button>
+
+                <span class="stories-tag">CREATE MOMENT</span>
+
+                <h2>Create a <span>Story</span></h2>
+
+                <p>Choose a photo or video from your device.</p>
+
+                <label class="upload-zone" for="storyFile">
+
+                    <span class="upload-zone-icon">＋</span>
+
+                    <strong>Upload Photo / Video</strong>
+
+                    <span>JPG, PNG, WEBP, MP4, MOV</span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="storyFile"
+                    accept="image/*,video/*"
+                    hidden
+                >
+
+                <div class="upload-preview" id="uploadPreview"></div>
+
+                <label class="story-caption-label" for="storyCaption">
+                    Caption
+                </label>
+
+                <textarea
+                    id="storyCaption"
+                    maxlength="180"
+                    placeholder="Write something about this moment..."
+                ></textarea>
+
+                <button class="primary-btn publish-btn" id="publishStory">
+                    Publish Story →
+                </button>
+
+                <p class="upload-note">
+                    Stories are saved on this device and expire after 24 hours.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STORY VIEWER -->
+        <div class="story-viewer" id="storyViewer">
+
+            <button class="viewer-close" id="closeViewer">×</button>
+
+            <div class="viewer-progress" id="viewerProgress"></div>
+
+            <div class="viewer-user">
+
+                <img src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg" alt="Profile">
+
+                <div>
+                    <strong>Nguyen Le Thanh Loc</strong>
+                    <small id="viewerTime">Just now</small>
+                </div>
+
+            </div>
+
+            <div class="viewer-media" id="viewerMedia"></div>
+
+            <div class="viewer-caption" id="viewerCaption"></div>
+
+            <button class="viewer-prev" id="viewerPrev">‹</button>
+
+            <button class="viewer-next" id="viewerNext">›</button>
+
+        </div>
+
+    </main>
+
+    <footer class="stories-footer">
+        <span>NGLETHLOC</span>
+        <span>MY DIGITAL SPACE © 2026</span>
+    </footer>
+
+</div>
+
+<script src="stories.js"></script>
+
+</body>
+</html>
