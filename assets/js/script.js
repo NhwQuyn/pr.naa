@@ -150,6 +150,270 @@ document.getElementById("themeButton").addEventListener("click",()=>{
  }
 });
 
+
+/* =========================
+   HERO TERMINAL RGB LED
+========================= */
+
+(() => {
+    "use strict";
+
+    const history = document.getElementById("terminalHistory");
+
+    if (!history) return;
+
+    const prompt = "nglethloc@portfolio:~$";
+
+    const ledColors = [
+        "#ff1744",
+        "#ff9100",
+        "#ffee00",
+        "#00ff85",
+        "#00eaff",
+        "#7b2cff",
+        "#ff00d4"
+    ];
+
+    const commands = [
+        {
+            command: "whoami",
+            output: "IT Enthusiast / Web Developer / UI Designer",
+            className: "terminal-role"
+        },
+
+        {
+            command: "cat about.txt",
+            output: "Hello! My name is ",
+            name: "Nguyen Le Thanh Loc",
+            ending: ", from Hue, Vietnam."
+        },
+
+        {
+            command: "cat interests.txt",
+            output: "I am passionate about technology, web development, programming and user interface design."
+        },
+
+        {
+            command: "cat interests_extra.txt",
+            output: "My main interests lie in exploring new ideas, developing digital experiences and continuously improving my skills."
+        },
+
+        {
+            command: "echo $MOTTO",
+            output: "Constantly learning, exploring and creating.",
+            className: "terminal-motto"
+        },
+
+        {
+            command: "profile --views",
+            output: "profile_views: 1.5K+ visitors",
+            className: "terminal-role"
+        }
+    ];
+
+    const sleep = ms =>
+        new Promise(resolve => setTimeout(resolve, ms));
+
+    let running = false;
+
+    /* TYPEWRITER */
+
+    async function typeText(element, text, speed = 25) {
+
+        for (const char of text) {
+
+            if (!running) return;
+
+            element.textContent += char;
+
+            await sleep(speed);
+        }
+    }
+
+    /* CREATE COMMAND */
+
+    function createCommand() {
+
+        const line = document.createElement("div");
+
+        line.className = "terminal-line";
+
+        const promptElement = document.createElement("span");
+
+        promptElement.className = "terminal-prompt";
+
+        promptElement.textContent = prompt;
+
+        const commandElement = document.createElement("span");
+
+        commandElement.className = "terminal-command";
+
+        line.append(
+            promptElement,
+            commandElement
+        );
+
+        history.appendChild(line);
+
+        return commandElement;
+    }
+
+    /* CREATE OUTPUT */
+
+    function createOutput(className = "") {
+
+        const output = document.createElement("div");
+
+        output.className =
+            "terminal-output " + className;
+
+        history.appendChild(output);
+
+        return output;
+    }
+
+    /* RGB LED NAME */
+
+    function createLEDName(name) {
+
+        const container = document.createElement("span");
+
+        container.className = "terminal-led-name";
+
+        [...name].forEach((char, index) => {
+
+            const letter = document.createElement("span");
+
+            letter.className = "led-letter";
+
+            letter.textContent = char;
+
+            letter.style.setProperty(
+                "--led-color",
+                ledColors[index % ledColors.length]
+            );
+
+            letter.style.setProperty(
+                "--led-delay",
+                `${index * 0.08}s`
+            );
+
+            container.appendChild(letter);
+
+        });
+
+        return container;
+    }
+
+    /* TERMINAL PROCESS */
+
+    async function runTerminal() {
+
+        if (running) return;
+
+        running = true;
+
+        while (running) {
+
+            history.innerHTML = "";
+
+            for (const item of commands) {
+
+                if (!running) return;
+
+                const commandElement = createCommand();
+
+                await typeText(
+                    commandElement,
+                    item.command,
+                    35
+                );
+
+                await sleep(350);
+
+                const output = createOutput(
+                    item.className || ""
+                );
+
+                /* SPECIAL RGB NAME */
+
+                if (item.name) {
+
+                    output.appendChild(
+                        document.createTextNode(item.output)
+                    );
+
+                    output.appendChild(
+                        createLEDName(item.name)
+                    );
+
+                    output.appendChild(
+                        document.createTextNode(item.ending)
+                    );
+
+                } else {
+
+                    await typeText(
+                        output,
+                        item.output,
+                        22
+                    );
+
+                }
+
+                await sleep(700);
+            }
+
+            /* FINAL PROMPT */
+
+            const finalLine = document.createElement("div");
+
+            finalLine.className = "terminal-line";
+
+            const finalPrompt = document.createElement("span");
+
+            finalPrompt.className = "terminal-prompt";
+
+            finalPrompt.textContent = prompt;
+
+            const cursor = document.createElement("span");
+
+            cursor.className = "terminal-cursor";
+
+            finalLine.append(
+                finalPrompt,
+                cursor
+            );
+
+            history.appendChild(finalLine);
+
+            /* HOLD */
+
+            await sleep(3500);
+
+            /* CLEAR */
+
+            history.style.transition = "opacity 0.6s";
+
+            history.style.opacity = "0";
+
+            await sleep(650);
+
+            history.innerHTML = "";
+
+            history.style.opacity = "1";
+
+            await sleep(400);
+
+        }
+
+    }
+
+    runTerminal();
+
+})();
+
+
 /* ========================================
    MY GALLERY - HOMEPAGE
 ======================================== */
