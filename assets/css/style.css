@@ -677,49 +677,49 @@ img {
     opacity: .8;
 }
 
-/* ========================================
+
+/* =========================
    HERO TERMINAL
-======================================== */
+========================= */
+
 .hero-terminal {
     width: 100%;
-    max-width: 620px;
-
-    margin-top: 22px;
+    max-width: 850px;
+    margin: 30px auto;
     overflow: hidden;
 
-    border: 1px solid rgba(134, 71, 255, .4);
-    border-radius: 13px;
+    background: rgba(8, 7, 19, 0.96);
 
-    background: rgba(8, 10, 18, .95);
+    border: 1px solid rgba(134, 71, 255, 0.55);
+    border-radius: 16px;
 
-    box-shadow: 0 0 25px rgba(134, 71, 255, .12);
+    box-shadow:
+        0 0 25px rgba(134, 71, 255, 0.12),
+        0 0 55px rgba(39, 186, 255, 0.06);
 
-    font-family: "Courier New", monospace;
-    text-align: left;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    color: #d6d8ff;
 }
 
-.hero-terminal-header {
-    height: 38px;
+/* HEADER */
 
+.hero-terminal-header {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
 
-    position: relative;
+    padding: 15px 18px;
 
-    background: rgba(255, 255, 255, .035);
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(134, 71, 255, 0.08);
+    border-bottom: 1px solid rgba(134, 71, 255, 0.2);
 
-    color: #aaa5bb;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .hero-terminal-dots {
-    position: absolute;
-    left: 12px;
-
     display: flex;
     gap: 6px;
+    flex-shrink: 0;
 }
 
 .hero-terminal-dots span {
@@ -740,97 +740,241 @@ img {
     background: #28c840;
 }
 
-.hero-terminal-body {
-    padding: 18px;
-    color: #d1d5db;
-    font-size: 12px;
-    line-height: 1.8;
+.terminal-title {
+    color: #bd91ff;
 }
+
+.terminal-status {
+    margin-left: auto;
+    color: #42e8a0;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* BODY */
+
+.hero-terminal-body {
+    padding: 22px;
+    min-height: 270px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.terminal-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* COMMAND */
 
 .terminal-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+    align-items: baseline;
+    gap: 9px;
+    margin-top: 12px;
 }
 
 .terminal-prompt {
-    color: var(--green);
-    font-weight: bold;
+    color: #42e8a0;
+    font-weight: 700;
 }
 
 .terminal-command {
-    color: #22e6e6;
-    font-weight: bold;
+    color: #27baff;
+    font-weight: 600;
 }
+
+/* OUTPUT */
 
 .terminal-output {
+    color: #c6c9f7;
     padding-left: 12px;
-    margin: 5px 0 15px;
-    color: #cbd5e1;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    animation: terminalFade 0.4s ease;
 }
 
-.terminal-role,
-.terminal-highlight {
-    color: var(--purple-light);
-    font-weight: bold;
+.terminal-role {
+    color: #bd91ff;
+    font-weight: 700;
 }
 
 .terminal-motto {
-    color: var(--green);
-    font-weight: bold;
+    color: #42e8a0;
+    font-weight: 600;
+    font-style: italic;
 }
 
-.terminal-views {
-    display: flex;
-    gap: 7px;
+/* =========================
+   RGB LED NAME
+========================= */
 
-    padding-top: 12px;
-    margin-top: 12px;
+.terminal-led-name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
 
-    border-top: 1px dashed rgba(134, 71, 255, .4);
-
-    color: #a78bfa;
+    font-weight: 900;
+    letter-spacing: 0.3px;
 }
 
-.terminal-views strong {
-    color: var(--green);
-}
-
-.terminal-last {
-    margin-top: 15px;
-}
-
-.terminal-cursor {
+.terminal-led-name .led-letter {
     display: inline-block;
-    width: 7px;
-    height: 15px;
 
-    background: var(--purple-light);
-    animation: terminalBlink 1s steps(2) infinite;
+    color: var(--led-color);
+
+    animation:
+        ledRunning 1.5s ease-in-out infinite alternate;
+
+    animation-delay: var(--led-delay);
+
+    text-shadow:
+        0 0 4px var(--led-color),
+        0 0 10px var(--led-color),
+        0 0 20px var(--led-color);
+
+    transition: color 0.3s;
 }
 
-@keyframes terminalBlink {
-    to {
-        visibility: hidden;
+/* LED RGB COLOR SEQUENCE */
+
+@keyframes ledRunning {
+    0% {
+        opacity: 0.65;
+
+        filter: brightness(0.7);
+
+        text-shadow:
+            0 0 3px var(--led-color);
+    }
+
+    50% {
+        opacity: 1;
+
+        filter: brightness(1.5);
+
+        text-shadow:
+            0 0 5px var(--led-color),
+            0 0 15px var(--led-color),
+            0 0 25px var(--led-color);
+    }
+
+    100% {
+        opacity: 1;
+
+        filter: brightness(1.2);
+
+        text-shadow:
+            0 0 7px var(--led-color),
+            0 0 20px var(--led-color),
+            0 0 35px var(--led-color);
     }
 }
 
-/* ========================================
-   CONTENT GRIDS
-======================================== */
-.grid {
-    display: grid;
-    gap: 15px;
-    margin-top: 16px;
+/* CURSOR */
+
+.terminal-cursor {
+    display: inline-block;
+
+    width: 8px;
+    height: 16px;
+
+    background: #27baff;
+
+    box-shadow: 0 0 12px #27baff;
+
+    animation: cursorBlink 0.7s steps(2) infinite;
 }
 
-.top-grid {
-    grid-template-columns: 1.15fr 1.25fr 1.25fr;
+/* FOOTER */
+
+.terminal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    border-top: 1px solid rgba(134, 71, 255, 0.18);
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    color: #77799d;
 }
 
-.bottom-grid {
-    grid-template-columns: 1.8fr .95fr 1.15fr;
+.terminal-online {
+    color: #42e8a0;
+}
+
+/* ANIMATION */
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes terminalFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero-terminal {
+        border-radius: 12px;
+    }
+
+    .hero-terminal-header {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .terminal-title {
+        font-size: 10px;
+    }
+
+    .terminal-status {
+        font-size: 8px;
+    }
+
+    .hero-terminal-body {
+        padding: 16px 12px;
+        font-size: 11px;
+        line-height: 1.9;
+        min-height: 240px;
+    }
+
+    .terminal-footer {
+        padding: 10px;
+        font-size: 8px;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-led-name .led-letter,
+    .terminal-cursor {
+        animation-duration: 3s;
+    }
 }
 
 /* CARD */
