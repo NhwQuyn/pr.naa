@@ -1,433 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b19">
-  <meta name="description" content="Khám phá di sản, văn hóa, trường học, ẩm thực, cà phê, cảnh đẹp và phố đi bộ Huế.">
-  <title>Huế — The Imperial Soul</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b19">
+<meta name="description" content="Khám phá di sản, văn hóa, trường học, ẩm thực, cà phê và phố đi bộ Huế.">
+<title>Huế — The Imperial Soul</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./hue.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./hue.css">
 </head>
 
 <body>
 
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Huế - Trang chủ">
-    <span class="brand-mark">H</span>
-    <span>
-      <strong>HUẾ</strong>
-      <small>THE IMPERIAL SOUL</small>
-    </span>
-  </a>
+<header class="header">
+<a href="../index.html" class="brand">
+<span class="brand-symbol">✺</span>
+<span>
+<span class="brand-title">HUẾ</span><br>
+<span class="brand-sub">The Imperial Soul</span>
+</span>
+</a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+<nav class="nav" id="nav">
+<a href="../index.html">HUẾ</a>
+<a href="#history">LỊCH SỬ</a>
+<a href="#destinations">ĐỊA DANH</a>
+<a href="#map-section">BẢN ĐỒ</a>
+<a href="#culture">VĂN HÓA</a>
+<a href="#nature">THIÊN NHIÊN</a>
+<a href="#map-section" data-map-filter="food">ẨM THỰC</a>
+<a href="#map-section" data-map-filter="cafe">CÀ PHÊ</a>
+<a href="#map-section" data-map-filter="school">TRƯỜNG HỌC</a>
+<a href="#map-section" data-map-filter="walking">PHỐ ĐI BỘ</a>
+<a href="#travel">DU LỊCH</a>
+<a href="../index.html" class="home-link">⌂ ← HOME</a>
+</nav>
 
-  <nav class="main-nav" id="mainNav">
-    <a href="#home">Trang chủ</a>
-    <a href="#heritage">Di sản</a>
-    <a href="#culture">Văn hóa</a>
-    <a href="#places">Địa điểm</a>
-    <a href="#food">Ẩm thực</a>
-    <a href="#travel">Du lịch</a>
-  </nav>
+<button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
 </header>
 
-<main>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-image"></div>
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <span class="eyebrow">THÀNH PHỐ DI SẢN · VIỆT NAM</span>
-
-      <h1>Huế — nơi thời gian<br><em>lắng đọng</em></h1>
-
-      <p>
-        Một miền đất của hoàng cung xưa, dòng Hương thơ mộng,
-        văn hóa tinh tế và những câu chuyện còn vang vọng.
-      </p>
-
-      <a class="gold-button" href="#heritage">
-        Khám phá Huế <span>↗</span>
-      </a>
-    </div>
-
-    <div class="hero-bottom">
-      <span>16°27′ N — 107°35′ E</span>
-      <span>THE LAND OF HERITAGE</span>
-    </div>
-  </section>
-
-  <!-- HERITAGE -->
-  <section class="intro section-wrap" id="heritage">
-    <div class="section-heading">
-      <span class="eyebrow">01 / THE HERITAGE</span>
-      <h2>Di sản của một <em>kinh đô</em></h2>
-    </div>
-
-    <div class="intro-grid">
-      <div class="intro-image">
-        <img
-          src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=85"
-          alt="Kiến trúc cổ Việt Nam"
-          loading="lazy"
-        >
-        <span class="image-caption">DẤU ẤN CỦA THỜI GIAN</span>
-      </div>
-
-      <div class="intro-copy">
-        <span class="gold-line"></span>
-
-        <h3>Một di sản sống giữa lòng hiện đại</h3>
-
-        <p>
-          Huế từng là kinh đô của Việt Nam dưới triều Nguyễn.
-          Thành phố lưu giữ hệ thống cung điện, thành quách,
-          lăng tẩm và những công trình mang đậm dấu ấn lịch sử.
-        </p>
-
-        <p>
-          Không chỉ có kiến trúc, Huế còn là không gian của thi ca,
-          âm nhạc, nghi lễ và những giá trị văn hóa được truyền
-          qua nhiều thế hệ.
-        </p>
-
-        <a class="text-link" href="#culture">
-          Tìm hiểu bản sắc Huế <span>→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CULTURE -->
-  <section class="story-section section-wrap" id="culture">
-    <div class="section-heading">
-      <span class="eyebrow">02 / CULTURE & IDENTITY</span>
-
-      <h2>Bản sắc <em>cố đô</em></h2>
-
-      <p class="section-desc">
-        Nét đẹp Huế nằm trong sự hòa quyện giữa lịch sử,
-        con người, nghệ thuật và nhịp sống bình yên.
-      </p>
-    </div>
-
-    <div class="story-grid">
-
-      <article class="story-card">
-        <div class="story-number">01</div>
-        <h3>Di sản triều Nguyễn</h3>
-        <p>
-          Hoàng thành, cung điện và lăng tẩm kể lại
-          câu chuyện của một kinh đô xưa.
-        </p>
-      </article>
-
-      <article class="story-card">
-        <div class="story-number">02</div>
-        <h3>Âm nhạc & thi ca</h3>
-        <p>
-          Ca Huế, nhã nhạc cung đình và thơ ca góp phần
-          tạo nên chiều sâu tinh thần.
-        </p>
-      </article>
-
-      <article class="story-card">
-        <div class="story-number">03</div>
-        <h3>Nếp sống thanh nhã</h3>
-        <p>
-          Ẩm thực tinh tế, giọng nói nhẹ nhàng và nhịp sống
-          chậm tạo nên nét riêng.
-        </p>
-      </article>
-
-      <article class="story-card">
-        <div class="story-number">04</div>
-        <h3>Huế hôm nay</h3>
-        <p>
-          Một thành phố đang phát triển nhưng vẫn gìn giữ
-          những giá trị truyền thống.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- PLACES -->
-  <section class="places-section section-wrap" id="places">
-    <div class="section-heading">
-      <span class="eyebrow">03 / EXPLORE HUE</span>
-
-      <h2>Những điểm đến <em>đáng nhớ</em></h2>
-
-      <p class="section-desc">
-        Khám phá địa danh, xem vị trí trên bản đồ
-        và tìm hiểu câu chuyện của từng nơi.
-      </p>
-    </div>
-
-    <div class="place-toolbar">
-
-      <label class="search-box" for="placeSearch">
-        <span aria-hidden="true">⌕</span>
-        <input
-          id="placeSearch"
-          type="search"
-          placeholder="Tìm địa danh, địa điểm..."
-        >
-      </label>
-
-      <div class="filter-list" id="categoryFilters">
-        <button class="filter-btn active" data-category="all">Tất cả</button>
-        <button class="filter-btn" data-category="heritage">Di sản</button>
-        <button class="filter-btn" data-category="school">Trường học</button>
-        <button class="filter-btn" data-category="food">Ẩm thực</button>
-        <button class="filter-btn" data-category="cafe">Cà phê</button>
-        <button class="filter-btn" data-category="walking">Dạo chơi</button>
-      </div>
-
-    </div>
-
-    <div class="explore-layout">
-
-      <div class="place-list" id="placeList">
-        <div class="loading-state">Đang tải địa điểm...</div>
-      </div>
-
-      <div class="map-panel">
-        <div id="hueMap" aria-label="Bản đồ khám phá Huế"></div>
-        <div class="map-label">
-          <span></span>
-          BẢN ĐỒ KHÁM PHÁ HUẾ
-        </div>
-      </div>
-
-    </div>
-
-    <article class="place-detail" id="placeDetail">
-      <div class="detail-placeholder">
-        <span class="eyebrow">HUE DISCOVERY</span>
-        <h3>Chọn một địa điểm để khám phá</h3>
-        <p>Thông tin, hình ảnh và vị trí sẽ xuất hiện tại đây.</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- PERFUME RIVER -->
-  <section class="river-section">
-    <div class="river-image"></div>
-    <div class="river-overlay"></div>
-
-    <div class="river-content">
-      <span class="eyebrow">04 / THE PERFUME RIVER</span>
-
-      <h2>Sông Hương</h2>
-
-      <p>
-        Dòng sông hiền hòa chảy qua lòng thành phố,
-        gắn liền với ký ức, thi ca và vẻ đẹp của Huế.
-      </p>
-
-      <a class="gold-button" href="#places">
-        Khám phá bên dòng Hương ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOD -->
-  <section class="food-section section-wrap" id="food">
-    <div class="section-heading">
-      <span class="eyebrow">05 / HUE CUISINE</span>
-
-      <h2>Hương vị <em>cố đô</em></h2>
-
-      <p class="section-desc">
-        Ẩm thực Huế kết hợp sự tinh tế, đa dạng
-        và dấu ấn văn hóa địa phương.
-      </p>
-    </div>
-
-    <div class="food-grid">
-
-      <article class="food-card">
-        <img
-          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
-          alt="Ẩm thực Việt Nam"
-          loading="lazy"
-        >
-        <div>
-          <span>HƯƠNG VỊ TRUYỀN THỐNG</span>
-          <h3>Bún bò Huế</h3>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <img
-          src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85"
-          alt="Món ăn truyền thống"
-          loading="lazy"
-        >
-        <div>
-          <span>ẨM THỰC ĐƯỜNG PHỐ</span>
-          <h3>Bánh Huế</h3>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <img
-          src="https://images.unsplash.com/photo-1551024506-0edde702ad66?auto=format&fit=crop&w=900&q=85"
-          alt="Món tráng miệng"
-          loading="lazy"
-        >
-        <div>
-          <span>NÉT ĐẸP ẨM THỰC</span>
-          <h3>Chè cung đình</h3>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- TRAVEL -->
-  <section class="travel-section section-wrap" id="travel">
-    <div class="section-heading">
-      <span class="eyebrow">06 / VISIT HUE</span>
-
-      <h2>Hẹn gặp ở <em>Huế</em></h2>
-
-      <p class="section-desc">
-        Dành thời gian đi bộ, ngắm cảnh, khám phá di sản
-        và cảm nhận nhịp sống riêng của thành phố.
-      </p>
-    </div>
-
-    <div class="travel-banner">
-      <div>
-        <span class="eyebrow">A JOURNEY THROUGH TIME</span>
-        <h3>
-          Không chỉ là một chuyến đi.<br>
-          Đó là hành trình chạm vào ký ức.
-        </h3>
-      </div>
-
-      <a
-        class="gold-button"
-        href="https://www.google.com/maps/search/du+l%E1%BB%8Bch+Hu%E1%BA%BF/"
-        target="_blank"
-        rel="noopener"
-      >
-        Lên kế hoạch ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- WIKIMEDIA GALLERY -->
-  <section class="image-gallery section-wrap" id="gallery">
-    <div class="section-heading">
-      <span class="eyebrow">07 / VISUAL ARCHIVE</span>
-
-      <h2>Khung hình <em>Huế</em></h2>
-
-      <p class="section-desc">
-        Tìm kiếm hình ảnh địa điểm từ Wikimedia Commons.
-      </p>
-    </div>
-
-    <div class="gallery-search">
-      <input
-        id="gallerySearch"
-        type="search"
-        placeholder="Nhập tên địa điểm muốn tìm..."
-        aria-label="Tìm kiếm hình ảnh Huế"
-      >
-
-      <button class="gold-button" id="gallerySearchBtn">
-        Tìm ảnh ↗
-      </button>
-    </div>
-
-    <div class="gallery-grid" id="wikimediaGallery">
-      <div class="loading-state">
-        Chọn địa điểm hoặc tìm ảnh để bắt đầu.
-      </div>
-    </div>
-
-    <p class="gallery-credit" id="galleryCredit">
-      Hình ảnh được tìm kiếm từ Wikimedia Commons.
-      Vui lòng kiểm tra giấy phép và thông tin tác giả trước khi sử dụng lại.
-    </p>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-  <a class="brand footer-brand" href="#home">
-    <span class="brand-mark">H</span>
-    <span>
-      <strong>HUẾ</strong>
-      <small>THE IMPERIAL SOUL</small>
-    </span>
-  </a>
-
-  <p>
-    Một hành trình khám phá di sản,
-    văn hóa và đời sống Huế.
-  </p>
-
-  <span class="copyright">
-    © 2026 HUẾ — THE IMPERIAL SOUL
-  </span>
-</footer>
-
-<!-- STORY MODAL -->
-<div class="modal" id="storyModal" aria-hidden="true">
-  <div class="modal-backdrop" data-close-modal></div>
-
-  <div class="modal-content">
-    <button class="modal-close" data-close-modal aria-label="Đóng">×</button>
-
-    <span class="eyebrow">HUE STORY</span>
-
-    <h2 id="modalTitle">Tìm hiểu thêm</h2>
-
-    <div id="modalBody"></div>
-
-    <a
-      class="text-link"
-      id="wikiLink"
-      href="#"
-      target="_blank"
-      rel="noopener"
-    >
-      Đọc trên Wikipedia ↗
-    </a>
-  </div>
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">VIETNAM · IMPERIAL HERITAGE</div>
+<h1>Bản đồ di sản<em>The Imperial Soul of Huế</em></h1>
+<p>Khám phá cố đô qua dấu ấn lịch sử, công trình kiến trúc, trường học, hương vị đặc sản, quán cà phê và những tuyến phố đi bộ mang vẻ đẹp vượt thời gian.</p>
+
+<div class="hero-actions">
+<a href="#map-section" class="btn">KHÁM PHÁ BẢN ĐỒ →</a>
+<a href="../index.html" class="btn btn-outline">← TRANG CHỦ</a>
+</div>
+</div>
+</section>
+
+<main class="page-wrap" id="map-section">
+
+<div class="section-heading">
+<div>
+<div class="eyebrow">DISCOVER THE ANCIENT CAPITAL</div>
+<h2>Những tọa độ <span class="gold">của ký ức</span></h2>
+</div>
+<p>Chọn một địa điểm để xem thông tin.<br>Khám phá Huế theo cách của riêng bạn.</p>
 </div>
 
-<!-- IMAGE VIEWER -->
-<div class="image-viewer" id="imageViewer" aria-hidden="true">
-  <button id="viewerClose" aria-label="Đóng ảnh">×</button>
-  <img id="viewerImage" src="" alt="Ảnh xem lớn">
-  <p id="viewerCaption"></p>
+<div class="map-layout">
+
+<aside class="panel">
+<div class="panel-head">
+<h3>Khám phá Huế</h3>
+<p>DI SẢN · GIÁO DỤC · ẨM THỰC · CÀ PHÊ · PHỐ ĐI BỘ</p>
+</div>
+
+<div class="search-box">
+<span>⌕</span>
+<input id="searchInput" type="search" placeholder="Tìm địa danh, trường học, quán ăn...">
+</div>
+
+<div class="filter-row">
+<button class="filter-btn active" data-filter="all">Tất cả</button>
+<button class="filter-btn" data-filter="heritage">Di sản</button>
+<button class="filter-btn" data-filter="school">Trường học</button>
+<button class="filter-btn" data-filter="food">Ẩm thực</button>
+<button class="filter-btn" data-filter="cafe">Cà phê</button>
+<button class="filter-btn" data-filter="walking">Phố đi bộ</button>
+</div>
+
+<div class="place-list" id="placeList"></div>
+</aside>
+
+<section class="map-container">
+<div class="map-label">✦ BẢN ĐỒ KHÁM PHÁ HUẾ</div>
+<div id="map"></div>
+
+<div class="map-controls">
+<button id="resetMap">⌖ Toàn cảnh Huế</button>
+<button id="zoomToSelected">✦ Đến địa điểm</button>
+</div>
+</section>
+
+<aside class="panel detail-panel">
+<div class="detail-image">
+<img id="detailImage" src="https://cdn.upanhlaylink.com/i/wa6mv1nc.jpeg" alt="Đại Nội Huế">
+</div>
+
+<div class="detail-content">
+<div class="detail-tag" id="detailCategory">DI SẢN HOÀNG CUNG</div>
+<h3 id="detailName">Đại Nội Huế</h3>
+<h4 id="detailSubtitle">Trái tim của cố đô</h4>
+<p id="detailDescription"></p>
+
+<div class="detail-actions">
+<a href="#" id="googleMaps" target="_blank" rel="noopener" class="primary">MỞ GOOGLE MAPS ↗</a>
+<a href="#" id="moreInfo">TÌM HIỂU THÊM</a>
+<a href="#" id="viewImage" target="_blank" rel="noopener">XEM ẢNH ↗</a>
+</div>
+
+<div class="detail-meta">
+<div>Vị trí: <span id="detailLocation">Thành phố Huế</span></div>
+<div>Chủ đề: <span id="detailTheme">Di sản văn hóa</span></div>
+<div>Trải nghiệm: <span id="detailExperience">Lịch sử · Kiến trúc</span></div>
+</div>
+</div>
+</aside>
+
+</div>
+
+<div class="legend">
+<span><i></i> Di tích lịch sử</span>
+<span>🎓 Trường học</span>
+<span>🍜 Ẩm thực</span>
+<span>☕ Cà phê</span>
+<span>🚶 Phố đi bộ</span>
+<span>✦ Bấm marker để khám phá</span>
+</div>
+
+<section class="place-gallery" id="placeGallery">
+<div class="gallery-heading">
+<div>
+<div class="gallery-label">VISUAL JOURNEY · HUẾ</div>
+<h2 id="galleryTitle">Đại Nội Huế <span class="gold">qua hình ảnh</span></h2>
+</div>
+<p id="galleryDescription">Hình ảnh về địa điểm đang được chọn trên bản đồ.</p>
+</div>
+
+<div class="gallery-grid" id="galleryGrid">
+<div class="gallery-loading">Đang tải hình ảnh địa điểm...</div>
+</div>
+
+<div class="gallery-status" id="galleryStatus">Thư viện ảnh sẽ tự thay đổi khi bạn chọn một địa điểm khác.</div>
+</section>
+
+<section class="info-grid" id="destinations">
+
+<article class="info-card" id="history">
+<div class="icon">♜</div>
+<h3>Lịch sử <span class="gold">ngàn năm</span></h3>
+<p>Huế lưu giữ dấu ấn kinh đô triều Nguyễn cùng hệ thống thành quách, cung điện, lăng tẩm và những câu chuyện lịch sử đặc sắc.</p>
+<a class="deep-link" href="https://www.google.com/search?q=L%E1%BB%8Bch+s%E1%BB%AD+Hu%E1%BA%BF+qua+c%C3%A1c+tri%E1%BB%81u+%C4%91%E1%BA%A1i+kinh+%C4%91%C3%B4+tri%E1%BB%81u+Nguy%E1%BB%85n" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+<article class="info-card" id="culture">
+<div class="icon">✺</div>
+<h3>Văn hóa <span class="gold">cố đô</span></h3>
+<p>Nhã nhạc cung đình, áo dài, lễ hội truyền thống và những giá trị văn hóa được gìn giữ qua nhiều thế hệ.</p>
+<a class="deep-link" href="https://www.google.com/search?q=V%C4%83n+h%C3%B3a+c%E1%BB%91+%C4%91%C3%B4+Hu%E1%BA%BF+Nhã+nhạc+%C3%A1o+d%C3%A0i+l%E1%BB%85+h%E1%BB%99i+di+s%E1%BA%A3n" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+<article class="info-card" id="nature">
+<div class="icon">♧</div>
+<h3>Thiên nhiên <span class="gold">thơ mộng</span></h3>
+<p>Sông Hương, núi Ngự, những khu vườn xanh và nhịp sống yên bình tạo nên một Huế dịu dàng, sâu lắng.</p>
+<a class="deep-link" href="https://www.google.com/search?q=Thi%C3%AAn+nhi%C3%AAn+Hu%E1%BA%BF+S%C3%B4ng+H%C6%B0%C6%A1ng+n%C3%BAi+Ng%E1%BB%B1+c%E1%BA%A3nh+quan" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+</section>
+
+<section class="info-grid" id="travel">
+
+<article class="info-card">
+<div class="icon">♨</div>
+<h3>Ẩm thực <span class="gold">xứ Huế</span></h3>
+<p>Khám phá bún bò Huế, bánh bèo, bánh nậm, bánh lọc, cơm hến và tinh hoa ẩm thực cung đình cùng những món ăn dân gian.</p>
+<a class="deep-link" href="https://www.google.com/search?q=%E1%BA%A8m+th%E1%BB%B1c+Hu%E1%BA%BF+l%E1%BB%8Bch+s%E1%BB%AD+m%C3%B3n+%C4%83n+truy%E1%BB%81n+th%E1%BB%91ng+b%C3%BAn+b%C3%B2+c%C6%A1m+h%E1%BA%BFn+b%C3%A1nh+Hu%E1%BA%BF" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+<article class="info-card">
+<div class="icon">⌖</div>
+<h3>Hành trình <span class="gold">khám phá</span></h3>
+<p>Chọn các điểm đến trên bản đồ, mở vị trí Google Maps và tự lên kế hoạch tham quan những địa danh yêu thích.</p>
+<a class="deep-link" href="https://www.google.com/search?q=Du+l%E1%BB%8Bch+Hu%E1%BA%BF+kinh+nghi%E1%BB%87m+l%E1%BB%8Bch+tr%C3%ACnh+tham+quan+di+s%E1%BA%A3n+%C4%91%E1%BA%B7c+s%E1%BA%A3n" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+<article class="info-card">
+<div class="icon">✧</div>
+<h3>Vẻ đẹp <span class="gold">vĩnh cửu</span></h3>
+<p>Huế không chỉ là một điểm đến, mà còn là hành trình chạm vào ký ức, nghệ thuật và tâm hồn Việt Nam.</p>
+<a class="deep-link" href="https://www.google.com/search?q=Hu%E1%BA%BF+di+s%E1%BA%A3n+v%C4%83n+h%C3%B3a+th%E1%BA%BF+gi%E1%BB%9Bi+UNESCO+gi%C3%A1+tr%E1%BB%8B+b%E1%BA%A3n+s%E1%BA%AFc" target="_blank" rel="noopener noreferrer">KHÁM PHÁ CHUYÊN SÂU <span>↗</span></a>
+</article>
+
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-quote">“Huế — nơi vẻ đẹp của quá khứ vẫn sống trong hiện tại.”</div>
+<div class="footer-bottom">
+<span>© 2026 HUẾ — VIỆT NAM</span>
+<span>Designed by Nguyen Le Thanh Loc</span>
+<a href="../index.html">← BACK TO HOME</a>
+</div>
+</footer>
+
+<div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+<article class="story-box">
+<div class="story-cover">
+<img id="storyImage" src="" alt="">
+<button class="story-close" id="storyClose" aria-label="Đóng cửa sổ">×</button>
+</div>
+
+<div class="story-body">
+<div class="story-eyebrow" id="storyCategory"></div>
+<h2 id="storyTitle"></h2>
+<div class="story-subtitle" id="storySubtitle"></div>
+
+<div class="wikimedia-status loading" id="wikimediaStatus">
+<span class="status-dot"></span>
+<span id="wikimediaStatusText">Đang tìm thông tin trên Wikipedia...</span>
+</div>
+
+<h3 class="wiki-heading" id="wikiIntroHeading">Giới thiệu</h3>
+<div class="wikimedia-extract" id="wikimediaExtract">
+<p>Đang tải nội dung...</p>
+</div>
+
+<h3 id="storyHistoryHeading">Câu chuyện & giới thiệu</h3>
+<p id="storyHistory"></p>
+
+<h3 id="storyArchitectureHeading">Không gian & nét đặc trưng</h3>
+<p id="storyArchitecture"></p>
+
+<h3 id="storyExperienceHeading">Trải nghiệm khám phá</h3>
+<p id="storyExperience"></p>
+
+<div class="story-tip" id="storyTip"></div>
+
+<a href="#" id="storyGoogleMaps" target="_blank" rel="noopener" class="story-map-link">KHÁM PHÁ ĐỊA ĐIỂM ↗</a>
+
+<a href="#" id="storyWebsite" target="_blank" rel="noopener" class="story-map-link" style="display:none">WEBSITE CHÍNH THỨC ↗</a>
+
+<div class="story-source" id="storySource"></div>
+</div>
+</article>
+</div>
+
+<div class="photo-viewer" id="photoViewer">
+<button id="photoViewerClose" aria-label="Đóng ảnh">×</button>
+<img id="photoViewerImage" src="" alt="Ảnh địa điểm Huế">
+<div class="viewer-caption" id="viewerCaption"></div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="./script.js"></script>
+<script src="./hue.js"></script>
 
 </body>
 </html>
