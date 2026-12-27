@@ -1,8 +1,10 @@
+
 "use strict";
 
 /* =========================================
    STORIES COMMUNITY - GITHUB PAGES
-   Local browser storage only
+   LOCAL BROWSER STORAGE
+   No Firebase / No Backend
 ========================================= */
 
 const DB_NAME = "nglethlocStoriesDB";
@@ -11,18 +13,29 @@ const STORE_NAME = "stories";
 
 const ACCOUNT_KEY = "nglethlocLocalAccounts";
 const SESSION_KEY = "nglethlocStorySession";
+const UPDATE_KEY = "nglethlocStoriesUpdate";
 
 const STORY_LIFETIME = 24 * 60 * 60 * 1000;
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
-let db;
+/* =========================================
+   STATE
+========================================= */
+
+let db = null;
 let currentAccount = null;
 let stories = [];
+
 let selectedFile = null;
 let previewURL = null;
 
 let viewerStories = [];
 let viewerIndex = 0;
+let viewerURL = null;
+
+let cardURLs = [];
+let loadingStories = false;
+let publishInProgress = false;
 
 /* =========================================
    ELEMENTS
@@ -54,7 +67,6 @@ const viewerContent = $("viewerContent");
 
 const viewerOwner = $("viewerOwner");
 const viewerCaption = $("viewerCaption");
-
 const viewerProgress = $("viewerProgress");
 
 /* =========================================
@@ -64,10 +76,14 @@ const viewerProgress = $("viewerProgress");
 function toast(message) {
     const el = $("toast");
 
+    if (!el) return;
+
     el.textContent = message;
     el.classList.add("show");
 
-    setTimeout(() => {
+    clearTimeout(el._toastTimer);
+
+    el._toastTimer = setTimeout(() => {
         el.classList.remove("show");
     }, 2500);
 }
@@ -92,9 +108,11 @@ function formatTime(timestamp) {
 
 function getAccounts() {
     try {
-        return JSON.parse(
+        const accounts = JSON.parse(
             localStorage.getItem(ACCOUNT_KEY) || "[]"
         );
+
+        return Array.isArray(accounts) ? accounts : [];
     } catch {
         return [];
     }
@@ -107,7 +125,20 @@ function saveAccounts(accounts) {
     );
 }
 
+function createID() {
+    if (crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
 async function hashPassword(password) {
+    if (!crypto.subtle) {
+        throw new Error("Crypto API không khả dụng.");
+    }
+
     const data = new TextEncoder().encode(password);
 
     const hash = await crypto.subtle.digest(
@@ -118,6 +149,34 @@ async function hashPassword(password) {
     return Array.from(new Uint8Array(hash))
         .map(byte => byte.toString(16).padStart(2, "0"))
         .join("");
+}
+
+function revokeURL(url) {
+    if (url) {
+        URL.revokeObjectURL(url);
+    }
+}
+
+function clearCardURLs() {
+    cardURLs.forEach(revokeURL);
+    cardURLs = [];
+}
+
+function createMediaURL(blob) {
+    const url = URL.createObjectURL(blob);
+
+    cardURLs.push(url);
+
+    return url;
+}
+
+function isStoryValid(story) {
+    return story &&
+        story.id &&
+        story.userId &&
+        story.media &&
+        story.createdAt &&
+        story.expiresAt;
 }
 
 /* =========================================
@@ -145,21 +204,49 @@ function openDatabase() {
                     "createdAt",
                     { unique: false }
                 );
+
+                store.createIndex(
+                    "userId",
+                    "userId",
+                    { unique: false }
+                );
+
+                store.createIndex(
+                    "expiresAt",
+                    "expiresAt",
+                    { unique: false }
+                );
             }
         };
 
         request.onsuccess = () => {
-            resolve(request.result);
+            db = request.result;
+
+            db.onversionchange = () => {
+                db.close();
+                db = null;
+            };
+
+            resolve(db);
         };
 
         request.onerror = () => {
             reject(request.error);
+        };
+
+        request.onblocked = () => {
+            console.warn("IndexedDB đang bị chặn.");
         };
     });
 }
 
 function getAllStories() {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa mở."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readonly"
@@ -181,6 +268,11 @@ function getAllStories() {
 
 function saveStory(story) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa mở."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readwrite"
@@ -190,9 +282,15 @@ function saveStory(story) {
             .objectStore(STORE_NAME)
             .put(story);
 
-        transaction.oncomplete = resolve;
+        transaction.oncomplete = () => {
+            resolve();
+        };
 
         transaction.onerror = () => {
+            reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
             reject(transaction.error);
         };
     });
@@ -200,6 +298,11 @@ function saveStory(story) {
 
 function deleteStory(id) {
     return new Promise((resolve, reject) => {
+        if (!db) {
+            reject(new Error("Database chưa mở."));
+            return;
+        }
+
         const transaction = db.transaction(
             STORE_NAME,
             "readwrite"
@@ -209,12 +312,57 @@ function deleteStory(id) {
             .objectStore(STORE_NAME)
             .delete(id);
 
-        transaction.oncomplete = resolve;
+        transaction.oncomplete = () => {
+            resolve();
+        };
 
         transaction.onerror = () => {
             reject(transaction.error);
         };
+
+        transaction.onabort = () => {
+            reject(transaction.error);
+        };
     });
+}
+
+/* =========================================
+   CROSS-TAB UPDATE
+========================================= */
+
+function notifyStoriesChanged() {
+    try {
+        localStorage.setItem(
+            UPDATE_KEY,
+            Date.now().toString()
+        );
+    } catch (error) {
+        console.warn(error);
+    }
+}
+
+window.addEventListener("storage", event => {
+    if (
+        event.key === ACCOUNT_KEY ||
+        event.key === SESSION_KEY
+    ) {
+        loadSession();
+        updateAccountButton();
+        renderStories();
+    }
+
+    if (event.key === UPDATE_KEY) {
+        refreshStories();
+    }
+});
+
+async function refreshStories() {
+    try {
+        await loadStories();
+        renderStories();
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 /* =========================================
@@ -234,9 +382,15 @@ function loadSession() {
     currentAccount = accounts.find(
         account => account.id === session
     ) || null;
+
+    if (!currentAccount) {
+        localStorage.removeItem(SESSION_KEY);
+    }
 }
 
 function updateAccountButton() {
+    if (!accountButton) return;
+
     if (currentAccount) {
         accountButton.textContent =
             currentAccount.username + " · Đăng xuất";
@@ -304,6 +458,8 @@ registerForm.addEventListener("submit", async event => {
     const email = registerForm.email.value.trim().toLowerCase();
     const password = registerForm.password.value;
 
+    authMessage.textContent = "";
+
     if (username.length < 3) {
         authMessage.textContent =
             "Tên tài khoản cần tối thiểu 3 ký tự.";
@@ -333,7 +489,7 @@ registerForm.addEventListener("submit", async event => {
         const passwordHash = await hashPassword(password);
 
         const account = {
-            id: crypto.randomUUID(),
+            id: createID(),
             username,
             email,
             passwordHash,
@@ -359,7 +515,9 @@ registerForm.addEventListener("submit", async event => {
         registerForm.reset();
 
         toast("Đăng ký thành công");
-    } catch {
+    } catch (error) {
+        console.error(error);
+
         authMessage.textContent =
             "Không thể tạo tài khoản trên trình duyệt này.";
     }
@@ -371,6 +529,8 @@ registerForm.addEventListener("submit", async event => {
 
 loginForm.addEventListener("submit", async event => {
     event.preventDefault();
+
+    authMessage.textContent = "";
 
     const email = loginForm.email.value.trim().toLowerCase();
     const password = loginForm.password.value;
@@ -387,29 +547,36 @@ loginForm.addEventListener("submit", async event => {
         return;
     }
 
-    const passwordHash = await hashPassword(password);
+    try {
+        const passwordHash = await hashPassword(password);
 
-    if (account.passwordHash !== passwordHash) {
+        if (account.passwordHash !== passwordHash) {
+            authMessage.textContent =
+                "Email hoặc mật khẩu không chính xác.";
+            return;
+        }
+
+        localStorage.setItem(
+            SESSION_KEY,
+            account.id
+        );
+
+        currentAccount = account;
+
+        updateAccountButton();
+        renderStories();
+
+        authModal.classList.add("hidden");
+
+        loginForm.reset();
+
+        toast("Đăng nhập thành công");
+    } catch (error) {
+        console.error(error);
+
         authMessage.textContent =
-            "Email hoặc mật khẩu không chính xác.";
-        return;
+            "Không thể đăng nhập trên trình duyệt này.";
     }
-
-    localStorage.setItem(
-        SESSION_KEY,
-        account.id
-    );
-
-    currentAccount = account;
-
-    updateAccountButton();
-    renderStories();
-
-    authModal.classList.add("hidden");
-
-    loginForm.reset();
-
-    toast("Đăng nhập thành công");
 });
 
 /* =========================================
@@ -419,7 +586,9 @@ loginForm.addEventListener("submit", async event => {
 $("openUpload").addEventListener("click", () => {
     if (!currentAccount) {
         authModal.classList.remove("hidden");
+
         toast("Đăng nhập để đăng Story");
+
         return;
     }
 
@@ -434,21 +603,20 @@ function closeUpload() {
     selectedFile = null;
 
     storyFile.value = "";
-
     storyCaption.value = "";
 
     previewBox.innerHTML = "";
-
     previewBox.classList.add("hidden");
 
     publishStory.disabled = true;
+    publishStory.textContent = "Đăng Story";
 
     uploadStatus.textContent = "";
 
-    if (previewURL) {
-        URL.revokeObjectURL(previewURL);
-        previewURL = null;
-    }
+    publishInProgress = false;
+
+    revokeURL(previewURL);
+    previewURL = null;
 }
 
 /* =========================================
@@ -463,13 +631,12 @@ storyFile.addEventListener("change", () => {
     publishStory.disabled = true;
 
     previewBox.innerHTML = "";
-
     previewBox.classList.add("hidden");
 
-    if (previewURL) {
-        URL.revokeObjectURL(previewURL);
-        previewURL = null;
-    }
+    revokeURL(previewURL);
+    previewURL = null;
+
+    uploadStatus.textContent = "";
 
     if (!file) return;
 
@@ -519,8 +686,6 @@ storyFile.addEventListener("change", () => {
     previewBox.classList.remove("hidden");
 
     publishStory.disabled = false;
-
-    uploadStatus.textContent = "";
 });
 
 /* =========================================
@@ -528,18 +693,25 @@ storyFile.addEventListener("change", () => {
 ========================================= */
 
 publishStory.addEventListener("click", async () => {
+    if (publishInProgress) return;
+
     if (!currentAccount || !selectedFile) {
         toast("Bạn cần đăng nhập và chọn file.");
         return;
     }
 
-    publishStory.disabled = true;
+    publishInProgress = true;
 
+    publishStory.disabled = true;
     publishStory.textContent = "Đang đăng...";
 
+    uploadStatus.textContent = "";
+
     try {
+        const now = Date.now();
+
         const story = {
-            id: crypto.randomUUID(),
+            id: createID(),
             userId: currentAccount.id,
             username: currentAccount.username,
             media: selectedFile,
@@ -547,8 +719,8 @@ publishStory.addEventListener("click", async () => {
                 ? "video"
                 : "image",
             caption: storyCaption.value.trim(),
-            createdAt: Date.now(),
-            expiresAt: Date.now() + STORY_LIFETIME
+            createdAt: now,
+            expiresAt: now + STORY_LIFETIME
         };
 
         await saveStory(story);
@@ -559,6 +731,8 @@ publishStory.addEventListener("click", async () => {
 
         closeUpload();
 
+        notifyStoriesChanged();
+
         toast("Đăng Story thành công");
     } catch (error) {
         console.error(error);
@@ -566,9 +740,11 @@ publishStory.addEventListener("click", async () => {
         uploadStatus.textContent =
             "Không thể lưu Story. Bộ nhớ trình duyệt có thể đã đầy.";
     } finally {
-        publishStory.disabled = !selectedFile;
+        publishInProgress = false;
 
         publishStory.textContent = "Đăng Story";
+
+        publishStory.disabled = !selectedFile;
     }
 });
 
@@ -582,15 +758,19 @@ async function loadStories() {
     const now = Date.now();
 
     stories = allStories.filter(
-        story => story.expiresAt > now
+        story => isStoryValid(story) &&
+        story.expiresAt > now
     );
 
     const expired = allStories.filter(
-        story => story.expiresAt <= now
+        story => !isStoryValid(story) ||
+        story.expiresAt <= now
     );
 
     for (const story of expired) {
-        await deleteStory(story.id);
+        if (story && story.id) {
+            await deleteStory(story.id);
+        }
     }
 
     stories.sort(
@@ -611,7 +791,7 @@ function createStoryCard(story) {
         story.mediaType === "video" ? "video" : "img"
     );
 
-    media.src = URL.createObjectURL(story.media);
+    media.src = createMediaURL(story.media);
 
     if (story.mediaType === "video") {
         media.muted = true;
@@ -622,13 +802,11 @@ function createStoryCard(story) {
     const user = document.createElement("div");
 
     user.className = "story-user";
-
     user.textContent = story.username;
 
     const time = document.createElement("div");
 
     time.className = "story-time";
-
     time.textContent = formatTime(story.createdAt);
 
     user.appendChild(time);
@@ -648,8 +826,9 @@ function createStoryCard(story) {
 ========================================= */
 
 function renderStories() {
-    storyList.innerHTML = "";
+    clearCardURLs();
 
+    storyList.innerHTML = "";
     myStories.innerHTML = "";
 
     $("storyCount").textContent =
@@ -688,7 +867,6 @@ function renderStories() {
             const deleteButton = document.createElement("button");
 
             deleteButton.textContent = "Xóa Story";
-
             deleteButton.className = "primary-button";
 
             deleteButton.style.position = "absolute";
@@ -701,15 +879,29 @@ function renderStories() {
             deleteButton.addEventListener("click", async event => {
                 event.stopPropagation();
 
+                if (!currentAccount ||
+                    story.userId !== currentAccount.id) {
+                    toast("Bạn không có quyền xóa Story này.");
+                    return;
+                }
+
                 if (!confirm("Xóa Story này?")) return;
 
-                await deleteStory(story.id);
+                try {
+                    await deleteStory(story.id);
 
-                await loadStories();
+                    await loadStories();
 
-                renderStories();
+                    renderStories();
 
-                toast("Đã xóa Story");
+                    notifyStoriesChanged();
+
+                    toast("Đã xóa Story");
+                } catch (error) {
+                    console.error(error);
+
+                    toast("Không thể xóa Story.");
+                }
             });
 
             card.appendChild(deleteButton);
@@ -721,14 +913,20 @@ function renderStories() {
 
 /* =========================================
    STORY VIEWER
+   ALL ACCOUNTS - CHRONOLOGICAL
 ========================================= */
 
-function openStory(story) {
-    viewerStories = stories.filter(
-        item => item.userId === story.userId
-    );
+function clearViewerMedia() {
+    if (viewerContent) {
+        viewerContent.innerHTML = "";
+    }
 
-    viewerStories.sort(
+    revokeURL(viewerURL);
+    viewerURL = null;
+}
+
+function openStory(story) {
+    viewerStories = [...stories].sort(
         (a, b) => a.createdAt - b.createdAt
     );
 
@@ -744,17 +942,22 @@ function openStory(story) {
 }
 
 function showViewerStory() {
+    clearViewerMedia();
+
     const story = viewerStories[viewerIndex];
 
-    if (!story) return;
+    if (!story) {
+        closeViewer();
+        return;
+    }
 
-    viewerContent.innerHTML = "";
+    viewerURL = URL.createObjectURL(story.media);
 
     const media = document.createElement(
         story.mediaType === "video" ? "video" : "img"
     );
 
-    media.src = URL.createObjectURL(story.media);
+    media.src = viewerURL;
 
     if (story.mediaType === "video") {
         media.controls = true;
@@ -766,33 +969,78 @@ function showViewerStory() {
 
     viewerOwner.textContent = story.username;
 
-    viewerCaption.textContent = story.caption;
+    viewerCaption.textContent = story.caption || "";
 
     viewerProgress.textContent =
         (viewerIndex + 1) + " / " + viewerStories.length;
 }
 
-$("nextStory").addEventListener("click", () => {
+function nextViewerStory() {
     if (viewerIndex < viewerStories.length - 1) {
         viewerIndex++;
         showViewerStory();
     } else {
-        storyViewer.classList.add("hidden");
+        closeViewer();
     }
-});
+}
 
-$("previousStory").addEventListener("click", () => {
+function previousViewerStory() {
     if (viewerIndex > 0) {
         viewerIndex--;
         showViewerStory();
     }
-});
+}
 
-$("closeViewer").addEventListener("click", () => {
+function closeViewer() {
     storyViewer.classList.add("hidden");
 
-    viewerContent.innerHTML = "";
+    clearViewerMedia();
+
+    viewerStories = [];
+    viewerIndex = 0;
+}
+
+$("nextStory").addEventListener("click", nextViewerStory);
+
+$("previousStory").addEventListener("click", previousViewerStory);
+
+$("closeViewer").addEventListener("click", closeViewer);
+
+/* =========================================
+   KEYBOARD VIEWER CONTROLS
+========================================= */
+
+document.addEventListener("keydown", event => {
+    if (storyViewer.classList.contains("hidden")) return;
+
+    if (event.key === "ArrowRight") {
+        nextViewerStory();
+    }
+
+    if (event.key === "ArrowLeft") {
+        previousViewerStory();
+    }
+
+    if (event.key === "Escape") {
+        closeViewer();
+    }
 });
+
+/* =========================================
+   AUTO EXPIRATION CHECK
+========================================= */
+
+setInterval(async () => {
+    if (!db || loadingStories) return;
+
+    try {
+        await loadStories();
+
+        renderStories();
+    } catch (error) {
+        console.error(error);
+    }
+}, 60 * 1000);
 
 /* =========================================
    INIT
