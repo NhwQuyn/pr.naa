@@ -1,4 +1,11 @@
 
+/* =========================================
+   HUE — THE IMPERIAL SOUL
+   hue.css
+========================================= */
+
+/* ROOT */
+
 :root {
   --bg: #100b19;
   --bg-soft: #171020;
@@ -27,9 +34,7 @@
   --transition: .3s ease;
 }
 
-/* =========================
-   RESET
-========================= */
+/* RESET */
 
 * {
   box-sizing: border-box;
@@ -58,7 +63,7 @@ body {
   font-size: 14px;
   line-height: 1.8;
 
-  overflow-x: clip;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -115,9 +120,7 @@ section {
   margin-inline: auto;
 }
 
-/* =========================
-   SCROLLBAR
-========================= */
+/* SCROLLBAR */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -137,9 +140,7 @@ section {
   background: var(--gold-dark);
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .site-header {
   height: var(--header-height);
@@ -155,6 +156,7 @@ section {
   padding: 0 6%;
 
   background: rgba(16, 11, 25, .94);
+
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
@@ -248,7 +250,7 @@ section {
   width: 100%;
 }
 
-/* Mobile menu button */
+/* MOBILE MENU BUTTON */
 
 .menu-toggle {
   display: none;
@@ -262,12 +264,6 @@ section {
 
   border: 1px solid var(--line);
   background: transparent;
-
-  transition: var(--transition);
-}
-
-.menu-toggle:hover {
-  border-color: var(--gold);
 }
 
 .menu-toggle span {
@@ -284,9 +280,23 @@ section {
   transition: var(--transition);
 }
 
-/* =========================
-   HERO
-========================= */
+.menu-toggle:hover {
+  border-color: var(--gold);
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* HERO */
 
 .hero {
   min-height: 660px;
@@ -456,9 +466,7 @@ h2 em {
   letter-spacing: 2px;
 }
 
-/* =========================
-   SECTION
-========================= */
+/* SECTION */
 
 .section-wrap {
   width: min(var(--width), 88%);
@@ -500,9 +508,7 @@ h2 em {
   background: var(--gold);
 }
 
-/* =========================
-   INTRO
-========================= */
+/* INTRO */
 
 .intro-grid {
   display: grid;
@@ -612,9 +618,7 @@ h2 em {
   margin-left: 10px;
 }
 
-/* =========================
-   STORIES
-========================= */
+/* STORIES */
 
 .story-section {
   border-top: 1px solid var(--line);
@@ -622,7 +626,7 @@ h2 em {
 
 .story-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -650,7 +654,6 @@ h2 em {
 .story-card:hover {
   transform: translateY(-5px);
   border-color: var(--gold);
-
   background: var(--panel);
 }
 
@@ -676,9 +679,7 @@ h2 em {
   font-size: 12px;
 }
 
-/* =========================
-   PLACES / EXPLORER
-========================= */
+/* PLACES */
 
 .places-section {
   border-top: 1px solid var(--line);
@@ -755,9 +756,7 @@ h2 em {
   border-color: var(--gold);
 }
 
-/* =========================
-   MAP LAYOUT
-========================= */
+/* MAP LAYOUT */
 
 .explore-layout {
   display: grid;
@@ -838,7 +837,7 @@ h2 em {
   letter-spacing: 1px;
 }
 
-/* Map */
+/* MAP */
 
 .map-panel {
   position: relative;
@@ -894,9 +893,7 @@ h2 em {
   border-radius: 50%;
 }
 
-/* =========================
-   PLACE DETAILS
-========================= */
+/* PLACE DETAILS */
 
 .place-detail {
   margin-top: 35px;
@@ -1001,9 +998,7 @@ h2 em {
   background: var(--gold);
 }
 
-/* =========================
-   RIVER SECTION
-========================= */
+/* RIVER */
 
 .river-section {
   min-height: 500px;
@@ -1075,9 +1070,7 @@ h2 em {
   color: #ddd3df;
 }
 
-/* =========================
-   FOOD
-========================= */
+/* FOOD */
 
 .food-grid {
   display: grid;
@@ -1142,9 +1135,7 @@ h2 em {
   line-height: 1.4;
 }
 
-/* =========================
-   TRAVEL BANNER
-========================= */
+/* TRAVEL */
 
 .travel-banner {
   padding: 50px;
@@ -1175,9 +1166,7 @@ h2 em {
   line-height: 1.6;
 }
 
-/* =========================
-   WIKIMEDIA GALLERY
-========================= */
+/* WIKIMEDIA GALLERY */
 
 .gallery-search {
   display: flex;
@@ -1265,7 +1254,7 @@ h2 em {
   font-size: 10px;
 }
 
-/* Loading */
+/* LOADING */
 
 .loading-state {
   padding: 25px;
@@ -1274,9 +1263,7 @@ h2 em {
   text-align: center;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 .site-footer {
   padding: 60px 6%;
@@ -1309,9 +1296,7 @@ h2 em {
   letter-spacing: 2px;
 }
 
-/* =========================
-   STORY MODAL
-========================= */
+/* STORY MODAL */
 
 .modal,
 .image-viewer {
@@ -1416,9 +1401,7 @@ h2 em {
   color: white;
 }
 
-/* =========================
-   IMAGE VIEWER
-========================= */
+/* IMAGE VIEWER */
 
 .image-viewer {
   flex-direction: column;
@@ -1460,9 +1443,7 @@ h2 em {
   font-size: 40px;
 }
 
-/* =========================
-   LEAFLET MAP THEME
-========================= */
+/* LEAFLET MAP THEME */
 
 .leaflet-container {
   font-family: var(--sans);
@@ -1518,9 +1499,7 @@ h2 em {
   color: var(--gold-light) !important;
 }
 
-/* =========================
-   RESPONSIVE: TABLET
-========================= */
+/* TABLET */
 
 @media (max-width: 1100px) {
   .site-header {
@@ -1552,9 +1531,7 @@ h2 em {
   }
 }
 
-/* =========================
-   RESPONSIVE: MOBILE
-========================= */
+/* MOBILE */
 
 @media (max-width: 700px) {
   :root {
@@ -1844,9 +1821,7 @@ h2 em {
   }
 }
 
-/* =========================
-   RESPONSIVE: SMALL MOBILE
-========================= */
+/* SMALL MOBILE */
 
 @media (max-width: 420px) {
   .brand strong {
@@ -1910,9 +1885,7 @@ h2 em {
   }
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *,
