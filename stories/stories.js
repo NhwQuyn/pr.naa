@@ -1,17 +1,19 @@
-
 "use strict";
 
 /* =========================================
    UPSTORY PREMIUM 7.0
    IndexedDB Local Stories
-   24 Hours Expiration
+   Image: 30 seconds
+   Video: play until ended
+   Story expiration: 24 hours
 ========================================= */
 
 const DB_NAME = "UpStoryPremium60";
 const STORE_NAME = "stories";
+
 const STORY_LIFETIME = 24 * 60 * 60 * 1000;
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
-const VIEW_DURATION = 6000;
+const IMAGE_DURATION = 30 * 1000;
 
 let db = null;
 let stories = [];
@@ -237,8 +239,17 @@ function formatRemaining(ms) {
 
     const hours = Math.floor(ms / 3600000);
     const minutes = Math.floor((ms % 3600000) / 60000);
+    const seconds = Math.floor((ms % 60000) / 1000);
 
-    return hours + " giờ " + minutes + " phút còn lại";
+    if (hours > 0) {
+        return hours + " giờ " + minutes + " phút còn lại";
+    }
+
+    if (minutes > 0) {
+        return minutes + " phút " + seconds + " giây còn lại";
+    }
+
+    return seconds + " giây còn lại";
 }
 
 /* UPLOAD */
@@ -363,20 +374,43 @@ function showCurrentStory() {
     const media = storyMedia(story);
     const type = storyType(story);
 
-    $("viewerImage").style.display = "none";
-    $("viewerVideo").style.display = "none";
+    const img = $("viewerImage");
+    const video = $("viewerVideo");
 
-    $("viewerVideo").pause();
-    $("viewerVideo").removeAttribute("src");
+    img.style.display = "none";
+
+    video.pause();
+    video.onended = null;
+    video.onerror = null;
+    video.removeAttribute("src");
+    video.load();
 
     if (type === "video") {
-        $("viewerVideo").src = media;
-        $("viewerVideo").style.display = "block";
-        $("viewerVideo").muted = true;
-        $("viewerVideo").play().catch(() => {});
+        video.src = media;
+        video.style.display = "block";
+        video.muted = true;
+        video.currentTime = 0;
+
+        // VIDEO: CHỈ CHUYỂN STORY KHI VIDEO PHÁT HẾT
+        video.onended = () => {
+            if (!paused) {
+                nextStory();
+            }
+        };
+
+        video.onerror = () => {
+            console.error("Không thể phát video Story.");
+        };
+
+        video.play().catch(error => {
+            console.warn("Video cần tương tác để phát:", error);
+        });
+
     } else {
-        $("viewerImage").src = media;
-        $("viewerImage").style.display = "block";
+        video.style.display = "none";
+
+        img.src = media;
+        img.style.display = "block";
     }
 
     $("viewerCaption").textContent = storyCaption(story);
@@ -389,46 +423,96 @@ function showCurrentStory() {
     startProgress();
 }
 
+/* PROGRESS */
+
 function startProgress() {
+    clearTimeout(viewerTimer);
+    clearInterval(progressTimer);
+
     viewerStart = Date.now();
 
-    viewerTimer = setTimeout(() => {
-        nextStory();
-    }, VIEW_DURATION - elapsed);
+    const story = stories[currentIndex];
 
+    if (!story) return;
+
+    const type = storyType(story);
+
+    // ẢNH: TỰ CHUYỂN SAU 30 GIÂY
+    if (type === "image") {
+        viewerTimer = setTimeout(() => {
+            if (!paused) nextStory();
+        }, IMAGE_DURATION - elapsed);
+    }
+
+    // VIDEO: KHÔNG CÓ TIMER NGẮT VIDEO
+    // Chỉ cập nhật thanh tiến trình
     progressTimer = setInterval(() => {
         if (paused) return;
 
-        const currentElapsed =
-            elapsed + Date.now() - viewerStart;
+        let percent = 0;
 
-        const percent =
-            Math.min(100, currentElapsed / VIEW_DURATION * 100);
+        if (type === "image") {
+            const currentElapsed =
+                elapsed + Date.now() - viewerStart;
+
+            percent = Math.min(
+                100,
+                currentElapsed / IMAGE_DURATION * 100
+            );
+
+        } else {
+            const video = $("viewerVideo");
+
+            if (video.duration && Number.isFinite(video.duration)) {
+                percent = Math.min(
+                    100,
+                    video.currentTime / video.duration * 100
+                );
+            }
+        }
 
         $("progressFill").style.width = percent + "%";
+
     }, 50);
 }
 
+/* PAUSE */
+
 function togglePause() {
+    const story = stories[currentIndex];
+
+    if (!story) return;
+
     paused = !paused;
 
+    const video = $("viewerVideo");
+
     if (paused) {
-        elapsed += Date.now() - viewerStart;
+        if (storyType(story) === "image") {
+            elapsed += Date.now() - viewerStart;
+        }
 
         clearTimeout(viewerTimer);
         clearInterval(progressTimer);
 
-        $("viewerVideo").pause();
+        video.pause();
 
         $("pauseBtn").textContent = "▶";
+
     } else {
-        $("viewerVideo").play().catch(() => {});
+        if (storyType(story) === "video") {
+            video.play().catch(error => {
+                console.warn("Không thể tiếp tục phát video:", error);
+            });
+        }
 
         $("pauseBtn").textContent = "Ⅱ";
 
         startProgress();
     }
 }
+
+/* NEXT STORY */
 
 function nextStory() {
     clearTimeout(viewerTimer);
@@ -447,6 +531,8 @@ function nextStory() {
     showCurrentStory();
 }
 
+/* PREVIOUS STORY */
+
 function previousStory() {
     clearTimeout(viewerTimer);
     clearInterval(progressTimer);
@@ -459,14 +545,21 @@ function previousStory() {
     showCurrentStory();
 }
 
+/* CLOSE VIEWER */
+
 function closeViewer() {
     clearTimeout(viewerTimer);
     clearInterval(progressTimer);
 
     $("viewer").classList.remove("show");
 
-    $("viewerVideo").pause();
-    $("viewerVideo").removeAttribute("src");
+    const video = $("viewerVideo");
+
+    video.pause();
+    video.onended = null;
+    video.onerror = null;
+    video.removeAttribute("src");
+    video.load();
 }
 
 /* DELETE */
