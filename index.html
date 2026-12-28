@@ -608,6 +608,190 @@ Let's talk for great ideas! Feel free to connect with me.
 </a>
 
 
+/* =========================================
+   UPSTORY - 24H STORY STATUS
+========================================= */
+
+(() => {
+    "use strict";
+
+    const launcher = document.getElementById("storyLauncher");
+    const ring = document.getElementById("storyLauncherRing");
+    const avatar = document.getElementById("storyLauncherAvatar");
+
+    if (!launcher || !ring || !avatar) return;
+
+    const DB_NAME = "nglethlocStoriesDB";
+    const STORE_NAME = "stories";
+    const STORY_LIFETIME = 24 * 60 * 60 * 1000;
+
+    // Đồng bộ avatar với Index
+    const heroAvatar = document.querySelector(".hero-avatar");
+
+    if (heroAvatar && heroAvatar.src) {
+        avatar.src = heroAvatar.src;
+    }
+
+    function getStoryTime(story) {
+        if (story.expiresAt) {
+            const expires = new Date(story.expiresAt).getTime();
+
+            if (Number.isFinite(expires)) {
+                return {
+                    created: expires - STORY_LIFETIME,
+                    expires
+                };
+            }
+        }
+
+        const fields = [
+            "createdAt",
+            "timestamp",
+            "uploadedAt",
+            "time",
+            "date"
+        ];
+
+        for (const field of fields) {
+            if (story[field] == null) continue;
+
+            const value = story[field];
+
+            let created;
+
+            if (typeof value === "number") {
+                created = value;
+            } else if (/^\d+$/.test(String(value))) {
+                created = Number(value);
+            } else {
+                created = new Date(value).getTime();
+            }
+
+            // Unix timestamp tính bằng giây
+            if (created > 0 && created < 1e12) {
+                created *= 1000;
+            }
+
+            if (Number.isFinite(created) && created > 0) {
+                return {
+                    created,
+                    expires: created + STORY_LIFETIME
+                };
+            }
+        }
+
+        return null;
+    }
+
+    function isValidStory(story) {
+        if (!story || typeof story !== "object") {
+            return false;
+        }
+
+        // Không hiện Story đã bị đánh dấu xóa
+        if (story.deleted === true || story.isDeleted === true) {
+            return false;
+        }
+
+        const time = getStoryTime(story);
+
+        if (!time) return false;
+
+        const now = Date.now();
+
+        return time.created <= now && time.expires > now;
+    }
+
+    function updateStatus(stories) {
+        const activeStories = stories.filter(isValidStory);
+
+        launcher.classList.toggle(
+            "has-story",
+            activeStories.length > 0
+        );
+
+        launcher.classList.remove("story-viewed");
+
+        ring.setAttribute(
+            "aria-label",
+            activeStories.length
+                ? "Có Story mới"
+                : "Chưa có Story"
+        );
+    }
+
+    function readStoriesDB() {
+        return new Promise((resolve) => {
+            if (!("indexedDB" in window)) {
+                resolve([]);
+                return;
+            }
+
+            const request = indexedDB.open(DB_NAME);
+
+            request.onerror = () => resolve([]);
+
+            request.onsuccess = () => {
+                const db = request.result;
+
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.close();
+                    resolve([]);
+                    return;
+                }
+
+                try {
+                    const tx = db.transaction(
+                        STORE_NAME,
+                        "readonly"
+                    );
+
+                    const requestAll = tx
+                        .objectStore(STORE_NAME)
+                        .getAll();
+
+                    requestAll.onsuccess = () => {
+                        resolve(requestAll.result || []);
+                        db.close();
+                    };
+
+                    requestAll.onerror = () => {
+                        db.close();
+                        resolve([]);
+                    };
+
+                } catch (error) {
+                    db.close();
+                    resolve([]);
+                }
+            };
+        });
+    }
+
+    async function refreshStories() {
+        const stories = await readStoriesDB();
+
+        updateStatus(stories);
+    }
+
+    // Kiểm tra khi mở Index
+    refreshStories();
+
+    // Kiểm tra lại khi quay về tab
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            refreshStories();
+        }
+    });
+
+    // Đồng bộ khi Story được cập nhật ở tab khác
+    window.addEventListener("focus", refreshStories);
+
+    // Tự kiểm tra định kỳ
+    setInterval(refreshStories, 60 * 1000);
+
+})();
+
 
 </body>
 </html>
