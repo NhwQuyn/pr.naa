@@ -146,27 +146,15 @@ Let's Connect <i class="fa-solid fa-arrow-right"></i>
 Hello, I'm
 </div>
 
+
 <div class="hero-identity">
 
-    <a href="stories/stories.html"
-       class="hero-story-link"
-       aria-label="Mở Story">
-
-        <span class="hero-story-ring" id="heroStoryRing">
-
-            <img
-                src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg"
-                alt="Nguyen Le Thanh Loc"
-                class="hero-avatar"
-                loading="eager"
-            >
-
-        </span>
-
-    </a>
-
-</div>
-
+<img
+src="https://cdn.upanhlaylink.com/i/sooqdfiN.jpeg"
+alt="Nguyen Le Thanh Loc"
+class="hero-avatar"
+loading="eager"
+>
 
 <div class="hero-name-block">
 
@@ -588,110 +576,5 @@ Let's talk for great ideas! Feel free to connect with me.
 
 </a>
 
-
-
-
-
-<script>
-"use strict";
-
-const STORY_DB_NAME = "UpStoryPremium60";
-const STORY_STORE_NAME = "stories";
-const STORY_LIFETIME = 24 * 60 * 60 * 1000;
-
-const storyAvatarRing = document.querySelector(
-    "#indexStoryAvatar .story-avatar-ring"
-);
-
-function openStoryDatabase() {
-    return new Promise((resolve, reject) => {
-        const request = indexedDB.open(STORY_DB_NAME, 1);
-
-        request.onupgradeneeded = () => {
-            const database = request.result;
-
-            if (!database.objectStoreNames.contains(STORY_STORE_NAME)) {
-                database.createObjectStore(STORY_STORE_NAME, {
-                    keyPath: "id",
-                    autoIncrement: true
-                });
-            }
-        };
-
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    });
-}
-
-function getStoryTimestamp(story) {
-    const value =
-        story.createdAt ??
-        story.timestamp ??
-        story.created ??
-        story.time ??
-        story.date;
-
-    if (typeof value === "number") {
-        return value;
-    }
-
-    if (typeof value === "string") {
-        const parsed = Date.parse(value);
-
-        if (!Number.isNaN(parsed)) {
-            return parsed;
-        }
-    }
-
-    return 0;
-}
-
-async function updateIndexStoryAvatar() {
-    if (!storyAvatarRing) return;
-
-    try {
-        const db = await openStoryDatabase();
-
-        if (!db.objectStoreNames.contains(STORY_STORE_NAME)) {
-            storyAvatarRing.classList.remove("has-story");
-            db.close();
-            return;
-        }
-
-        const stories = await new Promise((resolve, reject) => {
-            const request = db
-                .transaction(STORY_STORE_NAME, "readonly")
-                .objectStore(STORY_STORE_NAME)
-                .getAll();
-
-            request.onsuccess = () => resolve(request.result || []);
-            request.onerror = () => reject(request.error);
-        });
-
-        db.close();
-
-        const now = Date.now();
-
-        const activeStory = stories.some(story => {
-            const created = getStoryTimestamp(story);
-
-            return created > 0 &&
-                now - created < STORY_LIFETIME;
-        });
-
-        storyAvatarRing.classList.toggle(
-            "has-story",
-            activeStory
-        );
-
-    } catch (error) {
-        console.error("Index Story Sync:", error);
-    }
-}
-
-updateIndexStoryAvatar();
-
-setInterval(updateIndexStoryAvatar, 5000);
-</script>
 </body>
 </html>
