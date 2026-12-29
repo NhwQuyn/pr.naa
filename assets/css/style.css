@@ -2206,3 +2206,53 @@ input:focus-visible {
 important;
     }
 }
+
+/* LIFE HUB PLUS BUTTON FIX */
+
+.floating-life-hub {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 25px !important;
+    z-index: 9999999 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.life-hub-toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+
+    position: relative !important;
+    z-index: 9999999 !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid rgba(255,255,255,.25) !important;
+    border-radius: 20px !important;
+
+    background: linear-gradient(135deg,#a36bff,#632bd1) !important;
+
+    color: #ffffff !important;
+    font-size: 36px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    transform-origin: center !important;
+
+    box-shadow: 0 0 25px rgba(139,92,246,.55) !important;
+}
+
+.life-hub-toggle.active {
+    transform: rotate(45deg) !important;
+}
