@@ -2551,48 +2551,47 @@ input:focus-visible {
 }
 
 /* =========================================
-   LIFE HUB — FORCE MENU OPEN FIX
+   LIFE HUB — MENU VISIBILITY FIX
 ========================================= */
 
 #lifeHub {
-    position: fixed !important;
-    right: 20px !important;
-    bottom: 25px !important;
-    z-index: 999999 !important;
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 999999;
 }
 
 #lifeHubMenu {
-    position: absolute !important;
-    right: 0 !important;
-    bottom: 75px !important;
+    position: absolute;
+    right: 0;
+    bottom: 75px;
 
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
 
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-    transform: translateY(15px) !important;
-    transition: opacity .25s ease,
-                transform .25s ease,
-                visibility .25s ease !important;
+    transform: translateY(15px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s ease;
 }
 
-#lifeHub.is-open #lifeHubMenu,
-#lifeHubMenu.is-open {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) !important;
+#lifeHub.is-open #lifeHubMenu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 #lifeHubMenu .lhub-item {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    position: relative !important;
+    flex-shrink: 0;
+    opacity: 1;
+    visibility: visible;
 }
