@@ -1099,47 +1099,96 @@ sections.forEach(section=>{
 });
 
 
+/* =========================================
+   FLOATING LIFE HUB
+   LOCATION + TIME
+========================================= */
 
 (function () {
-    function initLifeHub() {
-        const widget = document.querySelector(".floating-life-hub");
-        const toggle = document.getElementById("lifeHubToggle");
-        const menu = document.getElementById("lifeHubMenu");
 
-        if (!widget || !toggle || !menu) {
-            console.warn("Life Hub: Không tìm thấy phần tử HTML.");
-            return;
+    "use strict";
+
+    const toggle = document.getElementById("lifeHubToggle");
+    const menu = document.getElementById("lifeHubMenu");
+    const mainIcon = document.getElementById("lifeHubMainIcon");
+
+    if (!toggle || !menu || !mainIcon) {
+        return;
+    }
+
+    function openLifeHub() {
+
+        menu.classList.add("active");
+        toggle.classList.add("active");
+
+        toggle.setAttribute("aria-expanded", "true");
+        menu.setAttribute("aria-hidden", "false");
+
+        mainIcon.classList.remove("fa-plus");
+        mainIcon.classList.add("fa-xmark");
+
+        toggle.setAttribute("aria-label", "Close Life Hub");
+
+    }
+
+    function closeLifeHub() {
+
+        menu.classList.remove("active");
+        toggle.classList.remove("active");
+
+        toggle.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-hidden", "true");
+
+        mainIcon.classList.remove("fa-xmark");
+        mainIcon.classList.add("fa-plus");
+
+        toggle.setAttribute("aria-label", "Open Life Hub");
+
+    }
+
+    function toggleLifeHub() {
+
+        const isOpen = menu.classList.contains("active");
+
+        if (isOpen) {
+            closeLifeHub();
+        } else {
+            openLifeHub();
         }
 
-        // Tránh đăng ký sự kiện nhiều lần
-        if (toggle.dataset.lifeHubReady === "true") return;
-        toggle.dataset.lifeHubReady = "true";
-
-        toggle.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const open = widget.classList.toggle("open");
-
-            menu.classList.toggle("active", open);
-            toggle.classList.toggle("active", open);
-
-            toggle.setAttribute("aria-expanded", String(open));
-        });
-
-        document.addEventListener("click", function (e) {
-            if (!widget.contains(e.target)) {
-                widget.classList.remove("open");
-                menu.classList.remove("active");
-                toggle.classList.remove("active");
-                toggle.setAttribute("aria-expanded", "false");
-            }
-        });
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initLifeHub);
-    } else {
-        initLifeHub();
-    }
+    /* MAIN BUTTON */
+
+    toggle.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        toggleLifeHub();
+
+    });
+
+    /* CLICK OUTSIDE */
+
+    document.addEventListener("click", function (event) {
+
+        if (!menu.contains(event.target) &&
+            !toggle.contains(event.target)) {
+
+            closeLifeHub();
+
+        }
+
+    });
+
+    /* ESC KEY */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeLifeHub();
+        }
+
+    });
+
 })();
