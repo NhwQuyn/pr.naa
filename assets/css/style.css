@@ -2203,10 +2203,9 @@ input:focus-visible {
 }
 
 /* =========================================
-   LIFE HUB — FINAL ICON FIX
+   LIFE HUB — REAL FINAL
 ========================================= */
 
-#lhub-container,
 #lifeHub {
     position: fixed;
     right: 22px;
@@ -2217,71 +2216,52 @@ input:focus-visible {
     flex-direction: column;
     align-items: center;
 
-    padding: 0;
     margin: 0;
-
-    font-family: inherit;
+    padding: 0;
 }
 
-/* MAIN BUTTON */
+/* BUTTON */
 .lhub-toggle {
     position: relative;
+    order: 2;
 
     width: 58px;
     height: 58px;
 
-    display: flex !important;
+    display: flex;
     align-items: center;
     justify-content: center;
 
     padding: 0;
-    margin: 0;
-
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255,255,255,.15);
     border-radius: 50%;
 
-    background: linear-gradient(
-        135deg,
-        #8647ff,
-        #27baff
-    );
-
-    color: #ffffff;
-    cursor: pointer;
+    background: linear-gradient(135deg, #8647ff, #27baff);
+    color: #fff;
 
     box-shadow:
-        0 0 20px rgba(134, 71, 255, .4),
-        0 0 35px rgba(39, 186, 255, .15);
+        0 0 20px rgba(134,71,255,.4),
+        0 0 35px rgba(39,186,255,.15);
 
-    transition:
-        box-shadow .3s ease,
-        transform .3s ease;
-
+    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .lhub-plus {
     display: block;
-
     font-family: Arial, sans-serif;
     font-size: 34px;
     font-weight: 300;
     line-height: 1;
+    color: #fff;
 
-    color: #ffffff;
-
-    transform: rotate(0deg);
     transition: transform .35s ease;
 }
 
-.lhub-toggle.is-open .lhub-plus {
+#lifeHub.is-open .lhub-plus {
     transform: rotate(45deg);
-}
-
-.lhub-toggle:hover {
-    box-shadow:
-        0 0 25px rgba(134, 71, 255, .6),
-        0 0 40px rgba(39, 186, 255, .25);
 }
 
 .lhub-toggle:active {
@@ -2291,11 +2271,12 @@ input:focus-visible {
 /* MENU */
 .lhub-menu {
     position: absolute;
-
     right: 5px;
     bottom: 72px;
 
-    display: flex !important;
+    order: 1;
+
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 15px;
@@ -2312,83 +2293,58 @@ input:focus-visible {
         visibility .3s ease;
 }
 
-/* MỞ THEO ID */
-#lifeHub.is-open .lhub-menu,
-.lhub-menu.is-open {
-    opacity: 1 !important;
-    visibility: visible !important;
+#lifeHub.is-open .lhub-menu {
+    opacity: 1;
+    visibility: visible;
     pointer-events: auto;
 
-    transform: translateY(0) scale(1) !important;
+    transform: translateY(0) scale(1);
 }
 
-/* ICON ITEM */
+/* ITEM */
 .lhub-item {
     position: relative;
 
     width: 48px;
     height: 48px;
 
-    display: flex !important;
+    display: flex;
     align-items: center;
     justify-content: center;
 
     flex-shrink: 0;
 
     border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
 
-    color: #ffffff;
+    color: #fff;
     font-size: 19px;
     text-decoration: none;
 
-    border: 1px solid rgba(255, 255, 255, .15);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
 
-    opacity: 1 !important;
-    visibility: visible !important;
-
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease;
-
-    -webkit-tap-highlight-color: transparent;
+    transition: transform .25s ease;
 }
 
-/* ICON BÊN TRONG */
 .lhub-item i {
-    display: block !important;
-
-    font-size: 19px !important;
-    color: #ffffff !important;
-
+    display: block;
+    font-size: 19px;
+    color: #fff;
     line-height: 1;
 }
 
-/* HUẾ */
 .lhub-location {
-    background: linear-gradient(
-        135deg,
-        #8647ff,
-        #6240d9
-    );
-
-    box-shadow: 0 0 20px rgba(134, 71, 255, .3);
+    background: linear-gradient(135deg, #8647ff, #6240d9);
+    box-shadow: 0 0 20px rgba(134,71,255,.3);
 }
 
-/* TIME */
 .lhub-time {
-    background: linear-gradient(
-        135deg,
-        #27baff,
-        #0878d1
-    );
-
-    box-shadow: 0 0 20px rgba(39, 186, 255, .25);
+    background: linear-gradient(135deg, #27baff, #0878d1);
+    box-shadow: 0 0 20px rgba(39,186,255,.25);
 }
 
 .lhub-item:hover {
     transform: scale(1.12);
-    box-shadow: 0 0 25px rgba(255, 255, 255, .2);
 }
 
 /* TOOLTIP */
@@ -2397,27 +2353,24 @@ input:focus-visible {
     right: 60px;
 
     padding: 8px 12px;
-
     white-space: nowrap;
 
     border-radius: 8px;
     background: #15152b;
-    color: #ffffff;
+    color: #fff;
 
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
 
-    border: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+    border: 1px solid rgba(255,255,255,.08);
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 
     transform: translateX(8px);
-
     transition: .2s ease;
-    pointer-events: none;
 }
 
 .lhub-item:hover .lhub-tooltip {
@@ -2451,26 +2404,14 @@ input:focus-visible {
     .lhub-item {
         width: 46px;
         height: 46px;
-        font-size: 18px;
     }
 
     .lhub-item i {
-        font-size: 18px !important;
+        font-size: 18px;
     }
 
     .lhub-tooltip {
         right: 56px;
         font-size: 9px;
-    }
-}
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-    .lhub-toggle,
-    .lhub-plus,
-    .lhub-item,
-    .lhub-menu,
-    .lhub-tooltip {
-        transition: none;
     }
 }
