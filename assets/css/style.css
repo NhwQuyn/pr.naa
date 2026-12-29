@@ -2549,3 +2549,50 @@ input:focus-visible {
         animation: none;
     }
 }
+
+/* =========================================
+   LIFE HUB — FORCE MENU OPEN FIX
+========================================= */
+
+#lifeHub {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 25px !important;
+    z-index: 999999 !important;
+}
+
+#lifeHubMenu {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 75px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+
+    transform: translateY(15px) !important;
+    transition: opacity .25s ease,
+                transform .25s ease,
+                visibility .25s ease !important;
+}
+
+#lifeHub.is-open #lifeHubMenu,
+#lifeHubMenu.is-open {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+#lifeHubMenu .lhub-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    position: relative !important;
+}
