@@ -2202,118 +2202,185 @@ input:focus-visible {
     }
 }
 
-/* ========================================
-   FLOATING HUE LOCATION BUTTON
-======================================== */
 
-.floating-location {
-    position: fixed !important;
-    right: 20px !important;
-    bottom: 25px !important;
-    z-index: 2147483647 !important;
+/* FLOATING LIFE HUB */
 
-    width: 60px !important;
-    height: 60px !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    background: linear-gradient(135deg, #8647ff, #4922a5) !important;
-    color: #ffffff !important;
-
-    border: 1px solid #bd91ff !important;
-    border-radius: 50% !important;
-
-    font-size: 25px !important;
-    text-decoration: none !important;
-
-    box-shadow:
-        0 0 15px rgba(134, 71, 255, .7),
-        0 0 35px rgba(134, 71, 255, .35) !important;
-
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-
-    transition: .3s ease;
-}
-
-.floating-location i {
-    display: block !important;
-    color: #ffffff !important;
-}
-
-.floating-location .location-tooltip {
-    display: none !important;
-}
-
-.floating-location:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px #8647ff;
-}
-
-@media (max-width: 600px) {
-    .floating-location {
-        right: 18px !important;
-        bottom: 22px !important;
-        width: 54px !important;
-        height: 54px !important;
-        font-size: 22px !important;
-    }
-}
-
-/* FLOATING TIME */
-
-.floating-time {
+.floating-life-hub {
     position: fixed;
-    right: 25px;
-    bottom: 105px;
+    right: 22px;
+    bottom: 28px;
+    z-index: 99999;
 
-    width: 54px;
-    height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* PLUS */
+
+.life-hub-toggle {
+    width: 60px;
+    height: 60px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 21px;
+
+    background: linear-gradient(135deg,#a36bff,#632bd1);
+
+    color: #fff;
+    font-size: 34px;
+    font-weight: 300;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
-
-    color: #bd91ff;
-    background: rgba(25, 19, 48, .95);
-
-    border: 1px solid rgba(189, 145, 255, .55);
+    cursor: pointer;
 
     box-shadow:
-        0 0 15px rgba(134, 71, 255, .35),
-        inset 0 0 12px rgba(134, 71, 255, .12);
+        0 0 20px rgba(139,92,246,.5),
+        inset 0 1px 1px rgba(255,255,255,.3);
 
+    transition: .35s;
+}
+
+.life-hub-toggle.active {
+    transform: rotate(45deg);
+}
+
+/* MENU */
+
+.life-hub-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(20px) scale(.8);
+
+    transition: .35s ease;
+}
+
+.life-hub-menu.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+/* ICON BUTTONS */
+
+.life-hub-item {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+
+    background: rgba(20,16,40,.92);
+    backdrop-filter: blur(16px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    color: #b995ff;
     font-size: 21px;
 
     text-decoration: none;
 
-    z-index: 9999;
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
 
-    transition: .3s ease;
+    transition: .25s;
 }
 
-.floating-time:hover {
-    transform: translateY(-5px) rotate(8deg);
+.life-hub-item:hover {
+    transform: scale(1.1);
 
-    color: #ffffff;
+    color: #55dcff;
+    border-color: #985cff;
 
-    background: #8647ff;
-
-    box-shadow:
-        0 0 25px rgba(134, 71, 255, .65);
+    box-shadow: 0 0 22px rgba(139,92,246,.4);
 }
 
-@media (max-width: 768px) {
-    .floating-time {
-        right: 18px;
-        bottom: 95px;
+/* TOOLTIP */
 
-        width: 48px;
-        height: 48px;
+.life-hub-tooltip {
+    position: absolute;
+    right: 65px;
+
+    white-space: nowrap;
+
+    padding: 9px 12px;
+
+    border-radius: 10px;
+    border: 1px solid rgba(139,92,246,.3);
+
+    background: #151127;
+
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    opacity: 0;
+    transform: translateX(8px);
+
+    pointer-events: none;
+    transition: .25s;
+}
+
+.life-hub-item:hover .life-hub-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* LOCATION PULSE */
+
+.location-pulse {
+    position: absolute;
+    inset: -4px;
+
+    border: 1px solid rgba(139,92,246,.4);
+    border-radius: 21px;
+
+    animation: lifeHubPulse 2.5s infinite;
+    pointer-events: none;
+}
+
+@keyframes lifeHubPulse {
+    0% {
+        transform: scale(1);
+        opacity: .7;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+    .floating-life-hub {
+        right: 16px;
+        bottom: 22px;
+    }
+
+    .life-hub-toggle {
+        width: 56px;
+        height: 56px;
+    }
+
+    .life-hub-item {
+        width: 49px;
+        height: 49px;
     }
 }
