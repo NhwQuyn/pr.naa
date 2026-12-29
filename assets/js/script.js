@@ -1097,63 +1097,93 @@ const observer = new IntersectionObserver(entries=>{
 sections.forEach(section=>{
  observer.observe(section);
 });
-
-
 /* =========================================
-   LIFE HUB — FIX MENU NOT OPENING
+   LIFE HUB — DELEGATED CLICK CONTROLLER
+   GITHUB PAGES FIX
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+(() => {
+    "use strict";
 
-    const toggle = document.getElementById("lifeHubToggle");
-    const menu = document.getElementById("lifeHubMenu");
+    function initLifeHub() {
+        const hub = document.getElementById("lifeHub");
+        const toggle = document.getElementById("lifeHubToggle");
+        const menu = document.getElementById("lifeHubMenu");
 
-    if (!toggle || !menu) {
-        console.error("Life Hub elements missing!");
-        return;
+        if (!hub || !toggle || !menu) {
+            console.error("Life Hub: Missing HTML elements", {
+                hub,
+                toggle,
+                menu
+            });
+            return;
+        }
+
+        function openHub() {
+            hub.classList.add("is-open");
+            menu.classList.add("is-open");
+            toggle.classList.add("is-open");
+
+            toggle.setAttribute("aria-expanded", "true");
+            menu.setAttribute("aria-hidden", "false");
+
+            console.log("Life Hub OPEN");
+        }
+
+        function closeHub() {
+            hub.classList.remove("is-open");
+            menu.classList.remove("is-open");
+            toggle.classList.remove("is-open");
+
+            toggle.setAttribute("aria-expanded", "false");
+            menu.setAttribute("aria-hidden", "true");
+        }
+
+        function toggleHub() {
+            if (hub.classList.contains("is-open")) {
+                closeHub();
+            } else {
+                openHub();
+            }
+        }
+
+        // BẮT CLICK Ở CẤP DOCUMENT
+        document.addEventListener("click", function (event) {
+            const clickedToggle = event.target.closest("#lifeHubToggle");
+
+            if (clickedToggle) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                toggleHub();
+                return;
+            }
+
+            if (!hub.contains(event.target)) {
+                closeHub();
+            }
+        }, true);
+
+        // Đóng bằng phím ESC
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeHub();
+            }
+        });
+
+        // Nhấn icon con thì đóng menu
+        menu.querySelectorAll(".lhub-item").forEach(function (item) {
+            item.addEventListener("click", closeHub);
+        });
+
+        console.log("Life Hub controller loaded.");
     }
 
-    toggle.addEventListener("click", function (e) {
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        const opened = menu.classList.toggle("is-open");
-
-        toggle.classList.toggle("is-open", opened);
-
-        toggle.setAttribute("aria-expanded", opened ? "true" : "false");
-
-        menu.setAttribute("aria-hidden", opened ? "false" : "true");
-
-    });
-
-    document.addEventListener("click", function (e) {
-
-        if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-
-            menu.classList.remove("is-open");
-            toggle.classList.remove("is-open");
-
-            toggle.setAttribute("aria-expanded", "false");
-            menu.setAttribute("aria-hidden", "true");
-
-        }
-
-    });
-
-    document.addEventListener("keydown", function (e) {
-
-        if (e.key === "Escape") {
-
-            menu.classList.remove("is-open");
-            toggle.classList.remove("is-open");
-
-            toggle.setAttribute("aria-expanded", "false");
-            menu.setAttribute("aria-hidden", "true");
-
-        }
-
-    });
-
-});
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLifeHub, {
+            once: true
+        });
+    } else {
+        initLifeHub();
+    }
+})();
