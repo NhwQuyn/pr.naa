@@ -437,30 +437,39 @@ Let's talk for great ideas! Feel free to connect with me.
 </section>
 
 
-<!-- FOOTER -->
+<!-- FOOTER LED NEON -->
 <footer class="footer">
 
-    <!-- NL LOGO -->
-    <a href="#top" class="footer-logo">
-        <img
-            src="https://cdn.upanhlaylink.com/i/pE8MkEjG.png"
-            alt="NL Logo"
-        >
-    </a>
+    <div class="footer-run">
+        <span class="footer-content">
 
-    <!-- COPYRIGHT -->
-    <span>
-        © <strong id="year"></strong>
-        Nguyen Le Thanh Loc. All rights reserved.
-    </span>
+            © <strong id="year" class="footer-cyan"></strong>
 
-    <!-- DESIGN CREDIT -->
-    <span>
-        Designed with <strong class="footer-heart">♥</strong>
-        and creativity.
-    </span>
+            <strong class="footer-name-led">
+                Nguyen Le Thanh Loc
+            </strong>
+
+            <span>All rights reserved.</span>
+
+            <span class="footer-divider">•</span>
+
+            <span>Designed with</span>
+
+            <strong class="footer-heart">♥</strong>
+
+            <span class="footer-creativity">
+                and creativity.
+            </span>
+
+        </span>
+    </div>
 
 </footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
 
 </div>
 </main>
