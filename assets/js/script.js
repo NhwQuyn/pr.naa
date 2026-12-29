@@ -1099,28 +1099,47 @@ sections.forEach(section=>{
 });
 
 
-/* FLOATING LIFE HUB */
 
-const lifeHubToggle = document.getElementById("lifeHubToggle");
-const lifeHubMenu = document.getElementById("lifeHubMenu");
+(function () {
+    function initLifeHub() {
+        const widget = document.querySelector(".floating-life-hub");
+        const toggle = document.getElementById("lifeHubToggle");
+        const menu = document.getElementById("lifeHubMenu");
 
-lifeHubToggle.addEventListener("click", function () {
-    const opened = lifeHubMenu.classList.toggle("active");
+        if (!widget || !toggle || !menu) {
+            console.warn("Life Hub: Không tìm thấy phần tử HTML.");
+            return;
+        }
 
-    lifeHubToggle.classList.toggle("active", opened);
-    lifeHubToggle.setAttribute("aria-expanded", opened);
-});
+        // Tránh đăng ký sự kiện nhiều lần
+        if (toggle.dataset.lifeHubReady === "true") return;
+        toggle.dataset.lifeHubReady = "true";
 
-/* CLOSE WHEN CLICK OUTSIDE */
+        toggle.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
 
-document.addEventListener("click", function (event) {
-    const widget = document.querySelector(".floating-life-hub");
+            const open = widget.classList.toggle("open");
 
-    if (!widget.contains(event.target)) {
-        lifeHubMenu.classList.remove("active");
-        lifeHubToggle.classList.remove("active");
-        lifeHubToggle.setAttribute("aria-expanded", "false");
+            menu.classList.toggle("active", open);
+            toggle.classList.toggle("active", open);
+
+            toggle.setAttribute("aria-expanded", String(open));
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!widget.contains(e.target)) {
+                widget.classList.remove("open");
+                menu.classList.remove("active");
+                toggle.classList.remove("active");
+                toggle.setAttribute("aria-expanded", "false");
+            }
+        });
     }
-});
 
-
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLifeHub);
+    } else {
+        initLifeHub();
+    }
+})();
