@@ -2207,3 +2207,325 @@ important;
     }
 }
 
+
+/* =========================================
+   FLOATING LIFE HUB
+   LOCATION + TIME
+========================================= */
+
+.floating-life-hub {
+    position: fixed;
+    right: 22px;
+    bottom: 25px;
+    z-index: 99999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: inherit;
+}
+
+/* =========================================
+   MAIN PLUS BUTTON
+========================================= */
+
+.life-hub-toggle {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #8647ff,
+        #27baff
+    );
+
+    color: #ffffff;
+    font-size: 25px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(134,71,255,.35),
+        0 0 35px rgba(39,186,255,.12);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.life-hub-toggle:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 25px rgba(134,71,255,.55),
+        0 0 40px rgba(39,186,255,.25);
+}
+
+.life-hub-toggle:active {
+    transform: scale(.92);
+}
+
+/* PLUS ROTATION */
+
+.life-hub-toggle.active {
+    transform: rotate(45deg);
+}
+
+/* =========================================
+   MENU
+========================================= */
+
+.life-hub-menu {
+    position: absolute;
+    bottom: 72px;
+    right: 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px) scale(.85);
+
+    pointer-events: none;
+
+    transition:
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .3s ease;
+}
+
+/* OPEN MENU */
+
+.life-hub-menu.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0) scale(1);
+
+    pointer-events: auto;
+}
+
+/* =========================================
+   MENU ICONS
+========================================= */
+
+.life-hub-item {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 19px;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.3);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* LOCATION */
+
+.floating-location {
+    background: linear-gradient(
+        135deg,
+        #8647ff,
+        #6240d9
+    );
+
+    box-shadow:
+        0 0 20px rgba(134,71,255,.3);
+}
+
+/* TIME */
+
+.floating-time {
+    background: linear-gradient(
+        135deg,
+        #27baff,
+        #0878d1
+    );
+
+    box-shadow:
+        0 0 20px rgba(39,186,255,.25);
+}
+
+/* HOVER */
+
+.life-hub-item:hover {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,.2);
+}
+
+/* ACTIVE */
+
+.life-hub-item:active {
+    transform: scale(.92);
+}
+
+/* =========================================
+   TOOLTIP
+========================================= */
+
+.life-hub-tooltip {
+    position: absolute;
+
+    right: 60px;
+
+    padding: 8px 12px;
+
+    white-space: nowrap;
+
+    border-radius: 8px;
+
+    background: #15152b;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.25);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(8px);
+
+    transition: .25s ease;
+
+    pointer-events: none;
+}
+
+/* SHOW TOOLTIP */
+
+.life-hub-item:hover .life-hub-tooltip {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(0);
+}
+
+/* =========================================
+   LOCATION PULSE
+========================================= */
+
+.location-pulse {
+    position: absolute;
+
+    inset: -5px;
+
+    border: 1px solid #8647ff;
+
+    border-radius: 50%;
+
+    animation: locationPulse 2s infinite;
+
+    pointer-events: none;
+}
+
+@keyframes locationPulse {
+
+    0% {
+        transform: scale(.9);
+        opacity: .8;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .floating-life-hub {
+        right: 16px;
+        bottom: 20px;
+    }
+
+    .life-hub-toggle {
+        width: 54px;
+        height: 54px;
+        font-size: 23px;
+    }
+
+    .life-hub-menu {
+        bottom: 67px;
+        right: 3px;
+        gap: 13px;
+    }
+
+    .life-hub-item {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .life-hub-tooltip {
+        font-size: 9px;
+        right: 56px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .life-hub-toggle,
+    .life-hub-item,
+    .life-hub-menu,
+    .life-hub-tooltip {
+        transition: none;
+    }
+
+    .location-pulse {
+        animation: none;
+    }
+
+}
+
