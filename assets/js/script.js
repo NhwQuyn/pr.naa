@@ -1099,139 +1099,87 @@ sections.forEach(section=>{
 });
 
 
-
 /* =========================================
-   LIFE HUB CONTROLLER
+   LIFE HUB — STABLE CONTROLLER
    LOCATION + TIME
 ========================================= */
 
-(function () {
-
+(() => {
     "use strict";
 
     function initLifeHub() {
-
         const hub = document.getElementById("lifeHub");
-
         const toggle = document.getElementById("lifeHubToggle");
-
         const menu = document.getElementById("lifeHubMenu");
 
         if (!hub || !toggle || !menu) {
+            console.warn("Life Hub: HTML elements not found.");
             return;
         }
 
-        /* OPEN */
+        let isOpen = false;
 
         function openHub() {
+            isOpen = true;
 
+            hub.classList.add("is-open");
             menu.classList.add("is-open");
-
             toggle.classList.add("is-open");
 
-            toggle.setAttribute(
-                "aria-expanded",
-                "true"
-            );
-
-            menu.setAttribute(
-                "aria-hidden",
-                "false"
-            );
-
+            toggle.setAttribute("aria-expanded", "true");
+            menu.setAttribute("aria-hidden", "false");
         }
-
-        /* CLOSE */
 
         function closeHub() {
+            isOpen = false;
 
+            hub.classList.remove("is-open");
             menu.classList.remove("is-open");
-
             toggle.classList.remove("is-open");
 
-            toggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-            menu.setAttribute(
-                "aria-hidden",
-                "true"
-            );
-
+            toggle.setAttribute("aria-expanded", "false");
+            menu.setAttribute("aria-hidden", "true");
         }
 
-        /* TOGGLE */
-
-        toggle.addEventListener("click", function (event) {
-
+        function toggleHub(event) {
             event.preventDefault();
-
             event.stopPropagation();
 
-            if (menu.classList.contains("is-open")) {
-
+            if (isOpen) {
                 closeHub();
-
             } else {
-
                 openHub();
-
             }
+        }
 
-        });
+        toggle.addEventListener("click", toggleHub);
 
-        /* CLICK OUTSIDE */
-
-        document.addEventListener("click", function (event) {
-
+        document.addEventListener("click", event => {
             if (!hub.contains(event.target)) {
-
                 closeHub();
-
             }
-
         });
 
-        /* ESCAPE KEY */
-
-        document.addEventListener("keydown", function (event) {
-
+        document.addEventListener("keydown", event => {
             if (event.key === "Escape") {
-
                 closeHub();
-
             }
-
         });
 
-        /* CLICK MENU ITEM */
-
-        menu.querySelectorAll(".lhub-item").forEach(function (item) {
-
-            item.addEventListener("click", function () {
-
-                closeHub();
-
-            });
-
+        menu.querySelectorAll(".lhub-item").forEach(item => {
+            item.addEventListener("click", closeHub);
         });
 
+        console.log("Life Hub initialized successfully.");
     }
-
-    /* DOM READY */
 
     if (document.readyState === "loading") {
-
         document.addEventListener(
             "DOMContentLoaded",
-            initLifeHub
+            initLifeHub,
+            { once: true }
         );
-
     } else {
-
         initLifeHub();
-
     }
-
 })();
