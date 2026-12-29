@@ -550,24 +550,37 @@ Let's talk for great ideas! Feel free to connect with me.
 <script src="assets/js/script.js" defer></script>
 
 
-<!-- FLOATING LIFE HUB -->
 
-<div class="floating-life-hub">
+<!-- =========================================
+     FLOATING LIFE HUB
+========================================= -->
 
-    <!-- MAIN PLUS -->
-    <button class="life-hub-toggle"
-            id="lifeHubToggle"
-            aria-label="Open Life Hub">
-        +
+<div class="floating-life-hub" id="floatingLifeHub">
+
+    <!-- MAIN TOGGLE -->
+    <button
+        class="life-hub-toggle"
+        id="lifeHubToggle"
+        type="button"
+        aria-label="Open Life Hub"
+        aria-expanded="false"
+        aria-controls="lifeHubMenu">
+
+        <i class="fa-solid fa-plus" id="lifeHubMainIcon"></i>
+
     </button>
 
     <!-- MENU -->
-    <div class="life-hub-menu" id="lifeHubMenu">
+    <div
+        class="life-hub-menu"
+        id="lifeHubMenu"
+        aria-hidden="true">
 
         <!-- HUE LOCATION -->
-        <a href="hue/hue.html"
-           class="life-hub-item floating-location"
-           aria-label="Explore Hue Vietnam">
+        <a
+            href="hue/hue.html"
+            class="life-hub-item floating-location"
+            aria-label="Explore Hue Vietnam">
 
             <span class="location-pulse"></span>
 
@@ -576,23 +589,27 @@ Let's talk for great ideas! Feel free to connect with me.
             <span class="life-hub-tooltip">
                 EXPLORE HUẾ
             </span>
+
         </a>
 
         <!-- TIME -->
-        <a href="time/time.html"
-           class="life-hub-item floating-time"
-           title="Calendar & Birthday">
+        <a
+            href="time/time.html"
+            class="life-hub-item floating-time"
+            aria-label="Calendar and Birthday">
 
             <i class="fa-regular fa-clock"></i>
 
             <span class="life-hub-tooltip">
                 CALENDAR & BIRTHDAY
             </span>
+
         </a>
 
     </div>
 
 </div>
+
 
 </body>
 </html>
