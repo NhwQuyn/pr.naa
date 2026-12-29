@@ -1099,92 +1099,28 @@ sections.forEach(section=>{
 });
 
 
-/* ========================================
-   STATISTICS - CIRCULAR DAILY PROGRESS
-   +1% EVERY 24 HOURS
-   RESET AFTER 100%
-======================================== */
+/* FLOATING LIFE HUB */
 
-(() => {
-    const statistics = [
-        { id: "projects", initial: 95 },
-        { id: "skills", initial: 98 },
-        { id: "passion", initial: 100 }
-    ];
+const lifeHubToggle = document.getElementById("lifeHubToggle");
+const lifeHubMenu = document.getElementById("lifeHubMenu");
 
-    const DAY = 24 * 60 * 60 * 1000;
+lifeHubToggle.addEventListener("click", function () {
+    const opened = lifeHubMenu.classList.toggle("active");
 
-    function updateStatistics() {
-        const now = Date.now();
+    lifeHubToggle.classList.toggle("active", opened);
+    lifeHubToggle.setAttribute("aria-expanded", opened);
+});
 
-        statistics.forEach(item => {
-            const key = `portfolio_stat_${item.id}`;
+/* CLOSE WHEN CLICK OUTSIDE */
 
-            let data;
+document.addEventListener("click", function (event) {
+    const widget = document.querySelector(".floating-life-hub");
 
-            try {
-                data = JSON.parse(localStorage.getItem(key));
-            } catch {
-                data = null;
-            }
-
-            if (
-                !data ||
-                !Number.isInteger(data.value) ||
-                typeof data.lastUpdate !== "number"
-            ) {
-                data = {
-                    value: item.initial,
-                    lastUpdate: now
-                };
-            }
-
-            const elapsedDays = Math.max(
-                0,
-                Math.floor((now - data.lastUpdate) / DAY)
-            );
-
-            if (elapsedDays > 0) {
-                data.value =
-                    (data.value + elapsedDays) % 101;
-
-                data.lastUpdate += elapsedDays * DAY;
-            }
-
-            localStorage.setItem(
-                key,
-                JSON.stringify(data)
-            );
-
-            const valueElement = document.getElementById(
-                `stat-${item.id}`
-            );
-
-            const ringElement = document.getElementById(
-                `ring-${item.id}`
-            );
-
-            if (valueElement) {
-                valueElement.textContent =
-                    `${data.value}%`;
-            }
-
-            if (ringElement) {
-                ringElement.style.setProperty(
-                    "--value",
-                    `${data.value}%`
-                );
-            }
-        });
+    if (!widget.contains(event.target)) {
+        lifeHubMenu.classList.remove("active");
+        lifeHubToggle.classList.remove("active");
+        lifeHubToggle.setAttribute("aria-expanded", "false");
     }
+});
 
-    updateStatistics();
 
-    setInterval(updateStatistics, 60 * 1000);
-
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-            updateStatistics();
-        }
-    });
-})();
