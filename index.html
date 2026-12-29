@@ -549,32 +549,50 @@ Let's talk for great ideas! Feel free to connect with me.
 <!-- JAVASCRIPT -->
 <script src="assets/js/script.js" defer></script>
 
-<!-- ========================================
-     FLOATING HUE LOCATION
-======================================== -->
 
-<a href="hue/hue.html"
-   class="floating-location"
-   aria-label="Explore Hue Vietnam">
+<!-- FLOATING LIFE HUB -->
 
-    <span class="location-pulse"></span>
+<div class="floating-life-hub">
 
-    <i class="fa-solid fa-location-dot"></i>
+    <!-- MAIN PLUS -->
+    <button class="life-hub-toggle"
+            id="lifeHubToggle"
+            aria-label="Open Life Hub">
+        +
+    </button>
 
-    <span class="location-tooltip">
-        EXPLORE HUẾ
-    </span>
+    <!-- MENU -->
+    <div class="life-hub-menu" id="lifeHubMenu">
 
-</a>
-<!-- FLOATING TIME -->
+        <!-- HUE LOCATION -->
+        <a href="hue/hue.html"
+           class="life-hub-item floating-location"
+           aria-label="Explore Hue Vietnam">
 
-<a href="time/time.html"
-   class="floating-time"
-   title="Calendar & Birthday">
+            <span class="location-pulse"></span>
 
-    <i class="fa-regular fa-clock"></i>
+            <i class="fa-solid fa-location-dot"></i>
 
-</a>
+            <span class="life-hub-tooltip">
+                EXPLORE HUẾ
+            </span>
+        </a>
+
+        <!-- TIME -->
+        <a href="time/time.html"
+           class="life-hub-item floating-time"
+           title="Calendar & Birthday">
+
+            <i class="fa-regular fa-clock"></i>
+
+            <span class="life-hub-tooltip">
+                CALENDAR & BIRTHDAY
+            </span>
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>
