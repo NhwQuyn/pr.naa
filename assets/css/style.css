@@ -2415,18 +2415,3 @@ input:focus-visible {
         font-size: 9px;
     }
 }
-
-.footer{width:100%;overflow:hidden;background:#080713;border-block:1px solid #8647ff66;box-shadow:0 0 15px #8647ff22,inset 0 0 20px #27baff0a}
-.footer-run{overflow:hidden;white-space:nowrap;padding:18px 0}
-.footer-content{display:inline-flex;align-items:center;gap:12px;padding-left:100%;font:14px 'Inter',sans-serif;color:#bd91ff;text-shadow:0 0 5px #8647ff,0 0 15px #27baff;animation:footerMarquee 25s linear infinite,footerGlow 2s ease-in-out infinite alternate}
-.footer-name-led{font:italic 900 17px 'Space Grotesk',sans-serif;background:linear-gradient(90deg,#bd91ff,#8647ff,#27baff,#bd91ff);background-size:250% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px #8647ff);animation:footerGradient 4s linear infinite,footerNameGlow 2s ease-in-out infinite alternate}
-.footer-cyan,.footer-creativity{color:#27baff;text-shadow:0 0 5px #27baff,0 0 15px #008cff}
-.footer-divider{color:#27baff;text-shadow:0 0 8px #27baff,0 0 20px #27baff}
-.footer-heart{color:#ff4669;font-size:18px;text-shadow:0 0 10px #ff4669,0 0 25px #ff1744;animation:footerHeartGlow 1.5s ease-in-out infinite alternate}
-@keyframes footerMarquee{to{transform:translateX(-100%)}}
-@keyframes footerGradient{to{background-position:250% center}}
-@keyframes footerGlow{to{color:#fff;text-shadow:0 0 10px #8647ff,0 0 25px #27baff}}
-@keyframes footerNameGlow{to{filter:drop-shadow(0 0 8px #8647ff) drop-shadow(0 0 15px #27baff)}}
-@keyframes footerHeartGlow{to{text-shadow:0 0 25px #ff4669,0 0 40px #ff1744}}
-@media(max-width:600px){.footer-content{font-size:12px;gap:9px}.footer-name-led{font-size:15px}.footer-run{padding:15px 0}}
-@media(prefers-reduced-motion:reduce){.footer-content,.footer-name-led,.footer-heart{animation:none}}
