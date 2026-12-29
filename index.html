@@ -578,5 +578,40 @@ Let's talk for great ideas! Feel free to connect with me.
 
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const hub = document.getElementById("lifeHub");
+    const toggle = document.getElementById("lifeHubToggle");
+
+    if (!hub || !toggle) {
+        console.error("Life Hub thiếu ID!");
+        return;
+    }
+
+    toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const isOpen = hub.classList.toggle("is-open");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
+
+        console.log("Life Hub:", isOpen);
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!hub.contains(e.target)) {
+            hub.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+
+});
+</script>
+
 </body>
 </html>
