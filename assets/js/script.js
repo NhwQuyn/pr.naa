@@ -1099,8 +1099,9 @@ sections.forEach(section=>{
 });
 
 
+
 /* =========================================
-   FLOATING LIFE HUB
+   LIFE HUB CONTROLLER
    LOCATION + TIME
 ========================================= */
 
@@ -1108,87 +1109,129 @@ sections.forEach(section=>{
 
     "use strict";
 
-    const toggle = document.getElementById("lifeHubToggle");
-    const menu = document.getElementById("lifeHubMenu");
-    const mainIcon = document.getElementById("lifeHubMainIcon");
+    function initLifeHub() {
 
-    if (!toggle || !menu || !mainIcon) {
-        return;
-    }
+        const hub = document.getElementById("lifeHub");
 
-    function openLifeHub() {
+        const toggle = document.getElementById("lifeHubToggle");
 
-        menu.classList.add("active");
-        toggle.classList.add("active");
+        const menu = document.getElementById("lifeHubMenu");
 
-        toggle.setAttribute("aria-expanded", "true");
-        menu.setAttribute("aria-hidden", "false");
-
-        mainIcon.classList.remove("fa-plus");
-        mainIcon.classList.add("fa-xmark");
-
-        toggle.setAttribute("aria-label", "Close Life Hub");
-
-    }
-
-    function closeLifeHub() {
-
-        menu.classList.remove("active");
-        toggle.classList.remove("active");
-
-        toggle.setAttribute("aria-expanded", "false");
-        menu.setAttribute("aria-hidden", "true");
-
-        mainIcon.classList.remove("fa-xmark");
-        mainIcon.classList.add("fa-plus");
-
-        toggle.setAttribute("aria-label", "Open Life Hub");
-
-    }
-
-    function toggleLifeHub() {
-
-        const isOpen = menu.classList.contains("active");
-
-        if (isOpen) {
-            closeLifeHub();
-        } else {
-            openLifeHub();
+        if (!hub || !toggle || !menu) {
+            return;
         }
 
-    }
+        /* OPEN */
 
-    /* MAIN BUTTON */
+        function openHub() {
 
-    toggle.addEventListener("click", function (event) {
+            menu.classList.add("is-open");
 
-        event.stopPropagation();
+            toggle.classList.add("is-open");
 
-        toggleLifeHub();
+            toggle.setAttribute(
+                "aria-expanded",
+                "true"
+            );
 
-    });
-
-    /* CLICK OUTSIDE */
-
-    document.addEventListener("click", function (event) {
-
-        if (!menu.contains(event.target) &&
-            !toggle.contains(event.target)) {
-
-            closeLifeHub();
+            menu.setAttribute(
+                "aria-hidden",
+                "false"
+            );
 
         }
 
-    });
+        /* CLOSE */
 
-    /* ESC KEY */
+        function closeHub() {
 
-    document.addEventListener("keydown", function (event) {
+            menu.classList.remove("is-open");
 
-        if (event.key === "Escape") {
-            closeLifeHub();
+            toggle.classList.remove("is-open");
+
+            toggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menu.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
         }
 
-    });
+        /* TOGGLE */
+
+        toggle.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+            if (menu.classList.contains("is-open")) {
+
+                closeHub();
+
+            } else {
+
+                openHub();
+
+            }
+
+        });
+
+        /* CLICK OUTSIDE */
+
+        document.addEventListener("click", function (event) {
+
+            if (!hub.contains(event.target)) {
+
+                closeHub();
+
+            }
+
+        });
+
+        /* ESCAPE KEY */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeHub();
+
+            }
+
+        });
+
+        /* CLICK MENU ITEM */
+
+        menu.querySelectorAll(".lhub-item").forEach(function (item) {
+
+            item.addEventListener("click", function () {
+
+                closeHub();
+
+            });
+
+        });
+
+    }
+
+    /* DOM READY */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initLifeHub
+        );
+
+    } else {
+
+        initLifeHub();
+
+    }
 
 })();
