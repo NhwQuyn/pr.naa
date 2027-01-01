@@ -1125,39 +1125,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /* ========================================
-   STATISTICS & CONTACT — INTERACTIONS
+   STATISTICS & CONTACT — FIXED
 ======================================== */
 
-(() => {
+(function () {
     "use strict";
 
-    const statistics = document.getElementById("statistics");
-    const rings = document.querySelectorAll(".sc-ring");
-    const replayButton = document.getElementById("replayStats");
+    function initStatisticsContact() {
 
-    const popup = document.getElementById("contactPopup");
-    const togglePopup = document.getElementById("togglePopup");
-    const closePopup = document.getElementById("closePopup");
+        const statistics = document.getElementById("statistics");
+        const rings = document.querySelectorAll(".sc-ring");
+        const replayButton = document.getElementById("replayStats");
 
-    /* STATISTICS ANIMATION */
+        const popup = document.getElementById("contactPopup");
+        const togglePopup = document.getElementById("togglePopup");
+        const closePopup = document.getElementById("closePopup");
 
-    if (statistics && rings.length) {
+        /* =================================
+           STATISTICS
+        ================================= */
 
-        let hasPlayed = false;
-        let animationTimers = [];
+        let statTimers = [];
 
-        function clearStatTimers() {
-            animationTimers.forEach(timer => clearInterval(timer));
-            animationTimers = [];
+        function stopStatistics() {
+            statTimers.forEach(function (timer) {
+                clearInterval(timer);
+            });
+
+            statTimers = [];
         }
 
         function animateStatistics() {
 
-            clearStatTimers();
+            stopStatistics();
 
-            rings.forEach(ring => {
+            rings.forEach(function (ring) {
 
-                const target = Number(ring.dataset.target);
+                const target = parseInt(ring.getAttribute("data-target"), 10);
                 const number = ring.querySelector("strong");
 
                 if (!number || !Number.isFinite(target)) return;
@@ -1168,224 +1172,248 @@ document.addEventListener("DOMContentLoaded", function () {
                 number.textContent = "0%";
 
                 const duration = 1500;
-                const interval = 15;
-                const steps = duration / interval;
-                const increment = target / steps;
+                const start = Date.now();
 
-                const timer = setInterval(() => {
+                const timer = setInterval(function () {
 
-                    current += increment;
+                    const elapsed = Date.now() - start;
+                    const progress = Math.min(elapsed / duration, 1);
 
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-
-                    const value = Math.round(current);
+                    current = Math.round(target * progress);
 
                     ring.style.setProperty(
                         "--sc-progress",
-                        value + "%"
+                        current + "%"
                     );
 
-                    number.textContent = value + "%";
+                    number.textContent = current + "%";
 
-                }, interval);
-
-                animationTimers.push(timer);
-
-            });
-
-            hasPlayed = true;
-        }
-
-        /* PLAY WHEN VISIBLE */
-
-        if ("IntersectionObserver" in window) {
-
-            const statsObserver = new IntersectionObserver(entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting && !hasPlayed) {
-                        animateStatistics();
+                    if (progress >= 1) {
+                        clearInterval(timer);
                     }
 
+                }, 16);
+
+                statTimers.push(timer);
+
+            });
+        }
+
+        if (statistics && rings.length > 0) {
+
+            if ("IntersectionObserver" in window) {
+
+                let played = false;
+
+                const observer = new IntersectionObserver(function (entries) {
+
+                    entries.forEach(function (entry) {
+
+                        if (entry.isIntersecting && !played) {
+                            played = true;
+                            animateStatistics();
+                            observer.disconnect();
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.2
                 });
 
-            }, {
-                threshold: 0.35
-            });
+                observer.observe(statistics);
 
-            statsObserver.observe(statistics);
+            } else {
+                animateStatistics();
+            }
 
-        } else {
-            animateStatistics();
         }
-
-        /* REPLAY */
 
         if (replayButton) {
-
-            replayButton.addEventListener("click", () => {
-
-                animateStatistics();
-
-            });
-
-        }
-    }
-
-
-    /* COPY POPUP */
-
-    if (popup && togglePopup) {
-
-        function openContactPopup() {
-
-            popup.classList.add("active");
-
-            togglePopup.setAttribute("aria-expanded", "true");
-
+            replayButton.addEventListener("click", animateStatistics);
         }
 
-        function hideContactPopup() {
+
+        /* =================================
+           CONTACT POPUP
+        ================================= */
+
+        function closeContactPopup() {
+
+            if (!popup || !togglePopup) return;
 
             popup.classList.remove("active");
-
             togglePopup.setAttribute("aria-expanded", "false");
 
         }
 
-        togglePopup.setAttribute("aria-expanded", "false");
+        if (popup && togglePopup) {
 
-        togglePopup.addEventListener("click", event => {
+            togglePopup.setAttribute("aria-expanded", "false");
 
-            event.stopPropagation();
-
-            if (popup.classList.contains("active")) {
-                hideContactPopup();
-            } else {
-                openContactPopup();
-            }
-
-        });
-
-        if (closePopup) {
-
-            closePopup.addEventListener("click", event => {
+            togglePopup.addEventListener("click", function (event) {
 
                 event.stopPropagation();
 
-                hideContactPopup();
+                const isOpen = popup.classList.toggle("active");
+
+                togglePopup.setAttribute(
+                    "aria-expanded",
+                    isOpen ? "true" : "false"
+                );
+
+            });
+
+            if (closePopup) {
+
+                closePopup.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    closeContactPopup();
+                });
+
+            }
+
+            document.addEventListener("click", function (event) {
+
+                if (
+                    !popup.contains(event.target) &&
+                    !togglePopup.contains(event.target)
+                ) {
+                    closeContactPopup();
+                }
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeContactPopup();
+                }
 
             });
 
         }
 
-        /* CLOSE WHEN CLICKING OUTSIDE */
 
-        document.addEventListener("click", event => {
+        /* =================================
+           COPY CONTACT
+        ================================= */
 
-            if (
-                !popup.contains(event.target) &&
-                !togglePopup.contains(event.target)
-            ) {
-                hideContactPopup();
+        function fallbackCopy(text) {
+
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            let success = false;
+
+            try {
+                success = document.execCommand("copy");
+            } catch (error) {
+                success = false;
             }
 
-        });
+            document.body.removeChild(textarea);
 
-        /* CLOSE WITH ESCAPE */
+            return success;
+        }
 
-        document.addEventListener("keydown", event => {
+        async function copyContact(text, button) {
 
-            if (event.key === "Escape") {
-                hideContactPopup();
-            }
+            if (!text || !button) return;
 
-        });
+            const originalText = button.textContent;
 
-    }
+            try {
 
+                let success = false;
 
-    /* COPY CONTACT */
+                if (
+                    navigator.clipboard &&
+                    window.isSecureContext
+                ) {
 
-    async function copyContact(text, button) {
+                    await navigator.clipboard.writeText(text);
+                    success = true;
 
-        if (!text) return;
+                } else {
 
-        const originalText = button.textContent;
+                    success = fallbackCopy(text);
 
-        try {
-
-            if (navigator.clipboard && window.isSecureContext) {
-
-                await navigator.clipboard.writeText(text);
-
-            } else {
-
-                const textarea = document.createElement("textarea");
-
-                textarea.value = text;
-                textarea.style.position = "fixed";
-                textarea.style.opacity = "0";
-
-                document.body.appendChild(textarea);
-
-                textarea.select();
-
-                const success = document.execCommand("copy");
-
-                textarea.remove();
+                }
 
                 if (!success) {
                     throw new Error("Copy failed");
                 }
 
+                button.textContent = "Copied!";
+                button.classList.add("copied");
+
+                if (typeof window.showToast === "function") {
+                    window.showToast("COPIED SUCCESSFULLY");
+                }
+
+                setTimeout(function () {
+
+                    button.textContent = originalText;
+                    button.classList.remove("copied");
+
+                }, 1600);
+
+            } catch (error) {
+
+                button.textContent = "Failed";
+
+                if (typeof window.showToast === "function") {
+                    window.showToast("UNABLE TO COPY");
+                }
+
+                setTimeout(function () {
+                    button.textContent = originalText;
+                }, 1600);
+
             }
-
-            button.textContent = "Copied!";
-            button.classList.add("copied");
-
-            if (typeof showToast === "function") {
-                showToast("COPIED SUCCESSFULLY");
-            }
-
-            setTimeout(() => {
-
-                button.textContent = originalText;
-                button.classList.remove("copied");
-
-            }, 1600);
-
-        } catch (error) {
-
-            button.textContent = "Failed";
-
-            if (typeof showToast === "function") {
-                showToast("UNABLE TO COPY");
-            }
-
-            setTimeout(() => {
-                button.textContent = originalText;
-            }, 1600);
 
         }
 
-    }
+        document.querySelectorAll(".sc-copy-action").forEach(function (button) {
 
-    document.querySelectorAll(".sc-copy-action").forEach(button => {
+            button.addEventListener("click", function () {
 
-        button.addEventListener("click", () => {
+                copyContact(
+                    button.getAttribute("data-copy"),
+                    button
+                );
 
-            copyContact(
-                button.dataset.copy,
-                button
-            );
+            });
 
         });
 
-    });
+    }
+
+
+    /* SUPPORT BOTH SCRIPT LOADING MODES */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initStatisticsContact,
+            { once: true }
+        );
+
+    } else {
+
+        initStatisticsContact();
+
+    }
 
 })();
