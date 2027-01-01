@@ -316,66 +316,164 @@ Nguyen Le<br>
 </section>
 
 <!-- STATISTICS + CONTACT -->
-    <div class="stats">
+    
+<div class="sc-wrapper">
 
-        <div class="stat">
-            <div class="ring"
-                 id="ring-projects"
-                 style="--value:95%;--ring-color:#9854ff">
-                <strong id="stat-projects">95%</strong>
-            </div>
-            <span>Projects</span>
-        </div>
+    <div class="sc-topline">
+        <span>OVERVIEW / 01</span>
+        <span>STATISTICS & CONTACT</span>
+    </div>
 
-        <div class="stat">
-            <div class="ring"
-                 id="ring-skills"
-                 style="--value:98%;--ring-color:#28baff">
-                <strong id="stat-skills">98%</strong>
-            </div>
-            <span>Skills</span>
-        </div>
+    <div class="sc-main-grid">
 
-        <div class="stat">
-            <div class="ring"
-                 id="ring-passion"
-                 style="--value:100%;--ring-color:#d94aff">
-                <strong id="stat-passion">100%</strong>
+        <!-- STATISTICS -->
+        <section class="sc-statistics" id="statistics">
+
+            <div class="sc-section-head">
+                <div>
+                    <span class="sc-heading-label">MY PERFORMANCE</span>
+                    <h2>Statistics<span>.</span></h2>
+                </div>
+                <span class="sc-index">01 — 02</span>
             </div>
-            <span>Passion</span>
-        </div>
+
+            <div class="sc-stats">
+
+                <div class="sc-stat">
+                    <div class="sc-ring" data-target="95"
+                         style="--sc-progress:0%;--sc-color:#9854ff">
+                        <strong>0%</strong>
+                    </div>
+                    <span>Projects</span>
+                </div>
+
+                <div class="sc-stat">
+                    <div class="sc-ring" data-target="98"
+                         style="--sc-progress:0%;--sc-color:#28baff">
+                        <strong>0%</strong>
+                    </div>
+                    <span>Skills</span>
+                </div>
+
+                <div class="sc-stat">
+                    <div class="sc-ring" data-target="100"
+                         style="--sc-progress:0%;--sc-color:#d94aff">
+                        <strong>0%</strong>
+                    </div>
+                    <span>Passion</span>
+                </div>
+
+            </div>
+
+            <div class="sc-stats-footer">
+                <span>CONTINUOUSLY IMPROVING</span>
+                <button type="button" id="replayStats">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Replay
+                </button>
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section class="sc-contact" id="contact">
+
+            <div class="sc-contact-top">
+                <span class="sc-heading-label">GET IN TOUCH</span>
+                <div class="sc-contact-icon">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+            </div>
+
+            <div class="sc-contact-content">
+                <span class="sc-available">
+                    <span></span> OPEN TO CONNECT
+                </span>
+
+                <h2>Let's talk<span>.</span></h2>
+
+                <p class="sc-contact-description">
+                    Have an idea or something interesting to share?
+                    Feel free to connect with me.
+                </p>
+
+                <div class="sc-contact-buttons">
+
+                    <a class="sc-contact-button"
+                       href="https://t.me/reisenauerjenna"
+                       target="_blank" rel="noopener">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>Telegram</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square sc-external"></i>
+                    </a>
+
+                    <a class="sc-contact-button"
+                       href="mailto:iw.nguyenlethanhloc@gmail.com">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>Email</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square sc-external"></i>
+                    </a>
+
+                </div>
+
+                <div class="sc-copy-wrap">
+
+                    <button type="button" class="sc-copy-main" id="togglePopup">
+                        <i class="fa-regular fa-copy"></i>
+                        Copy Contact
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="sc-popup" id="contactPopup">
+
+                        <div class="sc-popup-head">
+                            <span>QUICK COPY</span>
+                            <button type="button" id="closePopup"
+                                    class="sc-close-popup"
+                                    aria-label="Close">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="sc-copy-row">
+                            <div class="sc-copy-detail">
+                                <i class="fa-brands fa-telegram"></i>
+                                <div>
+                                    <small>TELEGRAM</small>
+                                    <strong>@reisenauerjenna</strong>
+                                </div>
+                            </div>
+                            <button type="button" class="sc-copy-action"
+                                    data-copy="@reisenauerjenna">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="sc-copy-row">
+                            <div class="sc-copy-detail">
+                                <i class="fa-regular fa-envelope"></i>
+                                <div>
+                                    <small>EMAIL</small>
+                                    <strong>iw.nguyenlethanhloc@gmail.com</strong>
+                                </div>
+                            </div>
+                            <button type="button" class="sc-copy-action"
+                                    data-copy="iw.nguyenlethanhloc@gmail.com">
+                                Copy
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="sc-contact-decoration">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+
+        </section>
 
     </div>
-</section>
-
-
-<section class="card contact-card" id="contact">
-
-<div class="card-heading">
-<h2 class="card-title"><i class="fa-solid fa-paper-plane"></i> Contact</h2>
-</div>
-
-<p class="contact-description">
-Let's talk for great ideas! Feel free to connect with me.
-</p>
-
-<div class="contact-buttons">
-
-<a class="contact-button" href="https://t.me/reisenauerjenna" target="_blank" rel="noopener">
-<i class="fa-brands fa-telegram"></i> Telegram
-</a>
-
-<a class="contact-button" href="iw.nguyenlethanhloc@gmail.com">
-<i class="fa-regular fa-envelope"></i> Email
-</a>
-
-</div>
-
-<div class="contact-decoration">
-<i class="fa-solid fa-paper-plane"></i>
-</div>
-
-</section>
 </div>
 
 
