@@ -1122,3 +1122,270 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+
+/* ========================================
+   STATISTICS & CONTACT — INTERACTIONS
+======================================== */
+
+(() => {
+    "use strict";
+
+    const statistics = document.getElementById("statistics");
+    const rings = document.querySelectorAll(".sc-ring");
+    const replayButton = document.getElementById("replayStats");
+
+    const popup = document.getElementById("contactPopup");
+    const togglePopup = document.getElementById("togglePopup");
+    const closePopup = document.getElementById("closePopup");
+
+    /* STATISTICS ANIMATION */
+
+    if (statistics && rings.length) {
+
+        let hasPlayed = false;
+        let animationTimers = [];
+
+        function clearStatTimers() {
+            animationTimers.forEach(timer => clearInterval(timer));
+            animationTimers = [];
+        }
+
+        function animateStatistics() {
+
+            clearStatTimers();
+
+            rings.forEach(ring => {
+
+                const target = Number(ring.dataset.target);
+                const number = ring.querySelector("strong");
+
+                if (!number || !Number.isFinite(target)) return;
+
+                let current = 0;
+
+                ring.style.setProperty("--sc-progress", "0%");
+                number.textContent = "0%";
+
+                const duration = 1500;
+                const interval = 15;
+                const steps = duration / interval;
+                const increment = target / steps;
+
+                const timer = setInterval(() => {
+
+                    current += increment;
+
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+
+                    const value = Math.round(current);
+
+                    ring.style.setProperty(
+                        "--sc-progress",
+                        value + "%"
+                    );
+
+                    number.textContent = value + "%";
+
+                }, interval);
+
+                animationTimers.push(timer);
+
+            });
+
+            hasPlayed = true;
+        }
+
+        /* PLAY WHEN VISIBLE */
+
+        if ("IntersectionObserver" in window) {
+
+            const statsObserver = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting && !hasPlayed) {
+                        animateStatistics();
+                    }
+
+                });
+
+            }, {
+                threshold: 0.35
+            });
+
+            statsObserver.observe(statistics);
+
+        } else {
+            animateStatistics();
+        }
+
+        /* REPLAY */
+
+        if (replayButton) {
+
+            replayButton.addEventListener("click", () => {
+
+                animateStatistics();
+
+            });
+
+        }
+    }
+
+
+    /* COPY POPUP */
+
+    if (popup && togglePopup) {
+
+        function openContactPopup() {
+
+            popup.classList.add("active");
+
+            togglePopup.setAttribute("aria-expanded", "true");
+
+        }
+
+        function hideContactPopup() {
+
+            popup.classList.remove("active");
+
+            togglePopup.setAttribute("aria-expanded", "false");
+
+        }
+
+        togglePopup.setAttribute("aria-expanded", "false");
+
+        togglePopup.addEventListener("click", event => {
+
+            event.stopPropagation();
+
+            if (popup.classList.contains("active")) {
+                hideContactPopup();
+            } else {
+                openContactPopup();
+            }
+
+        });
+
+        if (closePopup) {
+
+            closePopup.addEventListener("click", event => {
+
+                event.stopPropagation();
+
+                hideContactPopup();
+
+            });
+
+        }
+
+        /* CLOSE WHEN CLICKING OUTSIDE */
+
+        document.addEventListener("click", event => {
+
+            if (
+                !popup.contains(event.target) &&
+                !togglePopup.contains(event.target)
+            ) {
+                hideContactPopup();
+            }
+
+        });
+
+        /* CLOSE WITH ESCAPE */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                hideContactPopup();
+            }
+
+        });
+
+    }
+
+
+    /* COPY CONTACT */
+
+    async function copyContact(text, button) {
+
+        if (!text) return;
+
+        const originalText = button.textContent;
+
+        try {
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                await navigator.clipboard.writeText(text);
+
+            } else {
+
+                const textarea = document.createElement("textarea");
+
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+
+                document.body.appendChild(textarea);
+
+                textarea.select();
+
+                const success = document.execCommand("copy");
+
+                textarea.remove();
+
+                if (!success) {
+                    throw new Error("Copy failed");
+                }
+
+            }
+
+            button.textContent = "Copied!";
+            button.classList.add("copied");
+
+            if (typeof showToast === "function") {
+                showToast("COPIED SUCCESSFULLY");
+            }
+
+            setTimeout(() => {
+
+                button.textContent = originalText;
+                button.classList.remove("copied");
+
+            }, 1600);
+
+        } catch (error) {
+
+            button.textContent = "Failed";
+
+            if (typeof showToast === "function") {
+                showToast("UNABLE TO COPY");
+            }
+
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1600);
+
+        }
+
+    }
+
+    document.querySelectorAll(".sc-copy-action").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            copyContact(
+                button.dataset.copy,
+                button
+            );
+
+        });
+
+    });
+
+})();
