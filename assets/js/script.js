@@ -484,441 +484,548 @@ searchInput.addEventListener("keydown",event=>{
 });
 
 
-/* MUSIC PLAYER */
-
-const audio = document.getElementById("audio");
-const musicModal = document.getElementById("musicModal");
-
-const openMusicButton = document.getElementById("musicSettingsButton");
-const closeMusicButton = document.getElementById("closeMusicModal");
-
-const modalMusicCover = document.getElementById("modalMusicCover");
-const modalMusicName = document.getElementById("modalMusicName");
-const modalMusicArtist = document.getElementById("modalMusicArtist");
-const modalMusicStatus = document.getElementById("modalMusicStatus");
-
-const modalPlayButton = document.getElementById("modalPlayButton");
-const modalPrevious = document.getElementById("modalPrevious");
-const modalNext = document.getElementById("modalNext");
-
-const modalProgress = document.getElementById("modalProgress");
-const modalProgressFill = document.getElementById("modalProgressFill");
-
-const modalCurrentTime = document.getElementById("modalCurrentTime");
-const modalDuration = document.getElementById("modalDuration");
-
-const modalVolume = document.getElementById("modalVolume");
-const playlistElement = document.getElementById("playlist");
-const playlistCount = document.getElementById("playlistCount");
-
-
-/* PLAYLIST */
-
-const playlistTracks = [
- {
-  title:"Người Khóc Cùng Anh",
-  artist:"Personal Playlist • Track 01",
-  src:"https://files.catbox.moe/u9m9j7.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/f8P3cxuN.jpeg"
- },
- {
-  title:"Ngủ Ngon Nhé Vợ Tương Lai",
-  artist:"Personal Playlist • Track 02",
-  src:"https://files.catbox.moe/qay9r2.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/d9TSNsvg.jpeg"
- },
-{ 
-  title:"Cưới Thôi Em",
-  artist:"Personal Playlist • Track 03",
-  src:"https://files.catbox.moe/pjxbik.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/bQEiBnrZ.jpeg"
-  },
-  {
-  title:"Khó Gần Dễ Xa",
-  artist:"Personal Playlist • Track 04",
-  src:"https://files.catbox.moe/37abo4.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/v1qbt2rl.jpeg"
-  },
-  {
-  title:"Nói Buông Là Buông",
-  artist:"Personal Playlist • Track 05",
-  src:"https://files.catbox.moe/2deut0.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/KRm8HdxU.jpeg"
-  },
-  {
-  title:"Nói Trước Bước Không Qua",
-  artist:"Personal Playlist • Track 06",
-  src:"https://files.catbox.moe/akf5f5.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
-  },
-   {
-  title:"Không Sao Đâu Em Đừng Buồn",
-  artist:"Personal Playlist • Track 07",
-  src:"https://files.catbox.moe/0iz353.mp3",
-  cover:"https://cdn.upanhlaylink.com/i/MpMupJ8i.jpeg"
-  }
 
+/* ========================================
+   MUSIC PLAYER — HYBRID PORTFOLIO
+   Improved Audio Engine
+======================================== */
+
+(() => {
+    "use strict";
+
+    const audio = document.getElementById("audio");
+    const musicModal = document.getElementById("musicModal");
+
+    const openMusicButton = document.getElementById("musicSettingsButton");
+    const closeMusicButton = document.getElementById("closeMusicModal");
+
+    const modalMusicCover = document.getElementById("modalMusicCover");
+    const modalMusicName = document.getElementById("modalMusicName");
+    const modalMusicArtist = document.getElementById("modalMusicArtist");
+    const modalMusicStatus = document.getElementById("modalMusicStatus");
+
+    const modalPlayButton = document.getElementById("modalPlayButton");
+    const modalPrevious = document.getElementById("modalPrevious");
+    const modalNext = document.getElementById("modalNext");
+
+    const modalProgress = document.getElementById("modalProgress");
+    const modalProgressFill = document.getElementById("modalProgressFill");
+
+    const modalCurrentTime = document.getElementById("modalCurrentTime");
+    const modalDuration = document.getElementById("modalDuration");
+
+    const modalVolume = document.getElementById("modalVolume");
+    const playlistElement = document.getElementById("playlist");
+    const playlistCount = document.getElementById("playlistCount");
+
+    /* CHECK ELEMENTS */
+
+    const requiredElements = [
+        audio,
+        musicModal,
+        openMusicButton,
+        closeMusicButton,
+        modalMusicCover,
+        modalMusicName,
+        modalMusicArtist,
+        modalMusicStatus,
+        modalPlayButton,
+        modalPrevious,
+        modalNext,
+        modalProgress,
+        modalProgressFill,
+        modalCurrentTime,
+        modalDuration,
+        modalVolume,
+        playlistElement,
+        playlistCount
+    ];
+
+    if (requiredElements.some(element => !element)) {
+        console.error("Music Player: Missing HTML element.");
+        return;
+    }
+
+    /* AUDIO CONFIGURATION */
+
+    audio.preload = "metadata";
+    audio.playsInline = true;
+
+    /* PLAYLIST */
+
+    const playlistTracks = [
+        {
+            title: "Người Khóc Cùng Anh",
+            artist: "Personal Playlist • Track 01",
+            src: "https://files.catbox.moe/u9m9j7.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/f8P3cxuN.jpeg"
+        },
+        {
+            title: "Ngủ Ngon Nhé Vợ Tương Lai",
+            artist: "Personal Playlist • Track 02",
+            src: "https://files.catbox.moe/qay9r2.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/d9TSNsvg.jpeg"
+        },
+        {
+            title: "Cưới Thôi Em",
+            artist: "Personal Playlist • Track 03",
+            src: "https://files.catbox.moe/pjxbik.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/bQEiBnrZ.jpeg"
+        },
+        {
+            title: "Khó Gần Dễ Xa",
+            artist: "Personal Playlist • Track 04",
+            src: "https://files.catbox.moe/37abo4.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/v1qbt2rl.jpeg"
+        },
+        {
+            title: "Nói Buông Là Buông",
+            artist: "Personal Playlist • Track 05",
+            src: "https://files.catbox.moe/2deut0.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/KRm8HdxU.jpeg"
+        },
+        {
+            title: "Nói Trước Bước Không Qua",
+            artist: "Personal Playlist • Track 06",
+            src: "https://files.catbox.moe/akf5f5.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/VBvyioYw.jpeg"
+        },
+        {
+            title: "Không Sao Đâu Em Đừng Buồn",
+            artist: "Personal Playlist • Track 07",
+            src: "https://files.catbox.moe/0iz353.mp3",
+            cover: "https://cdn.upanhlaylink.com/i/MpMupJ8i.jpeg"
+        }
+    ];
+
+    let currentTrackIndex = 0;
+    let loadingTrack = false;
+
+    /* TIME FORMAT */
+
+    function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return "00:00";
+
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+
+        return (
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(secs).padStart(2, "0")
+        );
+    }
+
+    /* STATUS */
+
+    function setStatus(message) {
+        modalMusicStatus.textContent = message;
+    }
+
+    /* MODAL */
+
+    function openMusicModal() {
+        musicModal.classList.add("open");
+        musicModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+    }
+
+    function hideMusicModal() {
+        musicModal.classList.remove("open");
+        musicModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+    }
+
+    openMusicButton.addEventListener("click", openMusicModal);
+    closeMusicButton.addEventListener("click", hideMusicModal);
+
+    musicModal.addEventListener("click", event => {
+        if (event.target === musicModal) {
+            hideMusicModal();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            musicModal.classList.contains("open")
+        ) {
+            hideMusicModal();
+        }
+    });
+
+    /* PLAY BUTTON */
+
+    function updatePlayButton() {
+        const playing = !audio.paused && !audio.ended;
 
-];
+        modalPlayButton.innerHTML = playing
+            ? '<i class="fa-solid fa-pause"></i>'
+            : '<i class="fa-solid fa-play"></i>';
 
-let currentTrackIndex = 0;
+        modalPlayButton.setAttribute(
+            "aria-label",
+            playing ? "Tạm dừng" : "Phát nhạc"
+        );
 
+        updatePlaylistActive();
+    }
 
-function formatTime(seconds){
- if(!Number.isFinite(seconds)) return "00:00";
+    /* PLAYLIST ACTIVE */
 
- const minutes = Math.floor(seconds/60);
- const secs = Math.floor(seconds%60);
+    function updatePlaylistActive() {
+        playlistElement
+            .querySelectorAll(".playlist-track")
+            .forEach((item, index) => {
 
- return String(minutes).padStart(2,"0")+":"+
-        String(secs).padStart(2,"0");
-}
+                const active = index === currentTrackIndex;
 
+                item.classList.toggle("active", active);
 
-/* MODAL */
+                const indicator = item.querySelector(
+                    ".track-indicator"
+                );
 
-function openMusicModal(){
- musicModal.classList.add("open");
- musicModal.setAttribute("aria-hidden","false");
+                if (indicator) {
+                    indicator.className =
+                        active && !audio.paused
+                            ? "fa-solid fa-volume-high track-indicator"
+                            : "fa-solid fa-music track-indicator";
+                }
+            });
+    }
 
- document.body.classList.add("modal-open");
-}
+    /* RENDER PLAYLIST */
 
-function hideMusicModal(){
- musicModal.classList.remove("open");
- musicModal.setAttribute("aria-hidden","true");
+    function renderPlaylist() {
+        playlistElement.innerHTML = "";
 
- document.body.classList.remove("modal-open");
-}
+        playlistCount.textContent =
+            String(playlistTracks.length).padStart(2, "0") +
+            " TRACKS";
 
-openMusicButton.addEventListener("click",openMusicModal);
-closeMusicButton.addEventListener("click",hideMusicModal);
+        playlistTracks.forEach((track, index) => {
 
-musicModal.addEventListener("click",event=>{
- if(event.target===musicModal){
-  hideMusicModal();
- }
-});
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "playlist-track";
 
-document.addEventListener("keydown",event=>{
- if(
-  event.key==="Escape" &&
-  musicModal.classList.contains("open")
- ){
-  hideMusicModal();
- }
-});
+            const image = document.createElement("img");
+            image.src = track.cover;
+            image.alt = "";
 
+            const info = document.createElement("span");
+            info.className = "track-info";
 
-/* PLAYLIST RENDER */
+            const title = document.createElement("strong");
+            title.textContent = track.title;
 
-function renderPlaylist(){
+            const artist = document.createElement("small");
+            artist.textContent = track.artist;
 
- playlistElement.innerHTML = "";
+            info.append(title, artist);
 
- playlistCount.textContent =
-  String(playlistTracks.length).padStart(2,"0")+
-  " TRACKS";
+            const indicator = document.createElement("i");
+            indicator.className =
+                "fa-solid fa-music track-indicator";
 
- playlistTracks.forEach((track,index)=>{
+            button.append(image, info, indicator);
 
-  const button = document.createElement("button");
+            button.addEventListener("click", () => {
+                if (
+                    index === currentTrackIndex &&
+                    !audio.paused
+                ) {
+                    return;
+                }
 
-  button.type = "button";
-  button.className = "playlist-track";
+                loadTrack(index, true);
+            });
 
-  const image = document.createElement("img");
+            playlistElement.appendChild(button);
+        });
 
-  image.src = track.cover;
-  image.alt = "";
+        updatePlaylistActive();
+    }
 
-  const info = document.createElement("span");
+    /* LOAD TRACK */
 
-  info.className = "track-info";
+    function loadTrack(index, autoplay = false) {
+        if (
+            index < 0 ||
+            index >= playlistTracks.length
+        ) return;
 
-  const title = document.createElement("strong");
+        currentTrackIndex = index;
 
-  title.textContent = track.title;
+        const track = playlistTracks[index];
 
-  const artist = document.createElement("small");
+        loadingTrack = true;
 
-  artist.textContent = track.artist;
+        audio.pause();
 
-  info.append(title,artist);
+        audio.removeAttribute("src");
+        audio.load();
 
-  const indicator = document.createElement("i");
+        audio.src = track.src;
 
-  indicator.className = "fa-solid fa-music track-indicator";
+        modalMusicCover.src = track.cover;
+        modalMusicName.textContent = track.title;
+        modalMusicArtist.textContent = track.artist;
 
-  button.append(image,info,indicator);
+        modalCurrentTime.textContent = "00:00";
+        modalDuration.textContent = "00:00";
 
-  button.addEventListener("click",()=>{
-   if(index===currentTrackIndex && !audio.paused){
-    return;
-   }
+        modalProgressFill.style.width = "0%";
+        modalProgress.setAttribute("aria-valuenow", "0");
 
-   loadTrack(index,true);
-  });
+        setStatus("Loading audio...");
 
-  playlistElement.appendChild(button);
- });
+        updatePlaylistActive();
+        updatePlayButton();
 
- updatePlaylistActive();
-}
+        audio.load();
 
+        if (autoplay) {
+            playMusic();
+        }
+    }
 
-function updatePlaylistActive(){
+    /* PLAY MUSIC */
 
- document.querySelectorAll(".playlist-track").forEach((item,index)=>{
+    async function playMusic() {
 
-  const active = index===currentTrackIndex;
+        if (!audio.src) {
+            setStatus("No audio selected");
+            return;
+        }
 
-  item.classList.toggle("active",active);
+        if (!audio.paused) return;
 
-  const indicator = item.querySelector(".track-indicator");
+        setStatus("Loading audio...");
 
-  if(indicator){
-   indicator.className =
-    active && !audio.paused
-     ? "fa-solid fa-volume-high track-indicator"
-     : "fa-solid fa-music track-indicator";
-  }
- });
-}
+        try {
+            await audio.play();
 
+        } catch (error) {
 
-/* LOAD TRACK */
+            console.error("Audio playback error:", error);
 
-function loadTrack(index,autoplay=false){
+            if (error.name === "NotAllowedError") {
+                setStatus("Tap PLAY to start music");
+            } else if (error.name === "NotSupportedError") {
+                setStatus("Unsupported audio format");
+            } else if (error.name === "AbortError") {
+                setStatus("Playback interrupted");
+            } else {
+                setStatus("Unable to play audio");
+            }
 
- if(index<0 || index>=playlistTracks.length) return;
+            showToast("CANNOT PLAY AUDIO");
+        }
 
- currentTrackIndex = index;
+        updatePlayButton();
+    }
 
- const track = playlistTracks[currentTrackIndex];
+    /* TOGGLE */
 
- audio.pause();
+    function toggleMusic() {
+        if (audio.paused) {
+            playMusic();
+        } else {
+            audio.pause();
+        }
+    }
 
- audio.src = track.src;
- audio.load();
+    /* NEXT / PREVIOUS */
 
- modalMusicCover.src = track.cover;
- modalMusicName.textContent = track.title;
- modalMusicArtist.textContent = track.artist;
- modalMusicStatus.textContent = "Ready to play";
+    function nextTrack() {
+        const nextIndex =
+            (currentTrackIndex + 1) % playlistTracks.length;
 
- modalCurrentTime.textContent = "00:00";
- modalDuration.textContent = "00:00";
+        loadTrack(nextIndex, true);
+    }
 
- modalProgressFill.style.width = "0%";
+    function previousTrack() {
+        const previousIndex =
+            (currentTrackIndex - 1 + playlistTracks.length) %
+            playlistTracks.length;
 
- modalProgress.setAttribute("aria-valuenow","0");
+        loadTrack(previousIndex, true);
+    }
 
- updatePlaylistActive();
- updatePlayButton();
+    modalPlayButton.addEventListener("click", toggleMusic);
+    modalNext.addEventListener("click", nextTrack);
+    modalPrevious.addEventListener("click", previousTrack);
 
- if(autoplay){
-  playMusic();
- }
-}
+    /* AUDIO EVENTS */
 
+    audio.addEventListener("loadstart", () => {
+        setStatus("Loading audio...");
+    });
 
-/* PLAY / PAUSE */
+    audio.addEventListener("loadedmetadata", () => {
+        modalDuration.textContent = formatTime(audio.duration);
+        loadingTrack = false;
+    });
 
-function updatePlayButton(){
+    audio.addEventListener("canplay", () => {
+        loadingTrack = false;
 
- modalPlayButton.innerHTML = audio.paused
-  ? '<i class="fa-solid fa-play"></i>'
-  : '<i class="fa-solid fa-pause"></i>';
+        if (audio.paused) {
+            setStatus("Ready to play");
+        }
+    });
 
- modalPlayButton.setAttribute(
-  "aria-label",
-  audio.paused?"Phát nhạc":"Tạm dừng"
- );
+    audio.addEventListener("playing", () => {
+        setStatus("Now playing");
+        updatePlayButton();
+    });
 
- updatePlaylistActive();
-}
+    audio.addEventListener("pause", () => {
+        if (!audio.ended && audio.currentSrc) {
+            setStatus("Paused");
+        }
 
+        updatePlayButton();
+    });
 
-async function playMusic(){
+    audio.addEventListener("waiting", () => {
+        setStatus("Buffering...");
+    });
 
- if(!audio.src){
-  showToast("NO TRACK SELECTED");
-  return;
- }
+    audio.addEventListener("stalled", () => {
+        setStatus("Connection interrupted...");
+    });
 
- try{
+    audio.addEventListener("timeupdate", () => {
 
-  await audio.play();
+        modalCurrentTime.textContent =
+            formatTime(audio.currentTime);
 
- }catch(error){
+        if (
+            Number.isFinite(audio.duration) &&
+            audio.duration > 0
+        ) {
+            const percentage =
+                audio.currentTime / audio.duration * 100;
 
-  modalMusicStatus.textContent = "Unable to play audio";
+            modalProgressFill.style.width =
+                percentage + "%";
 
-  showToast("CANNOT PLAY THIS AUDIO");
- }
+            modalProgress.setAttribute(
+                "aria-valuenow",
+                String(Math.round(percentage))
+            );
+        }
+    });
 
- updatePlayButton();
-}
+    audio.addEventListener("ended", () => {
+        setStatus("Track finished");
+        nextTrack();
+    });
 
+    /* AUDIO ERROR DETAILS */
 
-function toggleMusic(){
+    audio.addEventListener("error", () => {
 
- if(audio.paused){
-  playMusic();
- }else{
-  audio.pause();
- }
-}
+        const errorCode = audio.error
+            ? audio.error.code
+            : 0;
 
+        const errorMessages = {
+            1: "Audio loading aborted",
+            2: "Network error — check MP3 URL",
+            3: "Audio decoding failed",
+            4: "Unsupported audio source"
+        };
 
-/* NEXT / PREVIOUS */
+        const message =
+            errorMessages[errorCode] || "Unknown audio error";
 
-function nextTrack(){
+        loadingTrack = false;
 
- const nextIndex =
-  (currentTrackIndex+1)%playlistTracks.length;
+        console.error("AUDIO ERROR:", {
+            code: errorCode,
+            message,
+            source: audio.currentSrc
+        });
 
- loadTrack(nextIndex,true);
-}
+        setStatus(message);
 
+        showToast("AUDIO ERROR: " + errorCode);
 
-function previousTrack(){
+        updatePlayButton();
+    });
 
- const previousIndex =
-  (currentTrackIndex-1+playlistTracks.length)%playlistTracks.length;
+    /* SEEK */
 
- loadTrack(previousIndex,true);
-}
+    function seekAudio(clientX) {
 
+        if (
+            !Number.isFinite(audio.duration) ||
+            audio.duration <= 0
+        ) return;
 
-modalPlayButton.addEventListener("click",toggleMusic);
-modalNext.addEventListener("click",nextTrack);
-modalPrevious.addEventListener("click",previousTrack);
+        const rect = modalProgress.getBoundingClientRect();
 
+        if (rect.width <= 0) return;
 
-/* AUDIO EVENTS */
+        const ratio = Math.max(
+            0,
+            Math.min(1, (clientX - rect.left) / rect.width)
+        );
 
-audio.addEventListener("loadedmetadata",()=>{
- modalDuration.textContent = formatTime(audio.duration);
-});
+        audio.currentTime = ratio * audio.duration;
+    }
 
+    modalProgress.addEventListener("click", event => {
+        seekAudio(event.clientX);
+    });
 
-audio.addEventListener("timeupdate",()=>{
+    modalProgress.addEventListener("keydown", event => {
 
- modalCurrentTime.textContent = formatTime(audio.currentTime);
+        if (!Number.isFinite(audio.duration)) return;
 
- if(audio.duration){
+        if (event.key === "ArrowRight") {
+            audio.currentTime = Math.min(
+                audio.duration,
+                audio.currentTime + 5
+            );
+        }
 
-  const percentage =
-   audio.currentTime/audio.duration*100;
+        if (event.key === "ArrowLeft") {
+            audio.currentTime = Math.max(
+                0,
+                audio.currentTime - 5
+            );
+        }
+    });
 
-  modalProgressFill.style.width = percentage+"%";
+    /* VOLUME */
 
-  modalProgress.setAttribute(
-   "aria-valuenow",
-   String(Math.round(percentage))
-  );
- }
-});
+    function updateVolume() {
+        const volume = Math.max(
+            0,
+            Math.min(1, Number(modalVolume.value))
+        );
 
+        audio.volume = volume;
+        audio.muted = volume === 0;
+    }
 
-audio.addEventListener("play",()=>{
+    modalVolume.addEventListener("input", updateVolume);
 
- modalMusicStatus.textContent = "Now playing";
+    updateVolume();
 
- updatePlayButton();
-});
+    /* INITIALIZE */
 
+    renderPlaylist();
 
-audio.addEventListener("pause",()=>{
+    loadTrack(0, false);
 
- if(audio.currentTime>0 && !audio.ended){
-  modalMusicStatus.textContent = "Paused";
- }
+})();
 
- updatePlayButton();
-});
-
-
-audio.addEventListener("ended",()=>{
-
- modalMusicStatus.textContent = "Track finished";
-
- nextTrack();
-});
-
-
-audio.addEventListener("error",()=>{
-
- modalMusicStatus.textContent = "Audio unavailable";
-
- showToast("AUDIO SOURCE ERROR");
-
- updatePlayButton();
-});
-
-
-/* SEEK */
-
-function seekAudio(clientX){
-
- if(!Number.isFinite(audio.duration) || audio.duration<=0){
-  return;
- }
-
- const rect = modalProgress.getBoundingClientRect();
-
- const ratio = Math.max(
-  0,
-  Math.min(1,(clientX-rect.left)/rect.width)
- );
-
- audio.currentTime = ratio*audio.duration;
-}
-
-
-modalProgress.addEventListener("click",event=>{
- seekAudio(event.clientX);
-});
-
-
-modalProgress.addEventListener("keydown",event=>{
-
- if(!Number.isFinite(audio.duration)) return;
-
- if(event.key==="ArrowRight"){
-
-  audio.currentTime = Math.min(
-   audio.duration,
-   audio.currentTime+5
-  );
-
- }else if(event.key==="ArrowLeft"){
-
-  audio.currentTime = Math.max(
-   0,
-   audio.currentTime-5
-  );
- }
-});
-
-
-/* VOLUME */
-
-modalVolume.addEventListener("input",()=>{
-
- audio.volume = Number(modalVolume.value);
- audio.muted = false;
-});
-
-audio.volume = Number(modalVolume.value);
-
-
-/* INITIALIZE MUSIC */
-
-renderPlaylist();
-loadTrack(0,false);
 
 
 /* COUNTERS */
